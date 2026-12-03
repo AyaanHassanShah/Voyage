@@ -1,0 +1,348 @@
+$ python voy.py examples/sample.voy --cfg < examples/sample.in
+=== CFG ===
+function square(n)
+  B1: instructions 1-4
+       1  begin square
+       2  T1 = n * n
+       3  return T1
+       4  end square
+    predecessors: entry; successors: exit
+  loops: none
+
+function add$ii(a, b)
+  B1: instructions 1-4
+       1  begin add$ii
+       2  T1 = a + b
+       3  return T1
+       4  end add$ii
+    predecessors: entry; successors: exit
+  loops: none
+
+function add$rr(a, b)
+  B1: instructions 1-4
+       1  begin add$rr
+       2  T1 = a + b
+       3  return T1
+       4  end add$rr
+    predecessors: entry; successors: exit
+  loops: none
+
+function fact(n)
+  B1: instructions 1-2
+       1  begin fact
+       2  if n > 1 goto L2
+    predecessors: entry; successors: B3, B2
+  B2: instructions 3-4
+       3  L1:
+       4  return 1
+    predecessors: B1; successors: exit
+  B3: instructions 5-11
+       5  L2:
+       6  T1 = n - 1
+       7  param T1
+       8  T2 = call fact, 1
+       9  T3 = n * T2
+      10  return T3
+      11  end fact
+    predecessors: B1; successors: exit
+  loops: none
+
+function total(a)
+  B1: instructions 1-5
+       1  begin total
+       2  s = 0
+       3  T1 = size a
+       4  T2 = T1 - 1
+       5  i = 0
+    predecessors: entry; successors: B2
+  B2: instructions 6-7
+       6  L5:
+       7  T6 = 0
+    predecessors: B1; successors: B3
+  B3: instructions 8-9
+       8  L1:
+       9  if i > T2 goto L4
+    predecessors: B2, B5; successors: B6, B4
+  B4: instructions 10-14
+      10  L2:
+      11  boundscheck a, i
+      12  T4 = a[T6]
+      13  T5 = s + T4
+      14  s = T5
+    predecessors: B3; successors: B5
+  B5: instructions 15-18
+      15  L3:
+      16  i = i + 1
+      17  T6 = T6 + 4
+      18  goto L1
+    predecessors: B4; successors: B3
+  B6: instructions 19-21
+      19  L4:
+      20  return s
+      21  end total
+    predecessors: B3; successors: exit
+  loop: header B3, blocks B3, B4, B5
+
+function greet(who)
+  B1: instructions 1-2
+       1  begin greet
+       2  if who != '' goto L2
+    predecessors: entry; successors: B3, B2
+  B2: instructions 3-4
+       3  L1:
+       4  return
+    predecessors: B1; successors: exit
+  B3: instructions 5-10
+       5  L2:
+       6  T1 = 'hello, ' + who
+       7  print T1
+       8  println
+       9  return
+      10  end greet
+    predecessors: B1; successors: exit
+  loops: none
+
+function launch()
+  B1: instructions 1-3
+       1  begin launch
+       2  read age : int
+       3  if age >= 0 goto L2
+    predecessors: entry; successors: B3, B2
+  B2: instructions 4-7
+       4  L1:
+       5  print 'invalid age'
+       6  println
+       7  goto L3
+    predecessors: B1; successors: B7
+  B3: instructions 8-9
+       8  L2:
+       9  if age < 18 goto L5
+    predecessors: B1; successors: B6, B4
+  B4: instructions 10-11
+      10  L6:
+      11  if age > 60 goto L5
+    predecessors: B3; successors: B6, B5
+  B5: instructions 12-17
+      12  L4:
+      13  T1 = real(age)
+      14  print 'working age:'
+      15  print T1
+      16  println
+      17  goto L3
+    predecessors: B4; successors: B7
+  B6: instructions 18-20
+      18  L5:
+      19  print 'outside range'
+      20  println
+    predecessors: B3, B4; successors: B7
+  B7: instructions 21-22
+      21  L3:
+      22  goto L10
+    predecessors: B2, B5, B6; successors: B11
+  B8: instructions 23-26
+      23  L7:
+      24  print 'just adult'
+      25  println
+      26  goto L11
+    predecessors: B11, B12; successors: B15
+  B9: instructions 27-30
+      27  L8:
+      28  print 'retiring'
+      29  println
+      30  goto L11
+    predecessors: B13; successors: B15
+  B10: instructions 31-34
+      31  L9:
+      32  print 'other'
+      33  println
+      34  goto L11
+    predecessors: B14; successors: B15
+  B11: instructions 35-36
+      35  L10:
+      36  if age == 18 goto L7
+    predecessors: B7; successors: B8, B12
+  B12: instructions 37-37
+      37  if age == 19 goto L7
+    predecessors: B11; successors: B8, B13
+  B13: instructions 38-38
+      38  if age == 60 goto L8
+    predecessors: B12; successors: B9, B14
+  B14: instructions 39-39
+      39  goto L9
+    predecessors: B13; successors: B10
+  B15: instructions 40-41
+      40  L11:
+      41  goto L14
+    predecessors: B8, B9, B10; successors: B17
+  B16: instructions 42-45
+      42  L13:
+      43  print 'pass'
+      44  println
+      45  goto L15
+    predecessors: B17; successors: B18
+  B17: instructions 46-47
+      46  L14:
+      47  goto L13
+    predecessors: B15; successors: B16
+  B18: instructions 48-52
+      48  L15:
+      49  T4 = size nums
+      50  T5 = T4 - 1
+      51  i = 0
+      52  T22 = 0
+    predecessors: B16; successors: B19
+  B19: instructions 53-54
+      53  L16:
+      54  if i > T5 goto L19
+    predecessors: B18, B21; successors: B22, B20
+  B20: instructions 55-61
+      55  L17:
+      56  boundscheck nums, i
+      57  T7 = nums[T22]
+      58  param T7
+      59  T8 = call square, 1
+      60  print T8
+      61  println
+    predecessors: B19; successors: B21
+  B21: instructions 62-65
+      62  L18:
+      63  i = i + 1
+      64  T22 = T22 + 4
+      65  goto L16
+    predecessors: B20; successors: B19
+  B22: instructions 66-67
+      66  L19:
+      67  i.2 = 10
+    predecessors: B19; successors: B23
+  B23: instructions 68-69
+      68  L20:
+      69  if i.2 < 0 goto L23
+    predecessors: B22, B27; successors: B28, B24
+  B24: instructions 70-71
+      70  L21:
+      71  if i.2 != 4 goto L25
+    predecessors: B23; successors: B26, B25
+  B25: instructions 72-73
+      72  L24:
+      73  goto L23
+    predecessors: B24; successors: B28
+  B26: instructions 74-76
+      74  L25:
+      75  print i.2
+      76  println
+    predecessors: B24; successors: B27
+  B27: instructions 77-79
+      77  L22:
+      78  i.2 = i.2 + -2
+      79  goto L20
+    predecessors: B26; successors: B23
+  B28: instructions 80-81
+      80  L23:
+      81  T9 = 0
+    predecessors: B23, B25; successors: B29
+  B29: instructions 82-83
+      82  L26:
+      83  if T9 >= 3 goto L29
+    predecessors: B28, B31; successors: B32, B30
+  B30: instructions 84-86
+      84  L27:
+      85  param 'crew'
+      86  call greet, 1
+    predecessors: B29; successors: B31
+  B31: instructions 87-89
+      87  L28:
+      88  T9 = T9 + 1
+      89  goto L26
+    predecessors: B30; successors: B29
+  B32: instructions 90-91
+      90  L29:
+      91  x = 0
+    predecessors: B29; successors: B33
+  B33: instructions 92-93
+      92  L30:
+      93  if x >= limit goto L32
+    predecessors: B32, B35, B36; successors: B37, B34
+  B34: instructions 94-97
+      94  L31:
+      95  T10 = x + 1
+      96  x = T10
+      97  if T10 != 3 goto L34
+    predecessors: B33; successors: B36, B35
+  B35: instructions 98-99
+      98  L33:
+      99  goto L30
+    predecessors: B34; successors: B33
+  B36: instructions 100-104
+     100  L34:
+     101  print 'x is'
+     102  print T10
+     103  println
+     104  goto L30
+    predecessors: B34; successors: B33
+  B37: instructions 105-105
+     105  L32:
+    predecessors: B33; successors: B38
+  B38: instructions 106-108
+     106  L35:
+     107  T11 = x - 1
+     108  x = T11
+    predecessors: B37, B39; successors: B39
+  B39: instructions 109-110
+     109  L36:
+     110  if T11 > 0 goto L35
+    predecessors: B38; successors: B38, B40
+  B40: instructions 111-118
+     111  L37:
+     112  boundscheck nums, 0
+     113  boundscheck nums, 2
+     114  T14 = nums[0]
+     115  T15 = nums[8]
+     116  nums[0] = T15
+     117  nums[8] = T14
+     118  if T11 > 0 goto L39
+    predecessors: B39; successors: B42, B41
+  B41: instructions 119-120
+     119  L41:
+     120  goto L38
+    predecessors: B40; successors: B43
+  B42: instructions 121-123
+     121  L39:
+     122  T16 = off
+     123  goto L40
+    predecessors: B40; successors: B44
+  B43: instructions 124-125
+     124  L38:
+     125  T16 = on
+    predecessors: B41; successors: B44
+  B44: instructions 126-147
+     126  L40:
+     127  param nums
+     128  T17 = call total, 1
+     129  param 5
+     130  T18 = call fact, 1
+     131  print 'sum'
+     132  print T17
+     133  print 'fact'
+     134  print T18
+     135  print T16
+     136  println
+     137  param 2
+     138  param 3
+     139  T19 = call add$ii, 2
+     140  param 2.5
+     141  param 1.0
+     142  T21 = call add$rr, 2
+     143  print T19
+     144  print T21
+     145  println
+     146  return 0
+     147  end launch
+    predecessors: B42, B43; successors: exit
+  loop: header B38, blocks B38, B39
+  loop: header B19, blocks B19, B20, B21
+  loop: header B29, blocks B29, B30, B31
+  loop: header B23, blocks B23, B24, B26, B27
+  loop: header B33, blocks B33, B34, B35, B36
+
+(graph written to build/cfg.dot)
+(exit code 0)

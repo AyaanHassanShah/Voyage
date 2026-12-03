@@ -1,0 +1,1 @@
+s316_index_non_array.voy:4:8: error[S316]: 'x' is not an array, so it cannot be indexed

@@ -1,0 +1,239 @@
+$ python voy.py examples/sample.voy --dag < examples/sample.in
+=== DAG ===
+mission square, line 3: land n * n
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-n)
+    p2 = Leaf(id, entry-n) = p1
+    p3 = Node('*', p1, p1)
+  value-number array:
+    1 | id |   | to entry for n
+    2 | *  | 1 | 1
+  common subexpressions: node 1 (2 parents)
+
+mission add, line 7: land a + b
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-a)
+    p2 = Leaf(id, entry-b)
+    p3 = Node('+', p1, p2)
+  value-number array:
+    1 | id |   | to entry for a
+    2 | id |   | to entry for b
+    3 | +  | 1 | 2
+  no common subexpressions
+
+mission add, line 11: land a + b
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-a)
+    p2 = Leaf(id, entry-b)
+    p3 = Node('+', p1, p2)
+  value-number array:
+    1 | id |   | to entry for a
+    2 | id |   | to entry for b
+    3 | +  | 1 | 2
+  no common subexpressions
+
+mission fact, line 15: if n <= 1
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-n)
+    p2 = Leaf(num, 1)
+    p3 = Node('<=', p1, p2)
+  value-number array:
+    1 | id  |   | to entry for n
+    2 | num | 1 |
+    3 | <=  | 1 | 2
+  no common subexpressions
+
+mission fact, line 18: land n * fact(n - 1)
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-n)
+    p2 = Leaf(id, entry-n) = p1
+    p3 = Leaf(num, 1)
+    p4 = Node('-', p1, p3)
+    p5 = Node('call fact', p4)
+    p6 = Node('*', p1, p5)
+  value-number array:
+    1 | id        |   | to entry for n
+    2 | num       | 1 |
+    3 | -         | 1 | 2
+    4 | call fact | 3 |
+    5 | *         | 1 | 4
+  common subexpressions: node 1 (2 parents)
+
+mission total, line 25: s += a[i]
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-i)
+    p2 = Node('[]', entry-a, p1)
+  value-number array:
+    1 | id |                | to entry for i
+    2 | [] | to entry for a | 1
+  no common subexpressions
+
+mission greet, line 31: if who == ''
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-who)
+    p2 = Leaf(str, '')
+    p3 = Node('==', p1, p2)
+  value-number array:
+    1 | id  |    | to entry for who
+    2 | str | '' |
+    3 | ==  | 1  | 2
+  no common subexpressions
+
+mission greet, line 34: beam 'hello, ' + who
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(str, 'hello, ')
+    p2 = Leaf(id, entry-who)
+    p3 = Node('+', p1, p2)
+  value-number array:
+    1 | str | 'hello, ' |
+    2 | id  |           | to entry for who
+    3 | +   | 1         | 2
+  no common subexpressions
+
+launch, line 43: if age < 0
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-age)
+    p2 = Leaf(num, 0)
+    p3 = Node('<', p1, p2)
+  value-number array:
+    1 | id  |   | to entry for age
+    2 | num | 0 |
+    3 | <   | 1 | 2
+  no common subexpressions
+
+launch, line 45: if age in 18 to 60
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-age)
+    p2 = Leaf(num, 18)
+    p3 = Leaf(num, 60)
+    p4 = Node('in', p1, p2, p3)
+  value-number array:
+    1 | id  |    | to entry for age |
+    2 | num | 18 |                  |
+    3 | num | 60 |                  |
+    4 | in  | 1  | 2                | 3
+  no common subexpressions
+
+launch, line 46: beam real(age)
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-age)
+    p2 = Node('real()', p1)
+  value-number array:
+    1 | id     |   | to entry for age
+    2 | real() | 1 |
+  no common subexpressions
+
+launch, line 64: beam square(nums[i])
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-i)
+    p2 = Node('[]', entry-nums, p1)
+    p3 = Node('call square', p2)
+  value-number array:
+    1 | id          |                   | to entry for i
+    2 | []          | to entry for nums | 1
+    3 | call square | 2                 |
+  no common subexpressions
+
+launch, line 68: if i == 4
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-i.2)
+    p2 = Leaf(num, 4)
+    p3 = Node('==', p1, p2)
+  value-number array:
+    1 | id  |   | to entry for i.2
+    2 | num | 4 |
+    3 | ==  | 1 | 2
+  no common subexpressions
+
+launch, line 77: while x < limit
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-x)
+    p2 = Leaf(id, entry-limit)
+    p3 = Node('<', p1, p2)
+  value-number array:
+    1 | id |   | to entry for x
+    2 | id |   | to entry for limit
+    3 | <  | 1 | 2
+  no common subexpressions
+
+launch, line 79: if x == 3
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-x)
+    p2 = Leaf(num, 3)
+    p3 = Node('==', p1, p2)
+  value-number array:
+    1 | id  |   | to entry for x
+    2 | num | 3 |
+    3 | ==  | 1 | 2
+  no common subexpressions
+
+launch, line 83: while x > 0
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-x)
+    p2 = Leaf(num, 0)
+    p3 = Node('>', p1, p2)
+  value-number array:
+    1 | id  |   | to entry for x
+    2 | num | 0 |
+    3 | >   | 1 | 2
+  no common subexpressions
+
+launch, line 88: done = not x > 0 and on
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-x)
+    p2 = Leaf(num, 0)
+    p3 = Node('>', p1, p2)
+    p4 = Node('not', p3)
+    p5 = Leaf(bool, on)
+    p6 = Node('and', p4, p5)
+  value-number array:
+    1 | id   |    | to entry for x
+    2 | num  | 0  |
+    3 | >    | 1  | 2
+    4 | not  | 3  |
+    5 | bool | on |
+    6 | and  | 4  | 5
+  no common subexpressions
+
+launch, line 89: beam total(nums)
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(id, entry-nums)
+    p2 = Node('call total', p1)
+  value-number array:
+    1 | id         |   | to entry for nums
+    2 | call total | 1 |
+  no common subexpressions
+
+launch, line 89: beam fact(5)
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(num, 5)
+    p2 = Node('call fact', p1)
+  value-number array:
+    1 | num       | 5 |
+    2 | call fact | 1 |
+  no common subexpressions
+
+launch, line 90: beam add(2, 3)
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(num, 2)
+    p2 = Leaf(num, 3)
+    p3 = Node('call add', p1, p2)
+  value-number array:
+    1 | num      | 2 |
+    2 | num      | 3 |
+    3 | call add | 1 | 2
+  no common subexpressions
+
+launch, line 90: beam add(2.5, 1)
+  steps (Leaf and Node return an existing node when there is one):
+    p1 = Leaf(num, 2.5)
+    p2 = Leaf(num, 1)
+    p3 = Node('real()', p2)
+    p4 = Node('call add', p1, p3)
+  value-number array:
+    1 | num      | 2.5 |
+    2 | num      | 1   |
+    3 | real()   | 2   |
+    4 | call add | 1   | 3
+  no common subexpressions
+(exit code 0)

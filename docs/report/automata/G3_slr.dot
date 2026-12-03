@@ -1,0 +1,30 @@
+digraph automaton {
+  rankdir=LR;
+  node [shape=box, fontname="monospace"];
+  I0 [label="I0\lS' -> . S\lS -> . L = R\lS -> . R\lL -> . * R\lL -> . id\lR -> . L\l"];
+  I1 [label="I1\lS' -> S .\l", style=filled, fillcolor="#e3f2fd"];
+  I2 [label="I2\lS -> L . = R\lR -> L .\l", style=filled, fillcolor="#ffcdd2", color="#c62828"];
+  I3 [label="I3\lS -> R .\l", style=filled, fillcolor="#e3f2fd"];
+  I4 [label="I4\lL -> * . R\lR -> . L\lL -> . * R\lL -> . id\l"];
+  I5 [label="I5\lL -> id .\l", style=filled, fillcolor="#e3f2fd"];
+  I6 [label="I6\lS -> L = . R\lR -> . L\lL -> . * R\lL -> . id\l"];
+  I7 [label="I7\lL -> * R .\l", style=filled, fillcolor="#e3f2fd"];
+  I8 [label="I8\lR -> L .\l", style=filled, fillcolor="#e3f2fd"];
+  I9 [label="I9\lS -> L = R .\l", style=filled, fillcolor="#e3f2fd"];
+  I0 -> I1 [label="S"];
+  I0 -> I2 [label="L"];
+  I0 -> I3 [label="R"];
+  I0 -> I4 [label="*"];
+  I0 -> I5 [label="id"];
+  I2 -> I6 [label="="];
+  I4 -> I7 [label="R"];
+  I4 -> I8 [label="L"];
+  I4 -> I4 [label="*"];
+  I4 -> I5 [label="id"];
+  I6 -> I9 [label="R"];
+  I6 -> I8 [label="L"];
+  I6 -> I4 [label="*"];
+  I6 -> I5 [label="id"];
+  accept [shape=doublecircle, label="accept"];
+  I1 -> accept [label="$"];
+}

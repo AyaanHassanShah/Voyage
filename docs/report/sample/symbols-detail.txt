@@ -1,0 +1,71 @@
+$ python voy.py examples/sample.voy --symbols-detail < examples/sample.in
+=== SYMBOLS (DETAIL) ===
+scope 0: global (level 0, whole program)
+  size(any[]) -> int  builtin
+  square(int) -> int  mission  line 2  ir square
+  add(int, int) -> int  mission  line 6  ir add$ii
+  add(real, real) -> real  mission  line 10  ir add$rr
+  fact(int) -> int  mission  line 14  ir fact
+  total(int[]) -> int  mission  line 22  ir total
+  greet(str)  mission  line 30  ir greet
+  limit: int  variable  line 37  ir limit
+  nums: int[] size 3  variable  line 38  ir nums
+  scope 1: mission square (level 1, inside scope 0, line 2)
+    n: int  parameter  line 2  ir n
+  scope 2: mission add$ii (level 1, inside scope 0, line 6)
+    a: int  parameter  line 6  ir a
+    b: int  parameter  line 6  ir b
+  scope 3: mission add$rr (level 1, inside scope 0, line 10)
+    a: real  parameter  line 10  ir a
+    b: real  parameter  line 10  ir b
+  scope 4: mission fact (level 1, inside scope 0, line 14)
+    n: int  parameter  line 14  ir n
+    scope 5: if (level 2, inside scope 4, line 15)
+      (no names)
+    scope 6: else (level 2, inside scope 4, line 15)
+      (no names)
+  scope 7: mission total (level 1, inside scope 0, line 22)
+    a: int[]  parameter  line 22  ir a
+    s: int  variable  line 23  ir s
+    scope 8: orbit from (level 2, inside scope 7, line 24)
+      i: int  loop variable  line 24  ir i
+  scope 9: mission greet (level 1, inside scope 0, line 30)
+    who: str  parameter  line 30  ir who
+    scope 10: if (level 2, inside scope 9, line 31)
+      (no names)
+  scope 11: launch (level 1, inside scope 0, line 40)
+    age: int  variable  line 41  ir age
+    grade: chr  variable  line 57  ir grade
+    x: int  variable  line 76  ir x
+    done: bit  variable  line 88  ir done
+    scope 12: if (level 2, inside scope 11, line 43)
+      (no names)
+    scope 13: elif (level 2, inside scope 11, line 45)
+      (no names)
+    scope 14: else (level 2, inside scope 11, line 43)
+      (no names)
+    scope 15: hit (level 2, inside scope 11, line 52)
+      (no names)
+    scope 16: hit (level 2, inside scope 11, line 53)
+      (no names)
+    scope 17: miss (level 2, inside scope 11, line 54)
+      (no names)
+    scope 18: hit (level 2, inside scope 11, line 59)
+      (no names)
+    scope 19: hit (level 2, inside scope 11, line 60)
+      (no names)
+    scope 20: orbit from (level 2, inside scope 11, line 63)
+      i: int  loop variable  line 63  ir i
+    scope 21: orbit from (level 2, inside scope 11, line 67)
+      i: int  loop variable  line 67  ir i.2
+      scope 22: if (level 3, inside scope 21, line 68)
+        (no names)
+    scope 23: orbit times (level 2, inside scope 11, line 72)
+      (no names)
+    scope 24: orbit while (level 2, inside scope 11, line 77)
+      (no names)
+      scope 25: if (level 3, inside scope 24, line 79)
+        (no names)
+    scope 26: orbit again (level 2, inside scope 11, line 83)
+      (no names)
+(exit code 0)

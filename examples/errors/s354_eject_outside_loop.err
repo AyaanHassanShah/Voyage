@@ -1,0 +1,1 @@
+s354_eject_outside_loop.voy:3:3: error[S354]: 'eject' can only be used inside a loop

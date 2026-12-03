@@ -1,0 +1,1 @@
+s313_condition_not_bit.voy:3:6: error[S313]: the condition of 'if' must be of type bit, not int

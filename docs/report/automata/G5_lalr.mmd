@@ -1,0 +1,25 @@
+flowchart LR
+  I0["I0<br/>[S' -#62; . S, $]<br/>[S -#62; . C C, $]<br/>[C -#62; . c C, c/d]<br/>[C -#62; . d, c/d]"]
+  I1["I1<br/>[S' -#62; S ., $]"]
+  I2["I2<br/>[S -#62; C . C, $]<br/>[C -#62; . c C, $]<br/>[C -#62; . d, $]"]
+  I3["I3 merged from LR(1) I3 + I6<br/>[C -#62; c . C, c/d/$]<br/>[C -#62; . c C, c/d/$]<br/>[C -#62; . d, c/d/$]"]
+  I4["I4 merged from LR(1) I4 + I7<br/>[C -#62; d ., c/d/$]"]
+  I5["I5<br/>[S -#62; C C ., $]"]
+  I6["I6 merged from LR(1) I8 + I9<br/>[C -#62; c C ., c/d/$]"]
+  ACCEPT(("accept"))
+  I0 -->|"S"| I1
+  I0 -->|"C"| I2
+  I0 -->|"c"| I3
+  I0 -->|"d"| I4
+  I2 -->|"C"| I5
+  I2 -->|"c"| I3
+  I2 -->|"d"| I4
+  I3 -->|"C"| I6
+  I3 -->|"c"| I3
+  I3 -->|"d"| I4
+  I1 -->|"$"| ACCEPT
+  classDef complete fill:#e3f2fd,stroke:#1565c0
+  classDef conflict fill:#ffcdd2,stroke:#c62828,stroke-width:2px
+  classDef accept fill:#c8e6c9,stroke:#2e7d32
+  class I1,I4,I5,I6 complete
+  class ACCEPT accept

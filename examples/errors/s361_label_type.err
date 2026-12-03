@@ -1,0 +1,1 @@
+s361_label_type.voy:5:9: error[S361]: 'hit' label of type chr does not match the subject type int

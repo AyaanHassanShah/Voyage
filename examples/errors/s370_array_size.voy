@@ -1,0 +1,4 @@
+-- stage: 4
+launch
+  int a[0].
+halt

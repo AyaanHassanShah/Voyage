@@ -1,0 +1,23 @@
+digraph automaton {
+  rankdir=LR;
+  node [shape=box, fontname="monospace"];
+  I0 [label="I0\lS' -> . S\lS -> . C C\lC -> . c C\lC -> . d\l"];
+  I1 [label="I1\lS' -> S .\l", style=filled, fillcolor="#e3f2fd"];
+  I2 [label="I2\lS -> C . C\lC -> . c C\lC -> . d\l"];
+  I3 [label="I3\lC -> c . C\lC -> . c C\lC -> . d\l"];
+  I4 [label="I4\lC -> d .\l", style=filled, fillcolor="#e3f2fd"];
+  I5 [label="I5\lS -> C C .\l", style=filled, fillcolor="#e3f2fd"];
+  I6 [label="I6\lC -> c C .\l", style=filled, fillcolor="#e3f2fd"];
+  I0 -> I1 [label="S"];
+  I0 -> I2 [label="C"];
+  I0 -> I3 [label="c"];
+  I0 -> I4 [label="d"];
+  I2 -> I5 [label="C"];
+  I2 -> I3 [label="c"];
+  I2 -> I4 [label="d"];
+  I3 -> I6 [label="C"];
+  I3 -> I3 [label="c"];
+  I3 -> I4 [label="d"];
+  accept [shape=doublecircle, label="accept"];
+  I1 -> accept [label="$"];
+}

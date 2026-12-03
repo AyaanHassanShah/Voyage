@@ -1,0 +1,32 @@
+digraph character {
+  rankdir=LR;
+  node [shape=circle];
+  begin [shape=point];
+  begin -> s0;
+  s0 [label="0", shape=circle];
+  s1 [label="1\nif stuck: error L103", shape=circle];
+  s2 [label="2\nif stuck: error L103", shape=circle];
+  s3 [label="3\nif stuck: error L103", shape=circle];
+  s4 [label="4\naccept CHR_LIT", shape=doublecircle];
+  s5 [label="5\nif stuck: error L103", shape=circle];
+  s6 [label="6\nerror L105", shape=doublecircle];
+  s7 [label="7\nerror L104", shape=doublecircle];
+  s8 [label="8\nif stuck: error L103", shape=circle];
+  s9 [label="9\nerror L106", shape=doublecircle];
+  s10 [label="10\nif stuck: error L103", shape=circle];
+  s0 -> s1 [label="backtick"];
+  s1 -> s2 [label="backslash"];
+  s1 -> s3 [label="escape_letter, other"];
+  s1 -> s7 [label="backtick"];
+  s2 -> s3 [label="backtick, backslash, escape_letter"];
+  s2 -> s8 [label="other"];
+  s3 -> s4 [label="backtick"];
+  s3 -> s5 [label="escape_letter, other"];
+  s3 -> s10 [label="backslash"];
+  s5 -> s5 [label="escape_letter, other"];
+  s5 -> s6 [label="backtick"];
+  s5 -> s10 [label="backslash"];
+  s8 -> s8 [label="backslash, escape_letter, other"];
+  s8 -> s9 [label="backtick"];
+  s10 -> s5 [label="backtick, backslash, escape_letter, other"];
+}

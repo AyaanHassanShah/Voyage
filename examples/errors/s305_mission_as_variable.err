@@ -1,0 +1,1 @@
+s305_mission_as_variable.voy:5:11: error[S305]: 'greet' is a mission; call it with parentheses, e.g. greet(...)

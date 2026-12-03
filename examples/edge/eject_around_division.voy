@@ -1,0 +1,15 @@
+-- Edge case (Part C safety): an invariant division between two ejects. The division's
+-- block does not dominate the first eject's exit, so it must stay in the loop.
+launch
+  int y.
+  int z.
+  listen y.
+  listen z.
+  int x = 0.
+  orbit i from 1 to 10
+    if i == 3 then eject. end
+    x = x + y / z.
+    if x > 50 then eject. end
+  end
+  beam x.
+halt

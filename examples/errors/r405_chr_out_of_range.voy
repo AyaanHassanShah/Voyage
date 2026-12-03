@@ -1,0 +1,6 @@
+-- stage: 5
+launch
+  int n.
+  listen n.
+  beam chr(n).
+halt

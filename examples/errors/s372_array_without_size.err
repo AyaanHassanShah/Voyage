@@ -1,0 +1,1 @@
+s372_array_without_size.voy:3:7: error[S372]: array 'a' needs a size or an initializer list

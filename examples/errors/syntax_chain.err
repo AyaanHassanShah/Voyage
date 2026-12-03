@@ -1,0 +1,2 @@
+syntax_chain.voy:3:17: error[P203]: comparison operators cannot be chained; write 'a < b and b < c' instead of 'a < b < c'
+syntax_chain.voy:4:18: error[P203]: comparison operators cannot be chained; write 'a == b and b == c' instead of 'a == b == c'

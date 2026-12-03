@@ -1,0 +1,26 @@
+-- stage: 4
+mission int fib(int n)
+  if n < 2 then
+    land n.
+  end
+  land fib(n - 1) + fib(n - 2).
+end
+
+mission real half(real v)
+  land v / 2.
+end
+
+mission str show(int v)
+  land 'int ' + str(v).
+end
+
+mission str show(real v)
+  land 'real ' + str(v).
+end
+
+launch
+  beam fib(10).
+  beam half(7).
+  beam show(3), show(2.5).
+  beam show(half(3)).
+halt

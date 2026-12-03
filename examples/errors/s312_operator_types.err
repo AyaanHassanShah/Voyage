@@ -1,0 +1,1 @@
+s312_operator_types.voy:3:10: error[S312]: operator '+' cannot be applied to int and str

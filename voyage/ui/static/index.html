@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Voyage interface (Stage 9B). Served by voyage/ui/server.py; every file it uses is
+     in this folder, so it works offline. Scripts: util (helpers), editor, graph
+     (drawings), views and views_front (result tabs), tables (Phase 3 toolkit), app
+     (start-up and wiring), loaded in this order. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voyage compiler</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Voyage</h1>
+    <span class="subtitle">compiler explorer: every phase of one program</span>
+    <span id="status" class="status">ready</span>
+  </header>
+  <main class="layout">
+    <section class="left" aria-label="program">
+      <div class="toolbar">
+        <select id="examples" aria-label="examples">
+          <option value="">examples&hellip;</option>
+        </select>
+        <button id="run" class="primary" title="compile and run (Ctrl+Enter)">Run</button>
+        <button id="compile" title="compile only, without running">Compile</button>
+        <label>registers <select id="regs"></select></label>
+        <label class="check"><input type="checkbox" id="optimize" checked> optimizer</label>
+      </div>
+      <div id="editor" class="editor"></div>
+      <label class="input-label" for="input">program input (read by <code>listen</code>)</label>
+      <textarea id="input" class="input" spellcheck="false"></textarea>
+    </section>
+    <section class="right" aria-label="phases">
+      <nav id="tabs" class="tabs" role="tablist"></nav>
+      <div id="panels" class="panels"></div>
+    </section>
+  </main>
+  <script src="/static/util.js"></script>
+  <script src="/static/editor.js"></script>
+  <script src="/static/graph.js"></script>
+  <script src="/static/views.js"></script>
+  <script src="/static/views_front.js"></script>
+  <script src="/static/tables.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

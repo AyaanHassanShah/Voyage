@@ -1,0 +1,4 @@
+-- stage: 4
+launch
+  int x = 2.5.
+halt

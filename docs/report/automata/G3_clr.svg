@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lr-svg" width="1165.6" height="720.0" viewBox="0 0 1165.6 720.0">
+<title>G3 CLR(1) automaton</title>
+<style>
+  .lr-state rect { fill: #ffffff; stroke: #555555; stroke-width: 1.2; }
+  .lr-complete rect { fill: #e3f2fd; stroke: #1565c0; }
+  .lr-conflict rect { fill: #ffcdd2; stroke: #c62828; stroke-width: 2.4; }
+  .lr-accept circle { fill: #c8e6c9; stroke: #2e7d32; stroke-width: 2; }
+  .lr-edge { fill: none; stroke: #444444; stroke-width: 1.2; }
+  .lr-arrow { fill: #444444; }
+  .lr-svg text { font-family: monospace; font-size: 12px; fill: #222222; }
+  .lr-svg .lr-label { fill: #0d47a1; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; }
+</style>
+<defs>
+<marker id="lr-arrow-g3-clr1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+<path class="lr-arrow" d="M 0 0 L 10 5 L 0 10 z"/>
+</marker>
+</defs>
+<rect width="1165.6" height="720.0" fill="#ffffff"/>
+<path class="lr-edge" d="M 162.4 136.0 C 222.8 136.0 222.8 96.0 283.2 96.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="222.8" y="112.0" text-anchor="middle">S</text>
+<path class="lr-edge" d="M 162.4 136.0 C 217.4 136.0 217.4 208.0 272.4 208.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="217.4" y="168.0" text-anchor="middle">L</text>
+<path class="lr-edge" d="M 162.4 136.0 C 224.6 136.0 224.6 320.0 286.8 320.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="224.6" y="224.0" text-anchor="middle">R</text>
+<path class="lr-edge" d="M 162.4 136.0 C 217.4 136.0 217.4 448.0 272.4 448.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="217.4" y="288.0" text-anchor="middle">*</text>
+<path class="lr-edge" d="M 162.4 136.0 C 219.2 136.0 219.2 576.0 276.0 576.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="219.2" y="352.0" text-anchor="middle">id</text>
+<path class="lr-edge" d="M 410.8 208.0 C 465.8 208.0 465.8 120.0 520.8 120.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="465.8" y="160.0" text-anchor="middle">=</text>
+<path class="lr-edge" d="M 410.8 448.0 C 465.8 448.0 465.8 248.0 520.8 248.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="465.8" y="344.0" text-anchor="middle">R</text>
+<path class="lr-edge" d="M 410.8 448.0 C 469.4 448.0 469.4 352.0 528.0 352.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="469.4" y="396.0" text-anchor="middle">L</text>
+<path class="lr-edge" d="M 327.6 400.0 C 301.6 356.0 381.6 356.0 355.6 400.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="341.6" y="360.0" text-anchor="middle">*</text>
+<path class="lr-edge" d="M 410.8 448.0 C 470.8 448.0 470.8 576.0 407.2 576.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="455.3" y="508.0" text-anchor="middle">id</text>
+<path class="lr-edge" d="M 659.2 120.0 C 714.2 120.0 714.2 96.0 769.2 96.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="714.2" y="104.0" text-anchor="middle">R</text>
+<path class="lr-edge" d="M 659.2 120.0 C 721.4 120.0 721.4 200.0 783.6 200.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="721.4" y="156.0" text-anchor="middle">L</text>
+<path class="lr-edge" d="M 659.2 120.0 C 717.8 120.0 717.8 328.0 776.4 328.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="717.8" y="220.0" text-anchor="middle">*</text>
+<path class="lr-edge" d="M 659.2 120.0 C 719.6 120.0 719.6 456.0 780.0 456.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="719.6" y="284.0" text-anchor="middle">id</text>
+<path class="lr-edge" d="M 900.4 328.0 C 959.0 328.0 959.0 96.0 1017.6 96.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="959.0" y="208.0" text-anchor="middle">R</text>
+<path class="lr-edge" d="M 900.4 328.0 C 960.4 328.0 960.4 200.0 893.2 200.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="944.5" y="260.0" text-anchor="middle">L</text>
+<path class="lr-edge" d="M 824.4 280.0 C 798.4 236.0 878.4 236.0 852.4 280.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="838.4" y="240.0" text-anchor="middle">*</text>
+<path class="lr-edge" d="M 900.4 328.0 C 960.4 328.0 960.4 456.0 896.8 456.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="944.9" y="388.0" text-anchor="middle">id</text>
+<path class="lr-edge" d="M 400.0 96.0 C 482.0 96.0 482.0 458.0 564.0 458.0" marker-end="url(#lr-arrow-g3-clr1)"/>
+<text class="lr-label" x="482.0" y="273.0" text-anchor="middle">$</text>
+<g class="lr-state" data-state="I0">
+<rect x="24.0" y="72.0" width="138.4" height="128.0" rx="4"/>
+<text x="32.0" y="92.0" font-weight="bold">I0</text>
+<text x="32.0" y="108.0">[S&#x27; -&gt; . S, $]</text>
+<text x="32.0" y="124.0">[S -&gt; . L = R, $]</text>
+<text x="32.0" y="140.0">[S -&gt; . R, $]</text>
+<text x="32.0" y="156.0">[L -&gt; . * R, =/$]</text>
+<text x="32.0" y="172.0">[L -&gt; . id, =/$]</text>
+<text x="32.0" y="188.0">[R -&gt; . L, $]</text>
+</g>
+<g class="lr-state lr-complete" data-state="I1">
+<rect x="283.2" y="72.0" width="116.8" height="48.0" rx="4"/>
+<text x="291.2" y="92.0" font-weight="bold">I1</text>
+<text x="291.2" y="108.0">[S&#x27; -&gt; S ., $]</text>
+</g>
+<g class="lr-state lr-complete" data-state="I2">
+<rect x="272.4" y="176.0" width="138.4" height="64.0" rx="4"/>
+<text x="280.4" y="196.0" font-weight="bold">I2</text>
+<text x="280.4" y="212.0">[S -&gt; L . = R, $]</text>
+<text x="280.4" y="228.0">[R -&gt; L ., $]</text>
+</g>
+<g class="lr-state lr-complete" data-state="I3">
+<rect x="286.8" y="296.0" width="109.6" height="48.0" rx="4"/>
+<text x="294.8" y="316.0" font-weight="bold">I3</text>
+<text x="294.8" y="332.0">[S -&gt; R ., $]</text>
+</g>
+<g class="lr-state" data-state="I4">
+<rect x="272.4" y="400.0" width="138.4" height="96.0" rx="4"/>
+<text x="280.4" y="420.0" font-weight="bold">I4</text>
+<text x="280.4" y="436.0">[L -&gt; * . R, =/$]</text>
+<text x="280.4" y="452.0">[R -&gt; . L, =/$]</text>
+<text x="280.4" y="468.0">[L -&gt; . * R, =/$]</text>
+<text x="280.4" y="484.0">[L -&gt; . id, =/$]</text>
+</g>
+<g class="lr-state lr-complete" data-state="I5">
+<rect x="276.0" y="552.0" width="131.2" height="48.0" rx="4"/>
+<text x="284.0" y="572.0" font-weight="bold">I5</text>
+<text x="284.0" y="588.0">[L -&gt; id ., =/$]</text>
+</g>
+<g class="lr-state" data-state="I6">
+<rect x="520.8" y="72.0" width="138.4" height="96.0" rx="4"/>
+<text x="528.8" y="92.0" font-weight="bold">I6</text>
+<text x="528.8" y="108.0">[S -&gt; L = . R, $]</text>
+<text x="528.8" y="124.0">[R -&gt; . L, $]</text>
+<text x="528.8" y="140.0">[L -&gt; . * R, $]</text>
+<text x="528.8" y="156.0">[L -&gt; . id, $]</text>
+</g>
+<g class="lr-state lr-complete" data-state="I7">
+<rect x="520.8" y="224.0" width="138.4" height="48.0" rx="4"/>
+<text x="528.8" y="244.0" font-weight="bold">I7</text>
+<text x="528.8" y="260.0">[L -&gt; * R ., =/$]</text>
+</g>
+<g class="lr-state lr-complete" data-state="I8">
+<rect x="528.0" y="328.0" width="124.0" height="48.0" rx="4"/>
+<text x="536.0" y="348.0" font-weight="bold">I8</text>
+<text x="536.0" y="364.0">[R -&gt; L ., =/$]</text>
+</g>
+<g class="lr-state lr-complete" data-state="I9">
+<rect x="769.2" y="72.0" width="138.4" height="48.0" rx="4"/>
+<text x="777.2" y="92.0" font-weight="bold">I9</text>
+<text x="777.2" y="108.0">[S -&gt; L = R ., $]</text>
+</g>
+<g class="lr-state lr-complete" data-state="I10">
+<rect x="783.6" y="176.0" width="109.6" height="48.0" rx="4"/>
+<text x="791.6" y="196.0" font-weight="bold">I10</text>
+<text x="791.6" y="212.0">[R -&gt; L ., $]</text>
+</g>
+<g class="lr-state" data-state="I11">
+<rect x="776.4" y="280.0" width="124.0" height="96.0" rx="4"/>
+<text x="784.4" y="300.0" font-weight="bold">I11</text>
+<text x="784.4" y="316.0">[L -&gt; * . R, $]</text>
+<text x="784.4" y="332.0">[R -&gt; . L, $]</text>
+<text x="784.4" y="348.0">[L -&gt; . * R, $]</text>
+<text x="784.4" y="364.0">[L -&gt; . id, $]</text>
+</g>
+<g class="lr-state lr-complete" data-state="I12">
+<rect x="780.0" y="432.0" width="116.8" height="48.0" rx="4"/>
+<text x="788.0" y="452.0" font-weight="bold">I12</text>
+<text x="788.0" y="468.0">[L -&gt; id ., $]</text>
+</g>
+<g class="lr-state lr-complete" data-state="I13">
+<rect x="1017.6" y="72.0" width="124.0" height="48.0" rx="4"/>
+<text x="1025.6" y="92.0" font-weight="bold">I13</text>
+<text x="1025.6" y="108.0">[L -&gt; * R ., $]</text>
+</g>
+<g class="lr-accept">
+<circle cx="590.0" cy="458.0" r="26"/>
+<text x="590.0" y="462.0" text-anchor="middle">accept</text>
+</g>
+</svg>

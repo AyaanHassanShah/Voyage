@@ -1,0 +1,14 @@
+-- Edge case (Part C safety): a while loop that runs zero times holds x / z with z = 0.
+-- The division must not be hoisted, so no R402 happens.
+launch
+  int x.
+  int z.
+  listen x.
+  listen z.
+  int s = 0.
+  orbit while x < 0
+    s = s + x / z.
+    x = x + 1.
+  end
+  beam s.
+halt

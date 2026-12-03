@@ -1,0 +1,1 @@
+s360_aim_subject_type.voy:3:7: error[S360]: 'aim' needs an int or chr subject, not str

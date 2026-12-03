@@ -1,0 +1,236 @@
+flowchart LR
+  I0["I0<br/>Or' -#62; . Or<br/>Or -#62; . Or or And<br/>Or -#62; . And<br/>And -#62; . And and Not<br/>And -#62; . Not<br/>Not -#62; . not Not<br/>Not -#62; . Eq<br/>Eq -#62; . Rel == Rel<br/>Eq -#62; . Rel != Rel<br/>Eq -#62; . Rel<br/>Rel -#62; . Add #60; Add<br/>Rel -#62; . Add #62; Add<br/>Rel -#62; . Add #60;= Add<br/>Rel -#62; . Add #62;= Add<br/>Rel -#62; . Add<br/>Add -#62; . Add + Mul<br/>Add -#62; . Add - Mul<br/>Add -#62; . Mul<br/>Mul -#62; . Mul * Unary<br/>Mul -#62; . Mul / Unary<br/>Mul -#62; . Mul % Unary<br/>Mul -#62; . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I1["I1<br/>Or' -#62; Or .<br/>Or -#62; Or . or And"]
+  I2["I2<br/>Or -#62; And .<br/>And -#62; And . and Not"]
+  I3["I3<br/>And -#62; Not ."]
+  I4["I4<br/>Not -#62; not . Not<br/>Not -#62; . not Not<br/>Not -#62; . Eq<br/>Eq -#62; . Rel == Rel<br/>Eq -#62; . Rel != Rel<br/>Eq -#62; . Rel<br/>Rel -#62; . Add #60; Add<br/>Rel -#62; . Add #62; Add<br/>Rel -#62; . Add #60;= Add<br/>Rel -#62; . Add #62;= Add<br/>Rel -#62; . Add<br/>Add -#62; . Add + Mul<br/>Add -#62; . Add - Mul<br/>Add -#62; . Mul<br/>Mul -#62; . Mul * Unary<br/>Mul -#62; . Mul / Unary<br/>Mul -#62; . Mul % Unary<br/>Mul -#62; . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I5["I5<br/>Not -#62; Eq ."]
+  I6["I6<br/>Eq -#62; Rel . == Rel<br/>Eq -#62; Rel . != Rel<br/>Eq -#62; Rel ."]
+  I7["I7<br/>Rel -#62; Add . #60; Add<br/>Rel -#62; Add . #62; Add<br/>Rel -#62; Add . #60;= Add<br/>Rel -#62; Add . #62;= Add<br/>Rel -#62; Add .<br/>Add -#62; Add . + Mul<br/>Add -#62; Add . - Mul"]
+  I8["I8<br/>Add -#62; Mul .<br/>Mul -#62; Mul . * Unary<br/>Mul -#62; Mul . / Unary<br/>Mul -#62; Mul . % Unary"]
+  I9["I9<br/>Mul -#62; Unary ."]
+  I10["I10<br/>Unary -#62; - . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I11["I11<br/>Unary -#62; Prim ."]
+  I12["I12<br/>Prim -#62; ( . Or )<br/>Or -#62; . Or or And<br/>Or -#62; . And<br/>And -#62; . And and Not<br/>And -#62; . Not<br/>Not -#62; . not Not<br/>Not -#62; . Eq<br/>Eq -#62; . Rel == Rel<br/>Eq -#62; . Rel != Rel<br/>Eq -#62; . Rel<br/>Rel -#62; . Add #60; Add<br/>Rel -#62; . Add #62; Add<br/>Rel -#62; . Add #60;= Add<br/>Rel -#62; . Add #62;= Add<br/>Rel -#62; . Add<br/>Add -#62; . Add + Mul<br/>Add -#62; . Add - Mul<br/>Add -#62; . Mul<br/>Mul -#62; . Mul * Unary<br/>Mul -#62; . Mul / Unary<br/>Mul -#62; . Mul % Unary<br/>Mul -#62; . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I13["I13<br/>Prim -#62; id ."]
+  I14["I14<br/>Prim -#62; num ."]
+  I15["I15<br/>Or -#62; Or or . And<br/>And -#62; . And and Not<br/>And -#62; . Not<br/>Not -#62; . not Not<br/>Not -#62; . Eq<br/>Eq -#62; . Rel == Rel<br/>Eq -#62; . Rel != Rel<br/>Eq -#62; . Rel<br/>Rel -#62; . Add #60; Add<br/>Rel -#62; . Add #62; Add<br/>Rel -#62; . Add #60;= Add<br/>Rel -#62; . Add #62;= Add<br/>Rel -#62; . Add<br/>Add -#62; . Add + Mul<br/>Add -#62; . Add - Mul<br/>Add -#62; . Mul<br/>Mul -#62; . Mul * Unary<br/>Mul -#62; . Mul / Unary<br/>Mul -#62; . Mul % Unary<br/>Mul -#62; . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I16["I16<br/>And -#62; And and . Not<br/>Not -#62; . not Not<br/>Not -#62; . Eq<br/>Eq -#62; . Rel == Rel<br/>Eq -#62; . Rel != Rel<br/>Eq -#62; . Rel<br/>Rel -#62; . Add #60; Add<br/>Rel -#62; . Add #62; Add<br/>Rel -#62; . Add #60;= Add<br/>Rel -#62; . Add #62;= Add<br/>Rel -#62; . Add<br/>Add -#62; . Add + Mul<br/>Add -#62; . Add - Mul<br/>Add -#62; . Mul<br/>Mul -#62; . Mul * Unary<br/>Mul -#62; . Mul / Unary<br/>Mul -#62; . Mul % Unary<br/>Mul -#62; . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I17["I17<br/>Not -#62; not Not ."]
+  I18["I18<br/>Eq -#62; Rel == . Rel<br/>Rel -#62; . Add #60; Add<br/>Rel -#62; . Add #62; Add<br/>Rel -#62; . Add #60;= Add<br/>Rel -#62; . Add #62;= Add<br/>Rel -#62; . Add<br/>Add -#62; . Add + Mul<br/>Add -#62; . Add - Mul<br/>Add -#62; . Mul<br/>Mul -#62; . Mul * Unary<br/>Mul -#62; . Mul / Unary<br/>Mul -#62; . Mul % Unary<br/>Mul -#62; . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I19["I19<br/>Eq -#62; Rel != . Rel<br/>Rel -#62; . Add #60; Add<br/>Rel -#62; . Add #62; Add<br/>Rel -#62; . Add #60;= Add<br/>Rel -#62; . Add #62;= Add<br/>Rel -#62; . Add<br/>Add -#62; . Add + Mul<br/>Add -#62; . Add - Mul<br/>Add -#62; . Mul<br/>Mul -#62; . Mul * Unary<br/>Mul -#62; . Mul / Unary<br/>Mul -#62; . Mul % Unary<br/>Mul -#62; . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I20["I20<br/>Rel -#62; Add #60; . Add<br/>Add -#62; . Add + Mul<br/>Add -#62; . Add - Mul<br/>Add -#62; . Mul<br/>Mul -#62; . Mul * Unary<br/>Mul -#62; . Mul / Unary<br/>Mul -#62; . Mul % Unary<br/>Mul -#62; . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I21["I21<br/>Rel -#62; Add #62; . Add<br/>Add -#62; . Add + Mul<br/>Add -#62; . Add - Mul<br/>Add -#62; . Mul<br/>Mul -#62; . Mul * Unary<br/>Mul -#62; . Mul / Unary<br/>Mul -#62; . Mul % Unary<br/>Mul -#62; . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I22["I22<br/>Rel -#62; Add #60;= . Add<br/>Add -#62; . Add + Mul<br/>Add -#62; . Add - Mul<br/>Add -#62; . Mul<br/>Mul -#62; . Mul * Unary<br/>Mul -#62; . Mul / Unary<br/>Mul -#62; . Mul % Unary<br/>Mul -#62; . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I23["I23<br/>Rel -#62; Add #62;= . Add<br/>Add -#62; . Add + Mul<br/>Add -#62; . Add - Mul<br/>Add -#62; . Mul<br/>Mul -#62; . Mul * Unary<br/>Mul -#62; . Mul / Unary<br/>Mul -#62; . Mul % Unary<br/>Mul -#62; . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I24["I24<br/>Add -#62; Add + . Mul<br/>Mul -#62; . Mul * Unary<br/>Mul -#62; . Mul / Unary<br/>Mul -#62; . Mul % Unary<br/>Mul -#62; . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I25["I25<br/>Add -#62; Add - . Mul<br/>Mul -#62; . Mul * Unary<br/>Mul -#62; . Mul / Unary<br/>Mul -#62; . Mul % Unary<br/>Mul -#62; . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I26["I26<br/>Mul -#62; Mul * . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I27["I27<br/>Mul -#62; Mul / . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I28["I28<br/>Mul -#62; Mul % . Unary<br/>Unary -#62; . - Unary<br/>Unary -#62; . Prim<br/>Prim -#62; . ( Or )<br/>Prim -#62; . id<br/>Prim -#62; . num"]
+  I29["I29<br/>Unary -#62; - Unary ."]
+  I30["I30<br/>Prim -#62; ( Or . )<br/>Or -#62; Or . or And"]
+  I31["I31<br/>Or -#62; Or or And .<br/>And -#62; And . and Not"]
+  I32["I32<br/>And -#62; And and Not ."]
+  I33["I33<br/>Eq -#62; Rel == Rel ."]
+  I34["I34<br/>Eq -#62; Rel != Rel ."]
+  I35["I35<br/>Rel -#62; Add #60; Add .<br/>Add -#62; Add . + Mul<br/>Add -#62; Add . - Mul"]
+  I36["I36<br/>Rel -#62; Add #62; Add .<br/>Add -#62; Add . + Mul<br/>Add -#62; Add . - Mul"]
+  I37["I37<br/>Rel -#62; Add #60;= Add .<br/>Add -#62; Add . + Mul<br/>Add -#62; Add . - Mul"]
+  I38["I38<br/>Rel -#62; Add #62;= Add .<br/>Add -#62; Add . + Mul<br/>Add -#62; Add . - Mul"]
+  I39["I39<br/>Add -#62; Add + Mul .<br/>Mul -#62; Mul . * Unary<br/>Mul -#62; Mul . / Unary<br/>Mul -#62; Mul . % Unary"]
+  I40["I40<br/>Add -#62; Add - Mul .<br/>Mul -#62; Mul . * Unary<br/>Mul -#62; Mul . / Unary<br/>Mul -#62; Mul . % Unary"]
+  I41["I41<br/>Mul -#62; Mul * Unary ."]
+  I42["I42<br/>Mul -#62; Mul / Unary ."]
+  I43["I43<br/>Mul -#62; Mul % Unary ."]
+  I44["I44<br/>Prim -#62; ( Or ) ."]
+  ACCEPT(("accept"))
+  I0 -->|"Or"| I1
+  I0 -->|"And"| I2
+  I0 -->|"Not"| I3
+  I0 -->|"not"| I4
+  I0 -->|"Eq"| I5
+  I0 -->|"Rel"| I6
+  I0 -->|"Add"| I7
+  I0 -->|"Mul"| I8
+  I0 -->|"Unary"| I9
+  I0 -->|"-"| I10
+  I0 -->|"Prim"| I11
+  I0 -->|"("| I12
+  I0 -->|"id"| I13
+  I0 -->|"num"| I14
+  I1 -->|"or"| I15
+  I2 -->|"and"| I16
+  I4 -->|"Not"| I17
+  I4 -->|"not"| I4
+  I4 -->|"Eq"| I5
+  I4 -->|"Rel"| I6
+  I4 -->|"Add"| I7
+  I4 -->|"Mul"| I8
+  I4 -->|"Unary"| I9
+  I4 -->|"-"| I10
+  I4 -->|"Prim"| I11
+  I4 -->|"("| I12
+  I4 -->|"id"| I13
+  I4 -->|"num"| I14
+  I6 -->|"=="| I18
+  I6 -->|"!="| I19
+  I7 -->|"#60;"| I20
+  I7 -->|"#62;"| I21
+  I7 -->|"#60;="| I22
+  I7 -->|"#62;="| I23
+  I7 -->|"+"| I24
+  I7 -->|"-"| I25
+  I8 -->|"*"| I26
+  I8 -->|"/"| I27
+  I8 -->|"%"| I28
+  I10 -->|"Unary"| I29
+  I10 -->|"-"| I10
+  I10 -->|"Prim"| I11
+  I10 -->|"("| I12
+  I10 -->|"id"| I13
+  I10 -->|"num"| I14
+  I12 -->|"Or"| I30
+  I12 -->|"And"| I2
+  I12 -->|"Not"| I3
+  I12 -->|"not"| I4
+  I12 -->|"Eq"| I5
+  I12 -->|"Rel"| I6
+  I12 -->|"Add"| I7
+  I12 -->|"Mul"| I8
+  I12 -->|"Unary"| I9
+  I12 -->|"-"| I10
+  I12 -->|"Prim"| I11
+  I12 -->|"("| I12
+  I12 -->|"id"| I13
+  I12 -->|"num"| I14
+  I15 -->|"And"| I31
+  I15 -->|"Not"| I3
+  I15 -->|"not"| I4
+  I15 -->|"Eq"| I5
+  I15 -->|"Rel"| I6
+  I15 -->|"Add"| I7
+  I15 -->|"Mul"| I8
+  I15 -->|"Unary"| I9
+  I15 -->|"-"| I10
+  I15 -->|"Prim"| I11
+  I15 -->|"("| I12
+  I15 -->|"id"| I13
+  I15 -->|"num"| I14
+  I16 -->|"Not"| I32
+  I16 -->|"not"| I4
+  I16 -->|"Eq"| I5
+  I16 -->|"Rel"| I6
+  I16 -->|"Add"| I7
+  I16 -->|"Mul"| I8
+  I16 -->|"Unary"| I9
+  I16 -->|"-"| I10
+  I16 -->|"Prim"| I11
+  I16 -->|"("| I12
+  I16 -->|"id"| I13
+  I16 -->|"num"| I14
+  I18 -->|"Rel"| I33
+  I18 -->|"Add"| I7
+  I18 -->|"Mul"| I8
+  I18 -->|"Unary"| I9
+  I18 -->|"-"| I10
+  I18 -->|"Prim"| I11
+  I18 -->|"("| I12
+  I18 -->|"id"| I13
+  I18 -->|"num"| I14
+  I19 -->|"Rel"| I34
+  I19 -->|"Add"| I7
+  I19 -->|"Mul"| I8
+  I19 -->|"Unary"| I9
+  I19 -->|"-"| I10
+  I19 -->|"Prim"| I11
+  I19 -->|"("| I12
+  I19 -->|"id"| I13
+  I19 -->|"num"| I14
+  I20 -->|"Add"| I35
+  I20 -->|"Mul"| I8
+  I20 -->|"Unary"| I9
+  I20 -->|"-"| I10
+  I20 -->|"Prim"| I11
+  I20 -->|"("| I12
+  I20 -->|"id"| I13
+  I20 -->|"num"| I14
+  I21 -->|"Add"| I36
+  I21 -->|"Mul"| I8
+  I21 -->|"Unary"| I9
+  I21 -->|"-"| I10
+  I21 -->|"Prim"| I11
+  I21 -->|"("| I12
+  I21 -->|"id"| I13
+  I21 -->|"num"| I14
+  I22 -->|"Add"| I37
+  I22 -->|"Mul"| I8
+  I22 -->|"Unary"| I9
+  I22 -->|"-"| I10
+  I22 -->|"Prim"| I11
+  I22 -->|"("| I12
+  I22 -->|"id"| I13
+  I22 -->|"num"| I14
+  I23 -->|"Add"| I38
+  I23 -->|"Mul"| I8
+  I23 -->|"Unary"| I9
+  I23 -->|"-"| I10
+  I23 -->|"Prim"| I11
+  I23 -->|"("| I12
+  I23 -->|"id"| I13
+  I23 -->|"num"| I14
+  I24 -->|"Mul"| I39
+  I24 -->|"Unary"| I9
+  I24 -->|"-"| I10
+  I24 -->|"Prim"| I11
+  I24 -->|"("| I12
+  I24 -->|"id"| I13
+  I24 -->|"num"| I14
+  I25 -->|"Mul"| I40
+  I25 -->|"Unary"| I9
+  I25 -->|"-"| I10
+  I25 -->|"Prim"| I11
+  I25 -->|"("| I12
+  I25 -->|"id"| I13
+  I25 -->|"num"| I14
+  I26 -->|"Unary"| I41
+  I26 -->|"-"| I10
+  I26 -->|"Prim"| I11
+  I26 -->|"("| I12
+  I26 -->|"id"| I13
+  I26 -->|"num"| I14
+  I27 -->|"Unary"| I42
+  I27 -->|"-"| I10
+  I27 -->|"Prim"| I11
+  I27 -->|"("| I12
+  I27 -->|"id"| I13
+  I27 -->|"num"| I14
+  I28 -->|"Unary"| I43
+  I28 -->|"-"| I10
+  I28 -->|"Prim"| I11
+  I28 -->|"("| I12
+  I28 -->|"id"| I13
+  I28 -->|"num"| I14
+  I30 -->|")"| I44
+  I30 -->|"or"| I15
+  I31 -->|"and"| I16
+  I35 -->|"+"| I24
+  I35 -->|"-"| I25
+  I36 -->|"+"| I24
+  I36 -->|"-"| I25
+  I37 -->|"+"| I24
+  I37 -->|"-"| I25
+  I38 -->|"+"| I24
+  I38 -->|"-"| I25
+  I39 -->|"*"| I26
+  I39 -->|"/"| I27
+  I39 -->|"%"| I28
+  I40 -->|"*"| I26
+  I40 -->|"/"| I27
+  I40 -->|"%"| I28
+  I1 -->|"$"| ACCEPT
+  classDef complete fill:#e3f2fd,stroke:#1565c0
+  classDef conflict fill:#ffcdd2,stroke:#c62828,stroke-width:2px
+  classDef accept fill:#c8e6c9,stroke:#2e7d32
+  class I1,I2,I3,I5,I6,I7,I8,I9,I11,I13,I14,I17,I29,I31,I32,I33,I34,I35,I36,I37,I38,I39,I40,I41,I42,I43,I44 complete
+  class ACCEPT accept

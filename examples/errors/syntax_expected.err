@@ -1,0 +1,1 @@
+syntax_expected.voy:3:8: error[P201]: unexpected 'beam'; expected 'then'

@@ -1,0 +1,1 @@
+s315_whole_array_assignment.voy:5:5: error[S315]: cannot assign to the whole array 'a'; copy it element by element

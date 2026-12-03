@@ -1,0 +1,8 @@
+-- stage: 4
+launch
+  int x = 1.
+  int y = 1.
+  aim x
+    hit y beam 1.
+  end
+halt

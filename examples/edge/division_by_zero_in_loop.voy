@@ -1,0 +1,14 @@
+-- Edge case (Part C safety): a loop that does run divides by zero after printing. The
+-- R402 must come in the same pass, after the same output, in every version.
+launch
+  int n.
+  int z.
+  listen n.
+  listen z.
+  int q = 0.
+  orbit i from 1 to 5
+    beam i.
+    q = n / z.
+    beam q.
+  end
+halt

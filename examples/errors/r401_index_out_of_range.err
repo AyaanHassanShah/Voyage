@@ -1,0 +1,1 @@
+r401_index_out_of_range.voy:5:8: error[R401]: index 5 is out of range for array 'a' of size 3

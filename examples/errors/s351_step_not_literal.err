@@ -1,0 +1,1 @@
+s351_step_not_literal.voy:4:26: error[S351]: the step after 'by' must be an integer literal such as 2 or -1

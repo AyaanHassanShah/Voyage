@@ -1,0 +1,1 @@
+s342_exit_code_type.voy:3:3: error[S342]: the exit code given to 'land' in 'launch' must be an int, not str

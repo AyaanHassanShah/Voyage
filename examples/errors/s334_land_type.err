@@ -1,0 +1,1 @@
+s334_land_type.voy:3:3: error[S334]: 'land' value has type str, but mission 'f' returns int

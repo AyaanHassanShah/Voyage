@@ -1,0 +1,1 @@
+s355_skip_outside_loop.voy:3:3: error[S355]: 'skip' can only be used inside a loop

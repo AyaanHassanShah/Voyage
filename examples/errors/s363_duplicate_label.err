@@ -1,0 +1,1 @@
+s363_duplicate_label.voy:6:9: error[S363]: duplicate 'hit' label 1 (first used on line 5)

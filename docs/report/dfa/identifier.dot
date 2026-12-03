@@ -1,0 +1,10 @@
+digraph identifier {
+  rankdir=LR;
+  node [shape=circle];
+  begin [shape=point];
+  begin -> s0;
+  s0 [label="0", shape=circle];
+  s1 [label="1\naccept ID", shape=doublecircle];
+  s0 -> s1 [label="letter, underscore"];
+  s1 -> s1 [label="letter, digit, underscore"];
+}

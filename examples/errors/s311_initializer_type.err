@@ -1,0 +1,1 @@
+s311_initializer_type.voy:3:11: error[S311]: cannot initialize 'x' of type int with a value of type real

@@ -1,0 +1,246 @@
+$ python voy.py examples/sample.voy --triples < examples/sample.in
+=== TRIPLES ===
+global:
+| Statement No | Operator | Arg 1 | Arg 2 |
+| (0)          | =        | limit | 5     |
+| (1)          | []=      | nums  | 0     |
+| (2)          | =        | (1)   | 4     |
+| (3)          | []=      | nums  | 4     |
+| (4)          | =        | (3)   | 8     |
+| (5)          | []=      | nums  | 8     |
+| (6)          | =        | (5)   | 15    |
+
+function square(n):
+| Statement No | Operator | Arg 1 | Arg 2 |
+| (0)          | *        | n     | n     |
+| (1)          | return   | (0)   |       |
+
+function add$ii(a, b):
+| Statement No | Operator | Arg 1 | Arg 2 |
+| (0)          | +        | a     | b     |
+| (1)          | return   | (0)   |       |
+
+function add$rr(a, b):
+| Statement No | Operator | Arg 1 | Arg 2 |
+| (0)          | +        | a     | b     |
+| (1)          | return   | (0)   |       |
+
+function fact(n):
+| Statement No | Operator | Arg 1 | Arg 2 |
+| (0)          | <=       | n     | 1     |
+| (1)          | if-goto  | (0)   | (3)   |
+| (2)          | goto     | (5)   |       |
+| (3)          | return   | 1     |       |
+| (4)          | goto     | (10)  |       |
+| (5)          | -        | n     | 1     |
+| (6)          | param    | (5)   |       |
+| (7)          | call     | fact  | 1     |
+| (8)          | *        | n     | (7)   |
+| (9)          | return   | (8)   |       |
+| (10)         | return   |       |       |
+
+function total(a):
+| Statement No | Operator    | Arg 1 | Arg 2 |
+| (0)          | =           | s     | 0     |
+| (1)          | size        | a     |       |
+| (2)          | -           | (1)   | 1     |
+| (3)          | =           | i     | 0     |
+| (4)          | <=          | i     | (2)   |
+| (5)          | if-goto     | (4)   | (7)   |
+| (6)          | goto        | (15)  |       |
+| (7)          | boundscheck | a     | i     |
+| (8)          | *           | i     | 4     |
+| (9)          | =[]         | a     | (8)   |
+| (10)         | +           | s     | (9)   |
+| (11)         | =           | s     | (10)  |
+| (12)         | +           | i     | 1     |
+| (13)         | =           | i     | (12)  |
+| (14)         | goto        | (4)   |       |
+| (15)         | return      | s     |       |
+
+function greet(who):
+| Statement No | Operator | Arg 1     | Arg 2 |
+| (0)          | ==       | who       | ''    |
+| (1)          | if-goto  | (0)       | (3)   |
+| (2)          | goto     | (4)       |       |
+| (3)          | return   |           |       |
+| (4)          | +        | 'hello, ' | who   |
+| (5)          | param    | (4)       |       |
+| (6)          | call     | print     | 1     |
+| (7)          | call     | println   | 0     |
+| (8)          | return   |           |       |
+
+function launch():
+| Statement No | Operator    | Arg 1           | Arg 2 |
+| (0)          | call        | read_int        | 0     |
+| (1)          | =           | age             | (0)   |
+| (2)          | <           | age             | 0     |
+| (3)          | if-goto     | (2)             | (5)   |
+| (4)          | goto        | (9)             |       |
+| (5)          | param       | 'invalid age'   |       |
+| (6)          | call        | print           | 1     |
+| (7)          | call        | println         | 0     |
+| (8)          | goto        | (25)            |       |
+| (9)          | >=          | age             | 18    |
+| (10)         | if-goto     | (9)             | (12)  |
+| (11)         | goto        | (22)            |       |
+| (12)         | <=          | age             | 60    |
+| (13)         | if-goto     | (12)            | (15)  |
+| (14)         | goto        | (22)            |       |
+| (15)         | real        | age             |       |
+| (16)         | param       | 'working age:'  |       |
+| (17)         | call        | print           | 1     |
+| (18)         | param       | (15)            |       |
+| (19)         | call        | print           | 1     |
+| (20)         | call        | println         | 0     |
+| (21)         | goto        | (25)            |       |
+| (22)         | param       | 'outside range' |       |
+| (23)         | call        | print           | 1     |
+| (24)         | call        | println         | 0     |
+| (25)         | =           | T2              | age   |
+| (26)         | goto        | (39)            |       |
+| (27)         | param       | 'just adult'    |       |
+| (28)         | call        | print           | 1     |
+| (29)         | call        | println         | 0     |
+| (30)         | goto        | (46)            |       |
+| (31)         | param       | 'retiring'      |       |
+| (32)         | call        | print           | 1     |
+| (33)         | call        | println         | 0     |
+| (34)         | goto        | (46)            |       |
+| (35)         | param       | 'other'         |       |
+| (36)         | call        | print           | 1     |
+| (37)         | call        | println         | 0     |
+| (38)         | goto        | (46)            |       |
+| (39)         | ==          | T2              | 18    |
+| (40)         | if-goto     | (39)            | (27)  |
+| (41)         | ==          | T2              | 19    |
+| (42)         | if-goto     | (41)            | (27)  |
+| (43)         | ==          | T2              | 60    |
+| (44)         | if-goto     | (43)            | (31)  |
+| (45)         | goto        | (35)            |       |
+| (46)         | =           | grade           | `B`   |
+| (47)         | =           | T3              | grade |
+| (48)         | goto        | (57)            |       |
+| (49)         | param       | 'top'           |       |
+| (50)         | call        | print           | 1     |
+| (51)         | call        | println         | 0     |
+| (52)         | goto        | (64)            |       |
+| (53)         | param       | 'pass'          |       |
+| (54)         | call        | print           | 1     |
+| (55)         | call        | println         | 0     |
+| (56)         | goto        | (64)            |       |
+| (57)         | ==          | T3              | `A`   |
+| (58)         | if-goto     | (57)            | (49)  |
+| (59)         | ==          | T3              | `B`   |
+| (60)         | if-goto     | (59)            | (53)  |
+| (61)         | ==          | T3              | `C`   |
+| (62)         | if-goto     | (61)            | (53)  |
+| (63)         | goto        | (64)            |       |
+| (64)         | size        | nums            |       |
+| (65)         | -           | (64)            | 1     |
+| (66)         | =           | i               | 0     |
+| (67)         | <=          | i               | (65)  |
+| (68)         | if-goto     | (67)            | (70)  |
+| (69)         | goto        | (81)            |       |
+| (70)         | boundscheck | nums            | i     |
+| (71)         | *           | i               | 4     |
+| (72)         | =[]         | nums            | (71)  |
+| (73)         | param       | (72)            |       |
+| (74)         | call        | square          | 1     |
+| (75)         | param       | (74)            |       |
+| (76)         | call        | print           | 1     |
+| (77)         | call        | println         | 0     |
+| (78)         | +           | i               | 1     |
+| (79)         | =           | i               | (78)  |
+| (80)         | goto        | (67)            |       |
+| (81)         | =           | i.2             | 10    |
+| (82)         | >=          | i.2             | 0     |
+| (83)         | if-goto     | (82)            | (85)  |
+| (84)         | goto        | (95)            |       |
+| (85)         | ==          | i.2             | 4     |
+| (86)         | if-goto     | (85)            | (88)  |
+| (87)         | goto        | (89)            |       |
+| (88)         | goto        | (95)            |       |
+| (89)         | param       | i.2             |       |
+| (90)         | call        | print           | 1     |
+| (91)         | call        | println         | 0     |
+| (92)         | +           | i.2             | -2    |
+| (93)         | =           | i.2             | (92)  |
+| (94)         | goto        | (82)            |       |
+| (95)         | =           | T9              | 0     |
+| (96)         | <           | T9              | 3     |
+| (97)         | if-goto     | (96)            | (99)  |
+| (98)         | goto        | (104)           |       |
+| (99)         | param       | 'crew'          |       |
+| (100)        | call        | greet           | 1     |
+| (101)        | +           | T9              | 1     |
+| (102)        | =           | T9              | (101) |
+| (103)        | goto        | (96)            |       |
+| (104)        | =           | x               | 0     |
+| (105)        | <           | x               | limit |
+| (106)        | if-goto     | (105)           | (108) |
+| (107)        | goto        | (120)           |       |
+| (108)        | +           | x               | 1     |
+| (109)        | =           | x               | (108) |
+| (110)        | ==          | x               | 3     |
+| (111)        | if-goto     | (110)           | (113) |
+| (112)        | goto        | (114)           |       |
+| (113)        | goto        | (105)           |       |
+| (114)        | param       | 'x is'          |       |
+| (115)        | call        | print           | 1     |
+| (116)        | param       | x               |       |
+| (117)        | call        | print           | 1     |
+| (118)        | call        | println         | 0     |
+| (119)        | goto        | (105)           |       |
+| (120)        | -           | x               | 1     |
+| (121)        | =           | x               | (120) |
+| (122)        | >           | x               | 0     |
+| (123)        | if-goto     | (122)           | (120) |
+| (124)        | goto        | (125)           |       |
+| (125)        | boundscheck | nums            | 0     |
+| (126)        | *           | 0               | 4     |
+| (127)        | boundscheck | nums            | 2     |
+| (128)        | *           | 2               | 4     |
+| (129)        | =[]         | nums            | (126) |
+| (130)        | =[]         | nums            | (128) |
+| (131)        | []=         | nums            | (126) |
+| (132)        | =           | (131)           | (130) |
+| (133)        | []=         | nums            | (128) |
+| (134)        | =           | (133)           | (129) |
+| (135)        | >           | x               | 0     |
+| (136)        | if-goto     | (135)           | (139) |
+| (137)        | goto        | (138)           |       |
+| (138)        | goto        | (141)           |       |
+| (139)        | =           | T16             | off   |
+| (140)        | goto        | (142)           |       |
+| (141)        | =           | T16             | on    |
+| (142)        | =           | done            | T16   |
+| (143)        | param       | nums            |       |
+| (144)        | call        | total           | 1     |
+| (145)        | param       | 5               |       |
+| (146)        | call        | fact            | 1     |
+| (147)        | param       | 'sum'           |       |
+| (148)        | call        | print           | 1     |
+| (149)        | param       | (144)           |       |
+| (150)        | call        | print           | 1     |
+| (151)        | param       | 'fact'          |       |
+| (152)        | call        | print           | 1     |
+| (153)        | param       | (146)           |       |
+| (154)        | call        | print           | 1     |
+| (155)        | param       | done            |       |
+| (156)        | call        | print           | 1     |
+| (157)        | call        | println         | 0     |
+| (158)        | param       | 2               |       |
+| (159)        | param       | 3               |       |
+| (160)        | call        | add$ii          | 2     |
+| (161)        | real        | 1               |       |
+| (162)        | param       | 2.5             |       |
+| (163)        | param       | (161)           |       |
+| (164)        | call        | add$rr          | 2     |
+| (165)        | param       | (160)           |       |
+| (166)        | call        | print           | 1     |
+| (167)        | param       | (164)           |       |
+| (168)        | call        | print           | 1     |
+| (169)        | call        | println         | 0     |
+| (170)        | return      | 0               |       |
+(exit code 0)

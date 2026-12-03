@@ -1,0 +1,1 @@
+s331_argument_types.voy:6:8: error[S331]: no mission 'square' accepts arguments of types (str)

@@ -1,0 +1,6 @@
+-- stage: 4
+mission greet()
+end
+launch
+  int x = greet.
+halt

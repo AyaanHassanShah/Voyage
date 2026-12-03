@@ -1,0 +1,6 @@
+-- stage: 2
+launch
+  int.
+  int n = 3.
+  beam n.
+halt

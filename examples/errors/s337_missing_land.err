@@ -1,0 +1,1 @@
+s337_missing_land.voy:2:1: error[S337]: mission 'f' returns int but can reach 'end' without 'land'

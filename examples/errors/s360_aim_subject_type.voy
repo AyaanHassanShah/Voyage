@@ -1,0 +1,6 @@
+-- stage: 4
+launch
+  aim 'a'
+    hit 1 beam 1.
+  end
+halt

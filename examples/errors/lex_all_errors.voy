@@ -1,0 +1,10 @@
+-- stage: 1
+launch
+  int a = 12abc.
+  chr b = `xy`.
+  chr c = ``.
+  str d = 'bad \q escape'.
+  int e = 3 # 4.
+  str f = 'open
+  chr g = `h
+halt

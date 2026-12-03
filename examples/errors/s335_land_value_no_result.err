@@ -1,0 +1,1 @@
+s335_land_value_no_result.voy:3:3: error[S335]: mission 'g' has no result type, so 'land' cannot have a value; use 'land.'

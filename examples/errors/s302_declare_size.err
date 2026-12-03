@@ -1,0 +1,1 @@
+s302_declare_size.voy:3:7: error[S302]: 'size' is the built-in array-length mission and cannot be declared again

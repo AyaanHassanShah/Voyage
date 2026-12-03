@@ -1,0 +1,2 @@
+syntax_errors.voy:3:11: error[P201]: unexpected '.'
+syntax_errors.voy:5:12: error[P208]: missing '.' at the end of the statement on line 5

@@ -1,0 +1,3 @@
+p204_alone_is_not_a_statement.voy:4:4: error[P204]: a name alone is not a statement; did you mean 'n = <value>.' or a declaration like 'int n.'?
+p204_alone_is_not_a_statement.voy:6:7: error[P204]: an array element alone is not a statement; did you mean to assign to it, e.g. 'a[...] = <value>.'?
+p204_alone_is_not_a_statement.voy:8:3: error[P204]: a value alone is not a statement; did you mean 'beam 5.' or 'n = 5.'?

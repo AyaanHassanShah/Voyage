@@ -1,0 +1,32 @@
+flowchart LR
+  I0["I0<br/>[S' -#62; . S, $]<br/>[S -#62; . L = R, $]<br/>[S -#62; . R, $]<br/>[L -#62; . * R, =/$]<br/>[L -#62; . id, =/$]<br/>[R -#62; . L, $]"]
+  I1["I1<br/>[S' -#62; S ., $]"]
+  I2["I2<br/>[S -#62; L . = R, $]<br/>[R -#62; L ., $]"]
+  I3["I3<br/>[S -#62; R ., $]"]
+  I4["I4 merged from LR(1) I4 + I11<br/>[L -#62; * . R, =/$]<br/>[R -#62; . L, =/$]<br/>[L -#62; . * R, =/$]<br/>[L -#62; . id, =/$]"]
+  I5["I5 merged from LR(1) I5 + I12<br/>[L -#62; id ., =/$]"]
+  I6["I6<br/>[S -#62; L = . R, $]<br/>[R -#62; . L, $]<br/>[L -#62; . * R, $]<br/>[L -#62; . id, $]"]
+  I7["I7 merged from LR(1) I7 + I13<br/>[L -#62; * R ., =/$]"]
+  I8["I8 merged from LR(1) I8 + I10<br/>[R -#62; L ., =/$]"]
+  I9["I9<br/>[S -#62; L = R ., $]"]
+  ACCEPT(("accept"))
+  I0 -->|"S"| I1
+  I0 -->|"L"| I2
+  I0 -->|"R"| I3
+  I0 -->|"*"| I4
+  I0 -->|"id"| I5
+  I2 -->|"="| I6
+  I4 -->|"R"| I7
+  I4 -->|"L"| I8
+  I4 -->|"*"| I4
+  I4 -->|"id"| I5
+  I6 -->|"R"| I9
+  I6 -->|"L"| I8
+  I6 -->|"*"| I4
+  I6 -->|"id"| I5
+  I1 -->|"$"| ACCEPT
+  classDef complete fill:#e3f2fd,stroke:#1565c0
+  classDef conflict fill:#ffcdd2,stroke:#c62828,stroke-width:2px
+  classDef accept fill:#c8e6c9,stroke:#2e7d32
+  class I1,I2,I3,I5,I7,I8,I9 complete
+  class ACCEPT accept

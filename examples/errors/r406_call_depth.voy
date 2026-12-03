@@ -1,0 +1,7 @@
+-- stage: 5
+mission int down(int n)
+  land down(n + 1).
+end
+launch
+  beam down(0).
+halt

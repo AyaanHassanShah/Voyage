@@ -1,0 +1,6 @@
+-- stage: 4
+launch
+  int x.
+  real y.
+  swap x, y.
+halt

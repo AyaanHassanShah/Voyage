@@ -1,0 +1,9 @@
+-- stage: 4
+mission int f(int a)
+  land a.
+end
+mission real f(int a)
+  land 1.0.
+end
+launch
+halt

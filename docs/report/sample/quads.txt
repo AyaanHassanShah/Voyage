@@ -1,0 +1,266 @@
+$ python voy.py examples/sample.voy --quads < examples/sample.in
+=== QUADRUPLES ===
+global:
+|     | Operator | Opr1 | Opr2 | Result |
+| (0) | =        | 5    |      | limit  |
+| (1) | []=      | 0    | 4    | nums   |
+| (2) | []=      | 4    | 8    | nums   |
+| (3) | []=      | 8    | 15   | nums   |
+
+function square(n):
+|     | Operator | Opr1 | Opr2 | Result |
+| (0) | *        | n    | n    | T1     |
+| (1) | return   | T1   |      |        |
+
+function add$ii(a, b):
+|     | Operator | Opr1 | Opr2 | Result |
+| (0) | +        | a    | b    | T1     |
+| (1) | return   | T1   |      |        |
+
+function add$rr(a, b):
+|     | Operator | Opr1 | Opr2 | Result |
+| (0) | +        | a    | b    | T1     |
+| (1) | return   | T1   |      |        |
+
+function fact(n):
+|      | Operator | Opr1 | Opr2 | Result |
+| (0)  | if<=     | n    | 1    | L1     |
+| (1)  | goto     |      |      | L2     |
+| (2)  | label    |      |      | L1     |
+| (3)  | return   | 1    |      |        |
+| (4)  | goto     |      |      | L3     |
+| (5)  | label    |      |      | L2     |
+| (6)  | -        | n    | 1    | T1     |
+| (7)  | param    | T1   |      |        |
+| (8)  | call     | fact | 1    | T2     |
+| (9)  | *        | n    | T2   | T3     |
+| (10) | return   | T3   |      |        |
+| (11) | label    |      |      | L3     |
+| (12) | return   |      |      |        |
+
+function total(a):
+|      | Operator    | Opr1 | Opr2 | Result |
+| (0)  | =           | 0    |      | s      |
+| (1)  | size        | a    |      | T1     |
+| (2)  | -           | T1   | 1    | T2     |
+| (3)  | =           | 0    |      | i      |
+| (4)  | label       |      |      | L1     |
+| (5)  | if<=        | i    | T2   | L2     |
+| (6)  | goto        |      |      | L4     |
+| (7)  | label       |      |      | L2     |
+| (8)  | boundscheck | a    | i    |        |
+| (9)  | *           | i    | 4    | T3     |
+| (10) | =[]         | a    | T3   | T4     |
+| (11) | +           | s    | T4   | T5     |
+| (12) | =           | T5   |      | s      |
+| (13) | label       |      |      | L3     |
+| (14) | +           | i    | 1    | i      |
+| (15) | goto        |      |      | L1     |
+| (16) | label       |      |      | L4     |
+| (17) | return      | s    |      |        |
+
+function greet(who):
+|     | Operator | Opr1      | Opr2 | Result |
+| (0) | if==     | who       | ''   | L1     |
+| (1) | goto     |           |      | L2     |
+| (2) | label    |           |      | L1     |
+| (3) | return   |           |      |        |
+| (4) | label    |           |      | L2     |
+| (5) | +        | 'hello, ' | who  | T1     |
+| (6) | param    | T1        |      |        |
+| (7) | call     | print     | 1    |        |
+| (8) | call     | println   | 0    |        |
+| (9) | return   |           |      |        |
+
+function launch():
+|       | Operator    | Opr1            | Opr2  | Result |
+| (0)   | call        | read_int        | 0     | age    |
+| (1)   | if<         | age             | 0     | L1     |
+| (2)   | goto        |                 |       | L2     |
+| (3)   | label       |                 |       | L1     |
+| (4)   | param       | 'invalid age'   |       |        |
+| (5)   | call        | print           | 1     |        |
+| (6)   | call        | println         | 0     |        |
+| (7)   | goto        |                 |       | L3     |
+| (8)   | label       |                 |       | L2     |
+| (9)   | if>=        | age             | 18    | L6     |
+| (10)  | goto        |                 |       | L5     |
+| (11)  | label       |                 |       | L6     |
+| (12)  | if<=        | age             | 60    | L4     |
+| (13)  | goto        |                 |       | L5     |
+| (14)  | label       |                 |       | L4     |
+| (15)  | real        | age             |       | T1     |
+| (16)  | param       | 'working age:'  |       |        |
+| (17)  | call        | print           | 1     |        |
+| (18)  | param       | T1              |       |        |
+| (19)  | call        | print           | 1     |        |
+| (20)  | call        | println         | 0     |        |
+| (21)  | goto        |                 |       | L3     |
+| (22)  | label       |                 |       | L5     |
+| (23)  | param       | 'outside range' |       |        |
+| (24)  | call        | print           | 1     |        |
+| (25)  | call        | println         | 0     |        |
+| (26)  | label       |                 |       | L3     |
+| (27)  | =           | age             |       | T2     |
+| (28)  | goto        |                 |       | L10    |
+| (29)  | label       |                 |       | L7     |
+| (30)  | param       | 'just adult'    |       |        |
+| (31)  | call        | print           | 1     |        |
+| (32)  | call        | println         | 0     |        |
+| (33)  | goto        |                 |       | L11    |
+| (34)  | label       |                 |       | L8     |
+| (35)  | param       | 'retiring'      |       |        |
+| (36)  | call        | print           | 1     |        |
+| (37)  | call        | println         | 0     |        |
+| (38)  | goto        |                 |       | L11    |
+| (39)  | label       |                 |       | L9     |
+| (40)  | param       | 'other'         |       |        |
+| (41)  | call        | print           | 1     |        |
+| (42)  | call        | println         | 0     |        |
+| (43)  | goto        |                 |       | L11    |
+| (44)  | label       |                 |       | L10    |
+| (45)  | if==        | T2              | 18    | L7     |
+| (46)  | if==        | T2              | 19    | L7     |
+| (47)  | if==        | T2              | 60    | L8     |
+| (48)  | goto        |                 |       | L9     |
+| (49)  | label       |                 |       | L11    |
+| (50)  | =           | `B`             |       | grade  |
+| (51)  | =           | grade           |       | T3     |
+| (52)  | goto        |                 |       | L14    |
+| (53)  | label       |                 |       | L12    |
+| (54)  | param       | 'top'           |       |        |
+| (55)  | call        | print           | 1     |        |
+| (56)  | call        | println         | 0     |        |
+| (57)  | goto        |                 |       | L15    |
+| (58)  | label       |                 |       | L13    |
+| (59)  | param       | 'pass'          |       |        |
+| (60)  | call        | print           | 1     |        |
+| (61)  | call        | println         | 0     |        |
+| (62)  | goto        |                 |       | L15    |
+| (63)  | label       |                 |       | L14    |
+| (64)  | if==        | T3              | `A`   | L12    |
+| (65)  | if==        | T3              | `B`   | L13    |
+| (66)  | if==        | T3              | `C`   | L13    |
+| (67)  | goto        |                 |       | L15    |
+| (68)  | label       |                 |       | L15    |
+| (69)  | size        | nums            |       | T4     |
+| (70)  | -           | T4              | 1     | T5     |
+| (71)  | =           | 0               |       | i      |
+| (72)  | label       |                 |       | L16    |
+| (73)  | if<=        | i               | T5    | L17    |
+| (74)  | goto        |                 |       | L19    |
+| (75)  | label       |                 |       | L17    |
+| (76)  | boundscheck | nums            | i     |        |
+| (77)  | *           | i               | 4     | T6     |
+| (78)  | =[]         | nums            | T6    | T7     |
+| (79)  | param       | T7              |       |        |
+| (80)  | call        | square          | 1     | T8     |
+| (81)  | param       | T8              |       |        |
+| (82)  | call        | print           | 1     |        |
+| (83)  | call        | println         | 0     |        |
+| (84)  | label       |                 |       | L18    |
+| (85)  | +           | i               | 1     | i      |
+| (86)  | goto        |                 |       | L16    |
+| (87)  | label       |                 |       | L19    |
+| (88)  | =           | 10              |       | i.2    |
+| (89)  | label       |                 |       | L20    |
+| (90)  | if>=        | i.2             | 0     | L21    |
+| (91)  | goto        |                 |       | L23    |
+| (92)  | label       |                 |       | L21    |
+| (93)  | if==        | i.2             | 4     | L24    |
+| (94)  | goto        |                 |       | L25    |
+| (95)  | label       |                 |       | L24    |
+| (96)  | goto        |                 |       | L23    |
+| (97)  | label       |                 |       | L25    |
+| (98)  | param       | i.2             |       |        |
+| (99)  | call        | print           | 1     |        |
+| (100) | call        | println         | 0     |        |
+| (101) | label       |                 |       | L22    |
+| (102) | +           | i.2             | -2    | i.2    |
+| (103) | goto        |                 |       | L20    |
+| (104) | label       |                 |       | L23    |
+| (105) | =           | 0               |       | T9     |
+| (106) | label       |                 |       | L26    |
+| (107) | if<         | T9              | 3     | L27    |
+| (108) | goto        |                 |       | L29    |
+| (109) | label       |                 |       | L27    |
+| (110) | param       | 'crew'          |       |        |
+| (111) | call        | greet           | 1     |        |
+| (112) | label       |                 |       | L28    |
+| (113) | +           | T9              | 1     | T9     |
+| (114) | goto        |                 |       | L26    |
+| (115) | label       |                 |       | L29    |
+| (116) | =           | 0               |       | x      |
+| (117) | label       |                 |       | L30    |
+| (118) | if<         | x               | limit | L31    |
+| (119) | goto        |                 |       | L32    |
+| (120) | label       |                 |       | L31    |
+| (121) | +           | x               | 1     | T10    |
+| (122) | =           | T10             |       | x      |
+| (123) | if==        | x               | 3     | L33    |
+| (124) | goto        |                 |       | L34    |
+| (125) | label       |                 |       | L33    |
+| (126) | goto        |                 |       | L30    |
+| (127) | label       |                 |       | L34    |
+| (128) | param       | 'x is'          |       |        |
+| (129) | call        | print           | 1     |        |
+| (130) | param       | x               |       |        |
+| (131) | call        | print           | 1     |        |
+| (132) | call        | println         | 0     |        |
+| (133) | goto        |                 |       | L30    |
+| (134) | label       |                 |       | L32    |
+| (135) | label       |                 |       | L35    |
+| (136) | -           | x               | 1     | T11    |
+| (137) | =           | T11             |       | x      |
+| (138) | label       |                 |       | L36    |
+| (139) | if>         | x               | 0     | L35    |
+| (140) | goto        |                 |       | L37    |
+| (141) | label       |                 |       | L37    |
+| (142) | boundscheck | nums            | 0     |        |
+| (143) | *           | 0               | 4     | T12    |
+| (144) | boundscheck | nums            | 2     |        |
+| (145) | *           | 2               | 4     | T13    |
+| (146) | =[]         | nums            | T12   | T14    |
+| (147) | =[]         | nums            | T13   | T15    |
+| (148) | []=         | T12             | T15   | nums   |
+| (149) | []=         | T13             | T14   | nums   |
+| (150) | if>         | x               | 0     | L39    |
+| (151) | goto        |                 |       | L41    |
+| (152) | label       |                 |       | L41    |
+| (153) | goto        |                 |       | L38    |
+| (154) | label       |                 |       | L39    |
+| (155) | =           | off             |       | T16    |
+| (156) | goto        |                 |       | L40    |
+| (157) | label       |                 |       | L38    |
+| (158) | =           | on              |       | T16    |
+| (159) | label       |                 |       | L40    |
+| (160) | =           | T16             |       | done   |
+| (161) | param       | nums            |       |        |
+| (162) | call        | total           | 1     | T17    |
+| (163) | param       | 5               |       |        |
+| (164) | call        | fact            | 1     | T18    |
+| (165) | param       | 'sum'           |       |        |
+| (166) | call        | print           | 1     |        |
+| (167) | param       | T17             |       |        |
+| (168) | call        | print           | 1     |        |
+| (169) | param       | 'fact'          |       |        |
+| (170) | call        | print           | 1     |        |
+| (171) | param       | T18             |       |        |
+| (172) | call        | print           | 1     |        |
+| (173) | param       | done            |       |        |
+| (174) | call        | print           | 1     |        |
+| (175) | call        | println         | 0     |        |
+| (176) | param       | 2               |       |        |
+| (177) | param       | 3               |       |        |
+| (178) | call        | add$ii          | 2     | T19    |
+| (179) | real        | 1               |       | T20    |
+| (180) | param       | 2.5             |       |        |
+| (181) | param       | T20             |       |        |
+| (182) | call        | add$rr          | 2     | T21    |
+| (183) | param       | T19             |       |        |
+| (184) | call        | print           | 1     |        |
+| (185) | param       | T21             |       |        |
+| (186) | call        | print           | 1     |        |
+| (187) | call        | println         | 0     |        |
+| (188) | return      | 0               |       |        |
+(exit code 0)

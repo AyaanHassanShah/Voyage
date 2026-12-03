@@ -1,0 +1,6 @@
+-- stage: 4
+mission g()
+  land 1.
+end
+launch
+halt

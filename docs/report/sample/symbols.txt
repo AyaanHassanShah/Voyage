@@ -1,0 +1,108 @@
+$ python voy.py examples/sample.voy --symbols < examples/sample.in
+=== SYMBOLS ===
+Scope 0: Global
+| Name   | Type    | Type expression             | Size     | Dimension | Scope  | Address | Line of declaration | Lines of usage | IR name |
+| size   | mission | array(?, any) → integer     | –        | –         | Global | –       | –                   | 24, 63         | size    |
+| square | mission | integer → integer           | –        | –         | Global | –       | 2                   | 64             | square  |
+| add    | mission | integer × integer → integer | –        | –         | Global | –       | 6                   | 90             | add$ii  |
+| add    | mission | real × real → real          | –        | –         | Global | –       | 10                  | 90             | add$rr  |
+| fact   | mission | integer → integer           | –        | –         | Global | –       | 14                  | 18, 89         | fact    |
+| total  | mission | array(?, integer) → integer | –        | –         | Global | –       | 22                  | 89             | total   |
+| greet  | mission | string → void               | –        | –         | Global | –       | 30                  | 73             | greet   |
+| limit  | int     | integer                     | 4 bytes  | 0         | Global | 1000    | 37                  | 77             | limit   |
+| nums   | int[3]  | array(0..2, integer)        | 12 bytes | 1         | Global | 1004    | 38                  | 63, 64, 87, 89 | nums    |
+
+Scope 1: Local (mission square)
+| Name | Type | Type expression | Size    | Dimension | Scope                  | Address | Line of declaration | Lines of usage | IR name |
+| n    | int  | integer         | 4 bytes | 0         | Local (mission square) | +0      | 2                   | 3              | n       |
+
+Scope 2: Local (mission add$ii)
+| Name | Type | Type expression | Size    | Dimension | Scope                  | Address | Line of declaration | Lines of usage | IR name |
+| a    | int  | integer         | 4 bytes | 0         | Local (mission add$ii) | +0      | 6                   | 7              | a       |
+| b    | int  | integer         | 4 bytes | 0         | Local (mission add$ii) | +4      | 6                   | 7              | b       |
+
+Scope 3: Local (mission add$rr)
+| Name | Type | Type expression | Size    | Dimension | Scope                  | Address | Line of declaration | Lines of usage | IR name |
+| a    | real | real            | 8 bytes | 0         | Local (mission add$rr) | +0      | 10                  | 11             | a       |
+| b    | real | real            | 8 bytes | 0         | Local (mission add$rr) | +8      | 10                  | 11             | b       |
+
+Scope 4: Local (mission fact)
+| Name | Type | Type expression | Size    | Dimension | Scope                | Address | Line of declaration | Lines of usage | IR name |
+| n    | int  | integer         | 4 bytes | 0         | Local (mission fact) | +0      | 14                  | 15, 18         | n       |
+
+Scope 5: Block (if, line 15)
+(no names)
+
+Scope 6: Block (else, line 15)
+(no names)
+
+Scope 7: Local (mission total)
+| Name | Type  | Type expression   | Size    | Dimension | Scope                 | Address | Line of declaration | Lines of usage | IR name |
+| a    | int[] | array(?, integer) | 8 bytes | 1         | Local (mission total) | +0      | 22                  | 24, 25         | a       |
+| s    | int   | integer           | 4 bytes | 0         | Local (mission total) | +8      | 23                  | 25, 27         | s       |
+
+Scope 8: Block (orbit for, line 24)
+| Name | Type | Type expression | Size    | Dimension | Scope                      | Address | Line of declaration | Lines of usage | IR name |
+| i    | int  | integer         | 4 bytes | 0         | Block (orbit for, line 24) | +12     | 24                  | 25             | i       |
+
+Scope 9: Local (mission greet)
+| Name | Type | Type expression | Size    | Dimension | Scope                 | Address | Line of declaration | Lines of usage | IR name |
+| who  | str  | string          | 8 bytes | 0         | Local (mission greet) | +0      | 30                  | 31, 34         | who     |
+
+Scope 10: Block (if, line 31)
+(no names)
+
+Scope 11: Local (launch)
+| Name  | Type | Type expression | Size    | Dimension | Scope          | Address | Line of declaration | Lines of usage             | IR name |
+| age   | int  | integer         | 4 bytes | 0         | Local (launch) | +0      | 41                  | 42, 43, 45, 46, 51         | age     |
+| grade | chr  | char            | 1 byte  | 0         | Local (launch) | +4      | 57                  | 58                         | grade   |
+| x     | int  | integer         | 4 bytes | 0         | Local (launch) | +13     | 76                  | 77, 78, 79, 80, 84, 85, 88 | x       |
+| done  | bit  | boolean         | 1 byte  | 0         | Local (launch) | +17     | 88                  | 89                         | done    |
+
+Scope 12: Block (if, line 43)
+(no names)
+
+Scope 13: Block (elif, line 45)
+(no names)
+
+Scope 14: Block (else, line 43)
+(no names)
+
+Scope 15: Block (hit, line 52)
+(no names)
+
+Scope 16: Block (hit, line 53)
+(no names)
+
+Scope 17: Block (miss, line 54)
+(no names)
+
+Scope 18: Block (hit, line 59)
+(no names)
+
+Scope 19: Block (hit, line 60)
+(no names)
+
+Scope 20: Block (orbit for, line 63)
+| Name | Type | Type expression | Size    | Dimension | Scope                      | Address | Line of declaration | Lines of usage | IR name |
+| i    | int  | integer         | 4 bytes | 0         | Block (orbit for, line 63) | +5      | 63                  | 64             | i       |
+
+Scope 21: Block (orbit for, line 67)
+| Name | Type | Type expression | Size    | Dimension | Scope                      | Address | Line of declaration | Lines of usage | IR name |
+| i    | int  | integer         | 4 bytes | 0         | Block (orbit for, line 67) | +9      | 67                  | 68, 69         | i.2     |
+
+Scope 22: Block (if, line 68)
+(no names)
+
+Scope 23: Block (orbit times, line 72)
+(no names)
+
+Scope 24: Block (orbit while, line 77)
+(no names)
+
+Scope 25: Block (if, line 79)
+(no names)
+
+Scope 26: Block (orbit again, line 83)
+(no names)
+(exit code 0)

@@ -1,0 +1,53 @@
+flowchart LR
+  I0["I0<br/>[S' -#62; . S, $]<br/>[S -#62; . if C then L end, $]<br/>[S -#62; . if C then L else L end, $]<br/>[S -#62; . id = E ., $]"]
+  I1["I1<br/>[S' -#62; S ., $]"]
+  I2["I2 merged from LR(1) I2 + I13 + I23<br/>[S -#62; if . C then L end, $/if/end/id/else]<br/>[S -#62; if . C then L else L end, $/if/end/id/else]<br/>[C -#62; . id, then]"]
+  I3["I3 merged from LR(1) I3 + I14 + I24<br/>[S -#62; id . = E ., $/if/end/id/else]"]
+  I4["I4 merged from LR(1) I4 + I19 + I29<br/>[S -#62; if C . then L end, $/if/end/id/else]<br/>[S -#62; if C . then L else L end, $/if/end/id/else]"]
+  I5["I5<br/>[C -#62; id ., then]"]
+  I6["I6 merged from LR(1) I6 + I20 + I30<br/>[S -#62; id = . E ., $/if/end/id/else]<br/>[E -#62; . id, .]<br/>[E -#62; . num, .]"]
+  I7["I7 merged from LR(1) I7 + I25 + I33<br/>[S -#62; if C then . L end, $/if/end/id/else]<br/>[S -#62; if C then . L else L end, $/if/end/id/else]<br/>[L -#62; . S L, end/else]<br/>[L -#62; ., end/else]<br/>[S -#62; . if C then L end, if/end/id/else]<br/>[S -#62; . if C then L else L end, if/end/id/else]<br/>[S -#62; . id = E ., if/end/id/else]"]
+  I8["I8 merged from LR(1) I8 + I26 + I34<br/>[S -#62; id = E . ., $/if/end/id/else]"]
+  I9["I9<br/>[E -#62; id ., .]"]
+  I10["I10<br/>[E -#62; num ., .]"]
+  I11["I11 merged from LR(1) I11 + I31 + I37<br/>[S -#62; if C then L . end, $/if/end/id/else]<br/>[S -#62; if C then L . else L end, $/if/end/id/else]"]
+  I12["I12 merged from LR(1) I12 + I22<br/>[L -#62; S . L, end/else]<br/>[L -#62; . S L, end/else]<br/>[L -#62; ., end/else]<br/>[S -#62; . if C then L end, if/end/id/else]<br/>[S -#62; . if C then L else L end, if/end/id/else]<br/>[S -#62; . id = E ., if/end/id/else]"]
+  I13["I13 merged from LR(1) I15 + I32 + I38<br/>[S -#62; id = E . ., $/if/end/id/else]"]
+  I14["I14 merged from LR(1) I16 + I35 + I40<br/>[S -#62; if C then L end ., $/if/end/id/else]"]
+  I15["I15 merged from LR(1) I17 + I36 + I41<br/>[S -#62; if C then L else . L end, $/if/end/id/else]<br/>[L -#62; . S L, end]<br/>[L -#62; ., end]<br/>[S -#62; . if C then L end, if/end/id]<br/>[S -#62; . if C then L else L end, if/end/id]<br/>[S -#62; . id = E ., if/end/id]"]
+  I16["I16 merged from LR(1) I18 + I28<br/>[L -#62; S L ., end/else]"]
+  I17["I17 merged from LR(1) I21 + I39 + I43<br/>[S -#62; if C then L else L . end, $/if/end/id/else]"]
+  I18["I18 merged from LR(1) I27 + I42 + I44<br/>[S -#62; if C then L else L end ., $/if/end/id/else]"]
+  ACCEPT(("accept"))
+  I0 -->|"S"| I1
+  I0 -->|"if"| I2
+  I0 -->|"id"| I3
+  I2 -->|"C"| I4
+  I2 -->|"id"| I5
+  I3 -->|"="| I6
+  I4 -->|"then"| I7
+  I6 -->|"E"| I8
+  I6 -->|"id"| I9
+  I6 -->|"num"| I10
+  I7 -->|"L"| I11
+  I7 -->|"S"| I12
+  I7 -->|"if"| I2
+  I7 -->|"id"| I3
+  I8 -->|"."| I13
+  I11 -->|"end"| I14
+  I11 -->|"else"| I15
+  I12 -->|"L"| I16
+  I12 -->|"S"| I12
+  I12 -->|"if"| I2
+  I12 -->|"id"| I3
+  I15 -->|"L"| I17
+  I15 -->|"S"| I12
+  I15 -->|"if"| I2
+  I15 -->|"id"| I3
+  I17 -->|"end"| I18
+  I1 -->|"$"| ACCEPT
+  classDef complete fill:#e3f2fd,stroke:#1565c0
+  classDef conflict fill:#ffcdd2,stroke:#c62828,stroke-width:2px
+  classDef accept fill:#c8e6c9,stroke:#2e7d32
+  class I1,I5,I7,I9,I10,I12,I13,I14,I15,I16,I18 complete
+  class ACCEPT accept

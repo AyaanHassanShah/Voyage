@@ -1,0 +1,1 @@
+s332_ambiguous_call.voy:7:3: error[S332]: call 'f(int, int)' is ambiguous: f(int, real) and f(real, int) both match after widening int to real

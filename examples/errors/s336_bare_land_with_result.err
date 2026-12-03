@@ -1,0 +1,1 @@
+s336_bare_land_with_result.voy:3:3: error[S336]: mission 'f' returns int, so 'land' needs a value

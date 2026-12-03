@@ -1,0 +1,17 @@
+-- Edge case (Part C safety): nested loops with invariants at both levels: y * z for the
+-- outer loop, y * 2 and i * z for the inner one.
+launch
+  int y.
+  int z.
+  listen y.
+  listen z.
+  int total = 0.
+  int p = 0.
+  orbit i from 1 to 3
+    p = y * z.
+    orbit j from 1 to 4
+      total = total + p + y * 2 + i * z.
+    end
+  end
+  beam total.
+halt

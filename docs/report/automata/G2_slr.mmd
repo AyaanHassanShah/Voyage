@@ -1,0 +1,53 @@
+flowchart LR
+  I0["I0<br/>S' -#62; . S<br/>S -#62; . if C then L end<br/>S -#62; . if C then L else L end<br/>S -#62; . id = E ."]
+  I1["I1<br/>S' -#62; S ."]
+  I2["I2<br/>S -#62; if . C then L end<br/>S -#62; if . C then L else L end<br/>C -#62; . id"]
+  I3["I3<br/>S -#62; id . = E ."]
+  I4["I4<br/>S -#62; if C . then L end<br/>S -#62; if C . then L else L end"]
+  I5["I5<br/>C -#62; id ."]
+  I6["I6<br/>S -#62; id = . E .<br/>E -#62; . id<br/>E -#62; . num"]
+  I7["I7<br/>S -#62; if C then . L end<br/>S -#62; if C then . L else L end<br/>L -#62; . S L<br/>L -#62; .<br/>S -#62; . if C then L end<br/>S -#62; . if C then L else L end<br/>S -#62; . id = E ."]
+  I8["I8<br/>S -#62; id = E . ."]
+  I9["I9<br/>E -#62; id ."]
+  I10["I10<br/>E -#62; num ."]
+  I11["I11<br/>S -#62; if C then L . end<br/>S -#62; if C then L . else L end"]
+  I12["I12<br/>L -#62; S . L<br/>L -#62; . S L<br/>L -#62; .<br/>S -#62; . if C then L end<br/>S -#62; . if C then L else L end<br/>S -#62; . id = E ."]
+  I13["I13<br/>S -#62; id = E . ."]
+  I14["I14<br/>S -#62; if C then L end ."]
+  I15["I15<br/>S -#62; if C then L else . L end<br/>L -#62; . S L<br/>L -#62; .<br/>S -#62; . if C then L end<br/>S -#62; . if C then L else L end<br/>S -#62; . id = E ."]
+  I16["I16<br/>L -#62; S L ."]
+  I17["I17<br/>S -#62; if C then L else L . end"]
+  I18["I18<br/>S -#62; if C then L else L end ."]
+  ACCEPT(("accept"))
+  I0 -->|"S"| I1
+  I0 -->|"if"| I2
+  I0 -->|"id"| I3
+  I2 -->|"C"| I4
+  I2 -->|"id"| I5
+  I3 -->|"="| I6
+  I4 -->|"then"| I7
+  I6 -->|"E"| I8
+  I6 -->|"id"| I9
+  I6 -->|"num"| I10
+  I7 -->|"L"| I11
+  I7 -->|"S"| I12
+  I7 -->|"if"| I2
+  I7 -->|"id"| I3
+  I8 -->|"."| I13
+  I11 -->|"end"| I14
+  I11 -->|"else"| I15
+  I12 -->|"L"| I16
+  I12 -->|"S"| I12
+  I12 -->|"if"| I2
+  I12 -->|"id"| I3
+  I15 -->|"L"| I17
+  I15 -->|"S"| I12
+  I15 -->|"if"| I2
+  I15 -->|"id"| I3
+  I17 -->|"end"| I18
+  I1 -->|"$"| ACCEPT
+  classDef complete fill:#e3f2fd,stroke:#1565c0
+  classDef conflict fill:#ffcdd2,stroke:#c62828,stroke-width:2px
+  classDef accept fill:#c8e6c9,stroke:#2e7d32
+  class I1,I5,I7,I9,I10,I12,I13,I14,I15,I16,I18 complete
+  class ACCEPT accept

@@ -1,0 +1,6 @@
+-- stage: 5
+launch
+  int z.
+  listen z.
+  beam 10 % z.
+halt

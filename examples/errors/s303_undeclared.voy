@@ -1,0 +1,4 @@
+-- stage: 4
+launch
+  beam count.
+halt

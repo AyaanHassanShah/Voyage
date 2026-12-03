@@ -1,0 +1,1 @@
+s344_after_launch.voy:4:5: error[S344]: declarations and missions must come before the 'launch' block

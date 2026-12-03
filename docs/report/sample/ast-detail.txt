@@ -1,0 +1,256 @@
+$ python voy.py examples/sample.voy --ast-detail < examples/sample.in
+=== AST (DETAIL) ===
+Program @1:1
+  Mission square -> int @2:1
+    Param int n @2:24
+    body:
+      Land @3:3
+        Binary * @3:10
+          Name n @3:8
+          Name n @3:12
+  Mission add -> int @6:1
+    Param int a @6:21
+    Param int b @6:28
+    body:
+      Land @7:3
+        Binary + @7:10
+          Name a @7:8
+          Name b @7:12
+  Mission add -> real @10:1
+    Param real a @10:23
+    Param real b @10:31
+    body:
+      Land @11:3
+        Binary + @11:10
+          Name a @11:8
+          Name b @11:12
+  Mission fact -> int @14:1
+    Param int n @14:22
+    body:
+      If @15:3
+        Branch @15:3
+          cond:
+            Binary <= @15:8
+              Name n @15:6
+              Int 1 @15:11
+          then:
+            Land @16:5
+              Int 1 @16:10
+        else:
+          Land @18:5
+            Binary * @18:12
+              Name n @18:10
+              Call fact @18:14
+                Binary - @18:21
+                  Name n @18:19
+                  Int 1 @18:23
+  Mission total -> int @22:1
+    Param int a[] @22:23
+    body:
+      VarDecl int s @23:7
+        Int 0 @23:11
+      For i @24:3
+        from:
+          Int 0 @24:16
+        to:
+          Binary - @24:29
+            Call size @24:21
+              Name a @24:26
+            Int 1 @24:31
+        body:
+          Assign += @25:7
+            Name s @25:5
+            Index a @25:10
+              Name i @25:12
+      Land @27:3
+        Name s @27:8
+  Mission greet @30:1
+    Param str who @30:19
+    body:
+      If @31:3
+        Branch @31:3
+          cond:
+            Binary == @31:10
+              Name who @31:6
+              Str '' @31:13
+          then:
+            Land @32:5
+      Beam @34:3
+        Binary + @34:18
+          Str 'hello, ' @34:8
+          Name who @34:20
+  VarDecl int limit @37:5
+    Int 5 @37:13
+  ArrayDecl int nums[] @38:5
+    size:
+      Int 3 @38:10
+    init:
+      ArrayLit @38:15
+        Int 4 @38:16
+        Int 8 @38:19
+        Int 15 @38:22
+  Launch @40:1
+    VarDecl int age @41:7
+    Listen @42:3
+      Name age @42:10
+    If @43:3
+      Branch @43:3
+        cond:
+          Binary < @43:10
+            Name age @43:6
+            Int 0 @43:12
+        then:
+          Beam @44:5
+            Str 'invalid age' @44:10
+      Branch @45:3
+        cond:
+          InRange @45:12
+            Name age @45:8
+            Int 18 @45:15
+            Int 60 @45:21
+        then:
+          Beam @46:5
+            Str 'working age:' @46:10
+            Cast real @46:26
+              Name age @46:31
+      else:
+        Beam @48:5
+          Str 'outside range' @48:10
+    Aim @51:3
+      subject:
+        Name age @51:7
+      Hit @52:5
+        labels:
+          Int 18 @52:9
+          Int 19 @52:13
+        body:
+          Beam @52:16
+            Str 'just adult' @52:21
+      Hit @53:5
+        labels:
+          Int 60 @53:9
+        body:
+          Beam @53:12
+            Str 'retiring' @53:17
+      Miss @54:5
+        body:
+          Beam @54:10
+            Str 'other' @54:15
+    VarDecl chr grade @57:7
+      Chr 'B' @57:15
+    Aim @58:3
+      subject:
+        Name grade @58:7
+      Hit @59:5
+        labels:
+          Chr 'A' @59:9
+        body:
+          Beam @59:13
+            Str 'top' @59:18
+      Hit @60:5
+        labels:
+          Chr 'B' @60:9
+          Chr 'C' @60:14
+        body:
+          Beam @60:18
+            Str 'pass' @60:23
+    For i @63:3
+      from:
+        Int 0 @63:16
+      to:
+        Binary - @63:32
+          Call size @63:21
+            Name nums @63:26
+          Int 1 @63:34
+      body:
+        Beam @64:5
+          Call square @64:10
+            Index nums @64:17
+              Name i @64:22
+    For i @67:3
+      from:
+        Int 10 @67:16
+      to:
+        Int 0 @67:22
+      by:
+        Unary - @67:27
+          Int 2 @67:28
+      body:
+        If @68:5
+          Branch @68:5
+            cond:
+              Binary == @68:10
+                Name i @68:8
+                Int 4 @68:13
+            then:
+              Eject @68:20
+        Beam @69:5
+          Name i @69:10
+    Times @72:3
+      count:
+        Int 3 @72:9
+      body:
+        CallStmt @73:5
+          Call greet @73:5
+            Str 'crew' @73:11
+    VarDecl int x @76:7
+      Int 0 @76:11
+    While @77:3
+      cond:
+        Binary < @77:17
+          Name x @77:15
+          Name limit @77:19
+      body:
+        Assign += @78:7
+          Name x @78:5
+          Int 1 @78:10
+        If @79:5
+          Branch @79:5
+            cond:
+              Binary == @79:10
+                Name x @79:8
+                Int 3 @79:13
+            then:
+              Skip @79:20
+        Beam @80:5
+          Str 'x is' @80:10
+          Name x @80:18
+    DoWhile @83:3
+      body:
+        Assign -= @84:7
+          Name x @84:5
+          Int 1 @84:10
+      while:
+        Binary > @85:17
+          Name x @85:15
+          Int 0 @85:19
+    Swap @87:3
+      Index nums @87:8
+        Int 0 @87:13
+      Index nums @87:17
+        Int 2 @87:22
+    VarDecl bit done @88:7
+      Binary and @88:26
+        Unary not @88:14
+          Binary > @88:21
+            Name x @88:19
+            Int 0 @88:23
+        Bit on @88:30
+    Beam @89:3
+      Str 'sum' @89:8
+      Call total @89:15
+        Name nums @89:21
+      Str 'fact' @89:28
+      Call fact @89:36
+        Int 5 @89:41
+      Name done @89:45
+    Beam @90:3
+      Call add @90:8
+        Int 2 @90:12
+        Int 3 @90:15
+      Call add @90:19
+        Real 2.5 @90:23
+        Int 1 @90:28
+    Land @91:3
+      Int 0 @91:8
+(exit code 0)

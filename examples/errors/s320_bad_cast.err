@@ -1,0 +1,1 @@
+s320_bad_cast.voy:3:8: error[S320]: cannot cast str to real; real() accepts int or real

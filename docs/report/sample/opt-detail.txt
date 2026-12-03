@@ -1,0 +1,3190 @@
+$ python voy.py examples/sample.voy --opt-detail < examples/sample.in
+=== OPT (DETAIL) ===
+original TAC
+global initialization
+   1  alloc limit : int
+   2  limit = 5
+   3  alloc nums : int[3] (12 bytes)
+   4  nums[0] = 4
+   5  nums[4] = 8
+   6  nums[8] = 15
+
+function square(n)
+   1  begin square
+   2  T1 = n * n
+   3  return T1
+   4  end square
+
+function add$ii(a, b)
+   1  begin add$ii
+   2  T1 = a + b
+   3  return T1
+   4  end add$ii
+
+function add$rr(a, b)
+   1  begin add$rr
+   2  T1 = a + b
+   3  return T1
+   4  end add$rr
+
+function fact(n)
+   1  begin fact
+   2  if n <= 1 goto L1
+   3  goto L2
+   4  L1:
+   5  return 1
+   6  goto L3
+   7  L2:
+   8  T1 = n - 1
+   9  param T1
+  10  T2 = call fact, 1
+  11  T3 = n * T2
+  12  return T3
+  13  L3:
+  14  return
+  15  end fact
+
+function total(a)
+   1  begin total
+   2  alloc s : int
+   3  s = 0
+   4  T1 = size a
+   5  T2 = T1 - 1
+   6  alloc i : int
+   7  i = 0
+   8  L1:
+   9  if i <= T2 goto L2
+  10  goto L4
+  11  L2:
+  12  boundscheck a, i
+  13  T3 = i * 4
+  14  T4 = a[T3]
+  15  T5 = s + T4
+  16  s = T5
+  17  L3:
+  18  i = i + 1
+  19  goto L1
+  20  L4:
+  21  return s
+  22  end total
+
+function greet(who)
+   1  begin greet
+   2  if who == '' goto L1
+   3  goto L2
+   4  L1:
+   5  return
+   6  L2:
+   7  T1 = 'hello, ' + who
+   8  print T1
+   9  println
+  10  return
+  11  end greet
+
+function launch()
+   1  begin launch
+   2  alloc age : int
+   3  age = 0
+   4  read age : int
+   5  if age < 0 goto L1
+   6  goto L2
+   7  L1:
+   8  print 'invalid age'
+   9  println
+  10  goto L3
+  11  L2:
+  12  if age >= 18 goto L6
+  13  goto L5
+  14  L6:
+  15  if age <= 60 goto L4
+  16  goto L5
+  17  L4:
+  18  T1 = real(age)
+  19  print 'working age:'
+  20  print T1
+  21  println
+  22  goto L3
+  23  L5:
+  24  print 'outside range'
+  25  println
+  26  L3:
+  27  T2 = age
+  28  goto L10
+  29  L7:
+  30  print 'just adult'
+  31  println
+  32  goto L11
+  33  L8:
+  34  print 'retiring'
+  35  println
+  36  goto L11
+  37  L9:
+  38  print 'other'
+  39  println
+  40  goto L11
+  41  L10:
+  42  if T2 == 18 goto L7
+  43  if T2 == 19 goto L7
+  44  if T2 == 60 goto L8
+  45  goto L9
+  46  L11:
+  47  alloc grade : chr
+  48  grade = `B`
+  49  T3 = grade
+  50  goto L14
+  51  L12:
+  52  print 'top'
+  53  println
+  54  goto L15
+  55  L13:
+  56  print 'pass'
+  57  println
+  58  goto L15
+  59  L14:
+  60  if T3 == `A` goto L12
+  61  if T3 == `B` goto L13
+  62  if T3 == `C` goto L13
+  63  goto L15
+  64  L15:
+  65  T4 = size nums
+  66  T5 = T4 - 1
+  67  alloc i : int
+  68  i = 0
+  69  L16:
+  70  if i <= T5 goto L17
+  71  goto L19
+  72  L17:
+  73  boundscheck nums, i
+  74  T6 = i * 4
+  75  T7 = nums[T6]
+  76  param T7
+  77  T8 = call square, 1
+  78  print T8
+  79  println
+  80  L18:
+  81  i = i + 1
+  82  goto L16
+  83  L19:
+  84  alloc i.2 : int
+  85  i.2 = 10
+  86  L20:
+  87  if i.2 >= 0 goto L21
+  88  goto L23
+  89  L21:
+  90  if i.2 == 4 goto L24
+  91  goto L25
+  92  L24:
+  93  goto L23
+  94  L25:
+  95  print i.2
+  96  println
+  97  L22:
+  98  i.2 = i.2 + -2
+  99  goto L20
+ 100  L23:
+ 101  T9 = 0
+ 102  L26:
+ 103  if T9 < 3 goto L27
+ 104  goto L29
+ 105  L27:
+ 106  param 'crew'
+ 107  call greet, 1
+ 108  L28:
+ 109  T9 = T9 + 1
+ 110  goto L26
+ 111  L29:
+ 112  alloc x : int
+ 113  x = 0
+ 114  L30:
+ 115  if x < limit goto L31
+ 116  goto L32
+ 117  L31:
+ 118  T10 = x + 1
+ 119  x = T10
+ 120  if x == 3 goto L33
+ 121  goto L34
+ 122  L33:
+ 123  goto L30
+ 124  L34:
+ 125  print 'x is'
+ 126  print x
+ 127  println
+ 128  goto L30
+ 129  L32:
+ 130  L35:
+ 131  T11 = x - 1
+ 132  x = T11
+ 133  L36:
+ 134  if x > 0 goto L35
+ 135  goto L37
+ 136  L37:
+ 137  boundscheck nums, 0
+ 138  T12 = 0 * 4
+ 139  boundscheck nums, 2
+ 140  T13 = 2 * 4
+ 141  T14 = nums[T12]
+ 142  T15 = nums[T13]
+ 143  nums[T12] = T15
+ 144  nums[T13] = T14
+ 145  alloc done : bit
+ 146  if x > 0 goto L39
+ 147  goto L41
+ 148  L41:
+ 149  goto L38
+ 150  L39:
+ 151  T16 = off
+ 152  goto L40
+ 153  L38:
+ 154  T16 = on
+ 155  L40:
+ 156  done = T16
+ 157  param nums
+ 158  T17 = call total, 1
+ 159  param 5
+ 160  T18 = call fact, 1
+ 161  print 'sum'
+ 162  print T17
+ 163  print 'fact'
+ 164  print T18
+ 165  print done
+ 166  println
+ 167  param 2
+ 168  param 3
+ 169  T19 = call add$ii, 2
+ 170  T20 = real(1)
+ 171  param 2.5
+ 172  param T20
+ 173  T21 = call add$rr, 2
+ 174  print T19
+ 175  print T21
+ 176  println
+ 177  return 0
+ 178  end launch
+
+basic-block DAGs of the original TAC (each node labelled with the names attached to it)
+  square, B1:
+    n1   init n
+    n2   T1: *                    n1 n1
+  add$ii, B1:
+    n1   init a
+    n2   init b
+    n3   T1: +                    n1 n2
+  add$rr, B1:
+    n1   init a
+    n2   init b
+    n3   T1: +                    n1 n2
+  fact, B5:
+    n1   init n
+    n2   const 1
+    n3   T1: -                    n1 n2
+    n4   T2: T2?
+    n5   T3: *                    n1 n4
+  total, B1:
+    n1   s: s?
+    n2   s, i: const 0
+    n3   T1: T1?
+    n4   const 1
+    n5   T2: -                    n3 n4
+    n6   i: i?
+  total, B4:
+    n1   init i
+    n2   const 4
+    n3   T3: *                    n1 n2
+    n4   T4: T4?
+    n5   init s
+    n6   T5, s: +                 n5 n4
+  total, B5:
+    n1   init i
+    n2   const 1
+    n3   i: +                     n1 n2
+  greet, B4:
+    n1   const 'hello, '
+    n2   init who
+    n3   T1: +                    n1 n2
+  launch, B8:
+    n1   init age
+    n2   T1: real                 n1
+  launch, B25:
+    n1   T4: T4?
+    n2   const 1
+    n3   T5: -                    n1 n2
+    n4   i: i?
+    n5   i: const 0
+  launch, B28:
+    n1   init i
+    n2   const 4
+    n3   T6: *                    n1 n2
+    n4   T7: T7?
+    n5   T8: T8?
+    n6   nums: nums?
+  launch, B29:
+    n1   init i
+    n2   const 1
+    n3   i: +                     n1 n2
+  launch, B37:
+    n1   init i.2
+    n2   const -2
+    n3   i.2: +                   n1 n2
+  launch, B42:
+    n1   init T9
+    n2   const 1
+    n3   T9: +                    n1 n2
+  launch, B46:
+    n1   init x
+    n2   const 1
+    n3   T10, x: +                n1 n2
+  launch, B51:
+    n1   init x
+    n2   const 1
+    n3   T11, x: -                n1 n2
+
+round 1, flow of control: jump over jump, function fact: 1 change(s), 10 -> 9 instructions
+  2: if n <= 1 goto L1; goto L2  =>  if n > 1 goto L2
+  code after this pass:
+  function fact(n)
+     1  begin fact
+     2  if n > 1 goto L2
+     3  L1:
+     4  return 1
+     5  goto L3
+     6  L2:
+     7  T1 = n - 1
+     8  param T1
+     9  T2 = call fact, 1
+    10  T3 = n * T2
+    11  return T3
+    12  L3:
+    13  return
+    14  end fact
+
+round 1, unreachable code elimination, function fact: 3 change(s), 9 -> 7 instructions
+  5: removed goto L3 (unreachable)
+  12: removed L3: (unreachable)
+  13: removed return (unreachable)
+  code after this pass:
+  function fact(n)
+     1  begin fact
+     2  if n > 1 goto L2
+     3  L1:
+     4  return 1
+     5  L2:
+     6  T1 = n - 1
+     7  param T1
+     8  T2 = call fact, 1
+     9  T3 = n * T2
+    10  return T3
+    11  end fact
+
+round 1, flow of control: jump over jump, function total: 1 change(s), 16 -> 15 instructions
+  9: if i <= T2 goto L2; goto L4  =>  if i > T2 goto L4
+  code after this pass:
+  function total(a)
+     1  begin total
+     2  alloc s : int
+     3  s = 0
+     4  T1 = size a
+     5  T2 = T1 - 1
+     6  alloc i : int
+     7  i = 0
+     8  L1:
+     9  if i > T2 goto L4
+    10  L2:
+    11  boundscheck a, i
+    12  T3 = i * 4
+    13  T4 = a[T3]
+    14  T5 = s + T4
+    15  s = T5
+    16  L3:
+    17  i = i + 1
+    18  goto L1
+    19  L4:
+    20  return s
+    21  end total
+
+round 1, dead-code elimination, function total: 2 change(s), 15 -> 13 instructions
+  2: removed alloc s : int
+  6: removed alloc i : int
+  code after this pass:
+  function total(a)
+     1  begin total
+     2  s = 0
+     3  T1 = size a
+     4  T2 = T1 - 1
+     5  i = 0
+     6  L1:
+     7  if i > T2 goto L4
+     8  L2:
+     9  boundscheck a, i
+    10  T3 = i * 4
+    11  T4 = a[T3]
+    12  T5 = s + T4
+    13  s = T5
+    14  L3:
+    15  i = i + 1
+    16  goto L1
+    17  L4:
+    18  return s
+    19  end total
+
+round 1, strength reduction of induction variables, function total: 4 change(s), 13 -> 15 instructions
+  loop with header B2 (L1): new preheader L5 before it
+  10: T3 = i * 4  =>  T3 = T6
+  T6 = i * 4 is computed in the preheader L5, and T6 = T6 + 4 follows each change of i
+  Instead of performing multiplication (T3 = i * 4), the optimized code uses addition (T6 = T6 + 4), which is faster.
+  code after this pass:
+  function total(a)
+     1  begin total
+     2  s = 0
+     3  T1 = size a
+     4  T2 = T1 - 1
+     5  i = 0
+     6  L5:
+     7  T6 = i * 4
+     8  L1:
+     9  if i > T2 goto L4
+    10  L2:
+    11  boundscheck a, i
+    12  T3 = T6
+    13  T4 = a[T3]
+    14  T5 = s + T4
+    15  s = T5
+    16  L3:
+    17  i = i + 1
+    18  T6 = T6 + 4
+    19  goto L1
+    20  L4:
+    21  return s
+    22  end total
+
+round 2, constant propagation, function total: 1 change(s), 15 -> 15 instructions
+  7: T6 = i * 4  =>  T6 = 0 * 4
+  code after this pass:
+  function total(a)
+     1  begin total
+     2  s = 0
+     3  T1 = size a
+     4  T2 = T1 - 1
+     5  i = 0
+     6  L5:
+     7  T6 = 0 * 4
+     8  L1:
+     9  if i > T2 goto L4
+    10  L2:
+    11  boundscheck a, i
+    12  T3 = T6
+    13  T4 = a[T3]
+    14  T5 = s + T4
+    15  s = T5
+    16  L3:
+    17  i = i + 1
+    18  T6 = T6 + 4
+    19  goto L1
+    20  L4:
+    21  return s
+    22  end total
+
+round 2, copy propagation, function total: 1 change(s), 15 -> 15 instructions
+  13: T4 = a[T3]  =>  T4 = a[T6]
+  code after this pass:
+  function total(a)
+     1  begin total
+     2  s = 0
+     3  T1 = size a
+     4  T2 = T1 - 1
+     5  i = 0
+     6  L5:
+     7  T6 = 0 * 4
+     8  L1:
+     9  if i > T2 goto L4
+    10  L2:
+    11  boundscheck a, i
+    12  T3 = T6
+    13  T4 = a[T6]
+    14  T5 = s + T4
+    15  s = T5
+    16  L3:
+    17  i = i + 1
+    18  T6 = T6 + 4
+    19  goto L1
+    20  L4:
+    21  return s
+    22  end total
+
+round 2, DAG local optimization, function total: 1 change(s), 15 -> 15 instructions
+  7: T6 = 0 * 4  =>  T6 = 0
+  code after this pass:
+  function total(a)
+     1  begin total
+     2  s = 0
+     3  T1 = size a
+     4  T2 = T1 - 1
+     5  i = 0
+     6  L5:
+     7  T6 = 0
+     8  L1:
+     9  if i > T2 goto L4
+    10  L2:
+    11  boundscheck a, i
+    12  T3 = T6
+    13  T4 = a[T6]
+    14  T5 = s + T4
+    15  s = T5
+    16  L3:
+    17  i = i + 1
+    18  T6 = T6 + 4
+    19  goto L1
+    20  L4:
+    21  return s
+    22  end total
+
+round 2, dead-code elimination, function total: 1 change(s), 15 -> 14 instructions
+  12: removed T3 = T6
+  code after this pass:
+  function total(a)
+     1  begin total
+     2  s = 0
+     3  T1 = size a
+     4  T2 = T1 - 1
+     5  i = 0
+     6  L5:
+     7  T6 = 0
+     8  L1:
+     9  if i > T2 goto L4
+    10  L2:
+    11  boundscheck a, i
+    12  T4 = a[T6]
+    13  T5 = s + T4
+    14  s = T5
+    15  L3:
+    16  i = i + 1
+    17  T6 = T6 + 4
+    18  goto L1
+    19  L4:
+    20  return s
+    21  end total
+
+round 1, flow of control: jump over jump, function greet: 1 change(s), 7 -> 6 instructions
+  2: if who == '' goto L1; goto L2  =>  if who != '' goto L2
+  code after this pass:
+  function greet(who)
+     1  begin greet
+     2  if who != '' goto L2
+     3  L1:
+     4  return
+     5  L2:
+     6  T1 = 'hello, ' + who
+     7  print T1
+     8  println
+     9  return
+    10  end greet
+
+round 1, flow of control: jump over jump, function launch: 9 change(s), 135 -> 126 instructions
+  5: if age < 0 goto L1; goto L2  =>  if age >= 0 goto L2
+  12: if age >= 18 goto L6; goto L5  =>  if age < 18 goto L5
+  15: if age <= 60 goto L4; goto L5  =>  if age > 60 goto L5
+  70: if i <= T5 goto L17; goto L19  =>  if i > T5 goto L19
+  87: if i.2 >= 0 goto L21; goto L23  =>  if i.2 < 0 goto L23
+  90: if i.2 == 4 goto L24; goto L25  =>  if i.2 != 4 goto L25
+  103: if T9 < 3 goto L27; goto L29  =>  if T9 >= 3 goto L29
+  115: if x < limit goto L31; goto L32  =>  if x >= limit goto L32
+  120: if x == 3 goto L33; goto L34  =>  if x != 3 goto L34
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  alloc age : int
+     3  age = 0
+     4  read age : int
+     5  if age >= 0 goto L2
+     6  L1:
+     7  print 'invalid age'
+     8  println
+     9  goto L3
+    10  L2:
+    11  if age < 18 goto L5
+    12  L6:
+    13  if age > 60 goto L5
+    14  L4:
+    15  T1 = real(age)
+    16  print 'working age:'
+    17  print T1
+    18  println
+    19  goto L3
+    20  L5:
+    21  print 'outside range'
+    22  println
+    23  L3:
+    24  T2 = age
+    25  goto L10
+    26  L7:
+    27  print 'just adult'
+    28  println
+    29  goto L11
+    30  L8:
+    31  print 'retiring'
+    32  println
+    33  goto L11
+    34  L9:
+    35  print 'other'
+    36  println
+    37  goto L11
+    38  L10:
+    39  if T2 == 18 goto L7
+    40  if T2 == 19 goto L7
+    41  if T2 == 60 goto L8
+    42  goto L9
+    43  L11:
+    44  alloc grade : chr
+    45  grade = `B`
+    46  T3 = grade
+    47  goto L14
+    48  L12:
+    49  print 'top'
+    50  println
+    51  goto L15
+    52  L13:
+    53  print 'pass'
+    54  println
+    55  goto L15
+    56  L14:
+    57  if T3 == `A` goto L12
+    58  if T3 == `B` goto L13
+    59  if T3 == `C` goto L13
+    60  goto L15
+    61  L15:
+    62  T4 = size nums
+    63  T5 = T4 - 1
+    64  alloc i : int
+    65  i = 0
+    66  L16:
+    67  if i > T5 goto L19
+    68  L17:
+    69  boundscheck nums, i
+    70  T6 = i * 4
+    71  T7 = nums[T6]
+    72  param T7
+    73  T8 = call square, 1
+    74  print T8
+    75  println
+    76  L18:
+    77  i = i + 1
+    78  goto L16
+    79  L19:
+    80  alloc i.2 : int
+    81  i.2 = 10
+    82  L20:
+    83  if i.2 < 0 goto L23
+    84  L21:
+    85  if i.2 != 4 goto L25
+    86  L24:
+    87  goto L23
+    88  L25:
+    89  print i.2
+    90  println
+    91  L22:
+    92  i.2 = i.2 + -2
+    93  goto L20
+    94  L23:
+    95  T9 = 0
+    96  L26:
+    97  if T9 >= 3 goto L29
+    98  L27:
+    99  param 'crew'
+   100  call greet, 1
+   101  L28:
+   102  T9 = T9 + 1
+   103  goto L26
+   104  L29:
+   105  alloc x : int
+   106  x = 0
+   107  L30:
+   108  if x >= limit goto L32
+   109  L31:
+   110  T10 = x + 1
+   111  x = T10
+   112  if x != 3 goto L34
+   113  L33:
+   114  goto L30
+   115  L34:
+   116  print 'x is'
+   117  print x
+   118  println
+   119  goto L30
+   120  L32:
+   121  L35:
+   122  T11 = x - 1
+   123  x = T11
+   124  L36:
+   125  if x > 0 goto L35
+   126  goto L37
+   127  L37:
+   128  boundscheck nums, 0
+   129  T12 = 0 * 4
+   130  boundscheck nums, 2
+   131  T13 = 2 * 4
+   132  T14 = nums[T12]
+   133  T15 = nums[T13]
+   134  nums[T12] = T15
+   135  nums[T13] = T14
+   136  alloc done : bit
+   137  if x > 0 goto L39
+   138  goto L41
+   139  L41:
+   140  goto L38
+   141  L39:
+   142  T16 = off
+   143  goto L40
+   144  L38:
+   145  T16 = on
+   146  L40:
+   147  done = T16
+   148  param nums
+   149  T17 = call total, 1
+   150  param 5
+   151  T18 = call fact, 1
+   152  print 'sum'
+   153  print T17
+   154  print 'fact'
+   155  print T18
+   156  print done
+   157  println
+   158  param 2
+   159  param 3
+   160  T19 = call add$ii, 2
+   161  T20 = real(1)
+   162  param 2.5
+   163  param T20
+   164  T21 = call add$rr, 2
+   165  print T19
+   166  print T21
+   167  println
+   168  return 0
+   169  end launch
+
+round 1, constant folding, function launch: 3 change(s), 126 -> 126 instructions
+  129: T12 = 0 * 4  =>  T12 = 0
+  131: T13 = 2 * 4  =>  T13 = 8
+  161: T20 = real(1)  =>  T20 = 1.0
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  alloc age : int
+     3  age = 0
+     4  read age : int
+     5  if age >= 0 goto L2
+     6  L1:
+     7  print 'invalid age'
+     8  println
+     9  goto L3
+    10  L2:
+    11  if age < 18 goto L5
+    12  L6:
+    13  if age > 60 goto L5
+    14  L4:
+    15  T1 = real(age)
+    16  print 'working age:'
+    17  print T1
+    18  println
+    19  goto L3
+    20  L5:
+    21  print 'outside range'
+    22  println
+    23  L3:
+    24  T2 = age
+    25  goto L10
+    26  L7:
+    27  print 'just adult'
+    28  println
+    29  goto L11
+    30  L8:
+    31  print 'retiring'
+    32  println
+    33  goto L11
+    34  L9:
+    35  print 'other'
+    36  println
+    37  goto L11
+    38  L10:
+    39  if T2 == 18 goto L7
+    40  if T2 == 19 goto L7
+    41  if T2 == 60 goto L8
+    42  goto L9
+    43  L11:
+    44  alloc grade : chr
+    45  grade = `B`
+    46  T3 = grade
+    47  goto L14
+    48  L12:
+    49  print 'top'
+    50  println
+    51  goto L15
+    52  L13:
+    53  print 'pass'
+    54  println
+    55  goto L15
+    56  L14:
+    57  if T3 == `A` goto L12
+    58  if T3 == `B` goto L13
+    59  if T3 == `C` goto L13
+    60  goto L15
+    61  L15:
+    62  T4 = size nums
+    63  T5 = T4 - 1
+    64  alloc i : int
+    65  i = 0
+    66  L16:
+    67  if i > T5 goto L19
+    68  L17:
+    69  boundscheck nums, i
+    70  T6 = i * 4
+    71  T7 = nums[T6]
+    72  param T7
+    73  T8 = call square, 1
+    74  print T8
+    75  println
+    76  L18:
+    77  i = i + 1
+    78  goto L16
+    79  L19:
+    80  alloc i.2 : int
+    81  i.2 = 10
+    82  L20:
+    83  if i.2 < 0 goto L23
+    84  L21:
+    85  if i.2 != 4 goto L25
+    86  L24:
+    87  goto L23
+    88  L25:
+    89  print i.2
+    90  println
+    91  L22:
+    92  i.2 = i.2 + -2
+    93  goto L20
+    94  L23:
+    95  T9 = 0
+    96  L26:
+    97  if T9 >= 3 goto L29
+    98  L27:
+    99  param 'crew'
+   100  call greet, 1
+   101  L28:
+   102  T9 = T9 + 1
+   103  goto L26
+   104  L29:
+   105  alloc x : int
+   106  x = 0
+   107  L30:
+   108  if x >= limit goto L32
+   109  L31:
+   110  T10 = x + 1
+   111  x = T10
+   112  if x != 3 goto L34
+   113  L33:
+   114  goto L30
+   115  L34:
+   116  print 'x is'
+   117  print x
+   118  println
+   119  goto L30
+   120  L32:
+   121  L35:
+   122  T11 = x - 1
+   123  x = T11
+   124  L36:
+   125  if x > 0 goto L35
+   126  goto L37
+   127  L37:
+   128  boundscheck nums, 0
+   129  T12 = 0
+   130  boundscheck nums, 2
+   131  T13 = 8
+   132  T14 = nums[T12]
+   133  T15 = nums[T13]
+   134  nums[T12] = T15
+   135  nums[T13] = T14
+   136  alloc done : bit
+   137  if x > 0 goto L39
+   138  goto L41
+   139  L41:
+   140  goto L38
+   141  L39:
+   142  T16 = off
+   143  goto L40
+   144  L38:
+   145  T16 = on
+   146  L40:
+   147  done = T16
+   148  param nums
+   149  T17 = call total, 1
+   150  param 5
+   151  T18 = call fact, 1
+   152  print 'sum'
+   153  print T17
+   154  print 'fact'
+   155  print T18
+   156  print done
+   157  println
+   158  param 2
+   159  param 3
+   160  T19 = call add$ii, 2
+   161  T20 = 1.0
+   162  param 2.5
+   163  param T20
+   164  T21 = call add$rr, 2
+   165  print T19
+   166  print T21
+   167  println
+   168  return 0
+   169  end launch
+
+round 1, constant propagation, function launch: 6 change(s), 126 -> 126 instructions
+  46: T3 = grade  =>  T3 = `B`
+  132: T14 = nums[T12]  =>  T14 = nums[0]
+  133: T15 = nums[T13]  =>  T15 = nums[8]
+  134: nums[T12] = T15  =>  nums[0] = T15
+  135: nums[T13] = T14  =>  nums[8] = T14
+  163: param T20  =>  param 1.0
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  alloc age : int
+     3  age = 0
+     4  read age : int
+     5  if age >= 0 goto L2
+     6  L1:
+     7  print 'invalid age'
+     8  println
+     9  goto L3
+    10  L2:
+    11  if age < 18 goto L5
+    12  L6:
+    13  if age > 60 goto L5
+    14  L4:
+    15  T1 = real(age)
+    16  print 'working age:'
+    17  print T1
+    18  println
+    19  goto L3
+    20  L5:
+    21  print 'outside range'
+    22  println
+    23  L3:
+    24  T2 = age
+    25  goto L10
+    26  L7:
+    27  print 'just adult'
+    28  println
+    29  goto L11
+    30  L8:
+    31  print 'retiring'
+    32  println
+    33  goto L11
+    34  L9:
+    35  print 'other'
+    36  println
+    37  goto L11
+    38  L10:
+    39  if T2 == 18 goto L7
+    40  if T2 == 19 goto L7
+    41  if T2 == 60 goto L8
+    42  goto L9
+    43  L11:
+    44  alloc grade : chr
+    45  grade = `B`
+    46  T3 = `B`
+    47  goto L14
+    48  L12:
+    49  print 'top'
+    50  println
+    51  goto L15
+    52  L13:
+    53  print 'pass'
+    54  println
+    55  goto L15
+    56  L14:
+    57  if T3 == `A` goto L12
+    58  if T3 == `B` goto L13
+    59  if T3 == `C` goto L13
+    60  goto L15
+    61  L15:
+    62  T4 = size nums
+    63  T5 = T4 - 1
+    64  alloc i : int
+    65  i = 0
+    66  L16:
+    67  if i > T5 goto L19
+    68  L17:
+    69  boundscheck nums, i
+    70  T6 = i * 4
+    71  T7 = nums[T6]
+    72  param T7
+    73  T8 = call square, 1
+    74  print T8
+    75  println
+    76  L18:
+    77  i = i + 1
+    78  goto L16
+    79  L19:
+    80  alloc i.2 : int
+    81  i.2 = 10
+    82  L20:
+    83  if i.2 < 0 goto L23
+    84  L21:
+    85  if i.2 != 4 goto L25
+    86  L24:
+    87  goto L23
+    88  L25:
+    89  print i.2
+    90  println
+    91  L22:
+    92  i.2 = i.2 + -2
+    93  goto L20
+    94  L23:
+    95  T9 = 0
+    96  L26:
+    97  if T9 >= 3 goto L29
+    98  L27:
+    99  param 'crew'
+   100  call greet, 1
+   101  L28:
+   102  T9 = T9 + 1
+   103  goto L26
+   104  L29:
+   105  alloc x : int
+   106  x = 0
+   107  L30:
+   108  if x >= limit goto L32
+   109  L31:
+   110  T10 = x + 1
+   111  x = T10
+   112  if x != 3 goto L34
+   113  L33:
+   114  goto L30
+   115  L34:
+   116  print 'x is'
+   117  print x
+   118  println
+   119  goto L30
+   120  L32:
+   121  L35:
+   122  T11 = x - 1
+   123  x = T11
+   124  L36:
+   125  if x > 0 goto L35
+   126  goto L37
+   127  L37:
+   128  boundscheck nums, 0
+   129  T12 = 0
+   130  boundscheck nums, 2
+   131  T13 = 8
+   132  T14 = nums[0]
+   133  T15 = nums[8]
+   134  nums[0] = T15
+   135  nums[8] = T14
+   136  alloc done : bit
+   137  if x > 0 goto L39
+   138  goto L41
+   139  L41:
+   140  goto L38
+   141  L39:
+   142  T16 = off
+   143  goto L40
+   144  L38:
+   145  T16 = on
+   146  L40:
+   147  done = T16
+   148  param nums
+   149  T17 = call total, 1
+   150  param 5
+   151  T18 = call fact, 1
+   152  print 'sum'
+   153  print T17
+   154  print 'fact'
+   155  print T18
+   156  print done
+   157  println
+   158  param 2
+   159  param 3
+   160  T19 = call add$ii, 2
+   161  T20 = 1.0
+   162  param 2.5
+   163  param 1.0
+   164  T21 = call add$rr, 2
+   165  print T19
+   166  print T21
+   167  println
+   168  return 0
+   169  end launch
+
+round 1, copy propagation, function launch: 8 change(s), 126 -> 126 instructions
+  39: if T2 == 18 goto L7  =>  if age == 18 goto L7
+  40: if T2 == 19 goto L7  =>  if age == 19 goto L7
+  41: if T2 == 60 goto L8  =>  if age == 60 goto L8
+  112: if x != 3 goto L34  =>  if T10 != 3 goto L34
+  117: print x  =>  print T10
+  125: if x > 0 goto L35  =>  if T11 > 0 goto L35
+  137: if x > 0 goto L39  =>  if T11 > 0 goto L39
+  156: print done  =>  print T16
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  alloc age : int
+     3  age = 0
+     4  read age : int
+     5  if age >= 0 goto L2
+     6  L1:
+     7  print 'invalid age'
+     8  println
+     9  goto L3
+    10  L2:
+    11  if age < 18 goto L5
+    12  L6:
+    13  if age > 60 goto L5
+    14  L4:
+    15  T1 = real(age)
+    16  print 'working age:'
+    17  print T1
+    18  println
+    19  goto L3
+    20  L5:
+    21  print 'outside range'
+    22  println
+    23  L3:
+    24  T2 = age
+    25  goto L10
+    26  L7:
+    27  print 'just adult'
+    28  println
+    29  goto L11
+    30  L8:
+    31  print 'retiring'
+    32  println
+    33  goto L11
+    34  L9:
+    35  print 'other'
+    36  println
+    37  goto L11
+    38  L10:
+    39  if age == 18 goto L7
+    40  if age == 19 goto L7
+    41  if age == 60 goto L8
+    42  goto L9
+    43  L11:
+    44  alloc grade : chr
+    45  grade = `B`
+    46  T3 = `B`
+    47  goto L14
+    48  L12:
+    49  print 'top'
+    50  println
+    51  goto L15
+    52  L13:
+    53  print 'pass'
+    54  println
+    55  goto L15
+    56  L14:
+    57  if T3 == `A` goto L12
+    58  if T3 == `B` goto L13
+    59  if T3 == `C` goto L13
+    60  goto L15
+    61  L15:
+    62  T4 = size nums
+    63  T5 = T4 - 1
+    64  alloc i : int
+    65  i = 0
+    66  L16:
+    67  if i > T5 goto L19
+    68  L17:
+    69  boundscheck nums, i
+    70  T6 = i * 4
+    71  T7 = nums[T6]
+    72  param T7
+    73  T8 = call square, 1
+    74  print T8
+    75  println
+    76  L18:
+    77  i = i + 1
+    78  goto L16
+    79  L19:
+    80  alloc i.2 : int
+    81  i.2 = 10
+    82  L20:
+    83  if i.2 < 0 goto L23
+    84  L21:
+    85  if i.2 != 4 goto L25
+    86  L24:
+    87  goto L23
+    88  L25:
+    89  print i.2
+    90  println
+    91  L22:
+    92  i.2 = i.2 + -2
+    93  goto L20
+    94  L23:
+    95  T9 = 0
+    96  L26:
+    97  if T9 >= 3 goto L29
+    98  L27:
+    99  param 'crew'
+   100  call greet, 1
+   101  L28:
+   102  T9 = T9 + 1
+   103  goto L26
+   104  L29:
+   105  alloc x : int
+   106  x = 0
+   107  L30:
+   108  if x >= limit goto L32
+   109  L31:
+   110  T10 = x + 1
+   111  x = T10
+   112  if T10 != 3 goto L34
+   113  L33:
+   114  goto L30
+   115  L34:
+   116  print 'x is'
+   117  print T10
+   118  println
+   119  goto L30
+   120  L32:
+   121  L35:
+   122  T11 = x - 1
+   123  x = T11
+   124  L36:
+   125  if T11 > 0 goto L35
+   126  goto L37
+   127  L37:
+   128  boundscheck nums, 0
+   129  T12 = 0
+   130  boundscheck nums, 2
+   131  T13 = 8
+   132  T14 = nums[0]
+   133  T15 = nums[8]
+   134  nums[0] = T15
+   135  nums[8] = T14
+   136  alloc done : bit
+   137  if T11 > 0 goto L39
+   138  goto L41
+   139  L41:
+   140  goto L38
+   141  L39:
+   142  T16 = off
+   143  goto L40
+   144  L38:
+   145  T16 = on
+   146  L40:
+   147  done = T16
+   148  param nums
+   149  T17 = call total, 1
+   150  param 5
+   151  T18 = call fact, 1
+   152  print 'sum'
+   153  print T17
+   154  print 'fact'
+   155  print T18
+   156  print T16
+   157  println
+   158  param 2
+   159  param 3
+   160  T19 = call add$ii, 2
+   161  T20 = 1.0
+   162  param 2.5
+   163  param 1.0
+   164  T21 = call add$rr, 2
+   165  print T19
+   166  print T21
+   167  println
+   168  return 0
+   169  end launch
+
+round 1, DAG local optimization, function launch: 1 change(s), 126 -> 125 instructions
+  3: removed age = 0
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  alloc age : int
+     3  read age : int
+     4  if age >= 0 goto L2
+     5  L1:
+     6  print 'invalid age'
+     7  println
+     8  goto L3
+     9  L2:
+    10  if age < 18 goto L5
+    11  L6:
+    12  if age > 60 goto L5
+    13  L4:
+    14  T1 = real(age)
+    15  print 'working age:'
+    16  print T1
+    17  println
+    18  goto L3
+    19  L5:
+    20  print 'outside range'
+    21  println
+    22  L3:
+    23  T2 = age
+    24  goto L10
+    25  L7:
+    26  print 'just adult'
+    27  println
+    28  goto L11
+    29  L8:
+    30  print 'retiring'
+    31  println
+    32  goto L11
+    33  L9:
+    34  print 'other'
+    35  println
+    36  goto L11
+    37  L10:
+    38  if age == 18 goto L7
+    39  if age == 19 goto L7
+    40  if age == 60 goto L8
+    41  goto L9
+    42  L11:
+    43  alloc grade : chr
+    44  grade = `B`
+    45  T3 = `B`
+    46  goto L14
+    47  L12:
+    48  print 'top'
+    49  println
+    50  goto L15
+    51  L13:
+    52  print 'pass'
+    53  println
+    54  goto L15
+    55  L14:
+    56  if T3 == `A` goto L12
+    57  if T3 == `B` goto L13
+    58  if T3 == `C` goto L13
+    59  goto L15
+    60  L15:
+    61  T4 = size nums
+    62  T5 = T4 - 1
+    63  alloc i : int
+    64  i = 0
+    65  L16:
+    66  if i > T5 goto L19
+    67  L17:
+    68  boundscheck nums, i
+    69  T6 = i * 4
+    70  T7 = nums[T6]
+    71  param T7
+    72  T8 = call square, 1
+    73  print T8
+    74  println
+    75  L18:
+    76  i = i + 1
+    77  goto L16
+    78  L19:
+    79  alloc i.2 : int
+    80  i.2 = 10
+    81  L20:
+    82  if i.2 < 0 goto L23
+    83  L21:
+    84  if i.2 != 4 goto L25
+    85  L24:
+    86  goto L23
+    87  L25:
+    88  print i.2
+    89  println
+    90  L22:
+    91  i.2 = i.2 + -2
+    92  goto L20
+    93  L23:
+    94  T9 = 0
+    95  L26:
+    96  if T9 >= 3 goto L29
+    97  L27:
+    98  param 'crew'
+    99  call greet, 1
+   100  L28:
+   101  T9 = T9 + 1
+   102  goto L26
+   103  L29:
+   104  alloc x : int
+   105  x = 0
+   106  L30:
+   107  if x >= limit goto L32
+   108  L31:
+   109  T10 = x + 1
+   110  x = T10
+   111  if T10 != 3 goto L34
+   112  L33:
+   113  goto L30
+   114  L34:
+   115  print 'x is'
+   116  print T10
+   117  println
+   118  goto L30
+   119  L32:
+   120  L35:
+   121  T11 = x - 1
+   122  x = T11
+   123  L36:
+   124  if T11 > 0 goto L35
+   125  goto L37
+   126  L37:
+   127  boundscheck nums, 0
+   128  T12 = 0
+   129  boundscheck nums, 2
+   130  T13 = 8
+   131  T14 = nums[0]
+   132  T15 = nums[8]
+   133  nums[0] = T15
+   134  nums[8] = T14
+   135  alloc done : bit
+   136  if T11 > 0 goto L39
+   137  goto L41
+   138  L41:
+   139  goto L38
+   140  L39:
+   141  T16 = off
+   142  goto L40
+   143  L38:
+   144  T16 = on
+   145  L40:
+   146  done = T16
+   147  param nums
+   148  T17 = call total, 1
+   149  param 5
+   150  T18 = call fact, 1
+   151  print 'sum'
+   152  print T17
+   153  print 'fact'
+   154  print T18
+   155  print T16
+   156  println
+   157  param 2
+   158  param 3
+   159  T19 = call add$ii, 2
+   160  T20 = 1.0
+   161  param 2.5
+   162  param 1.0
+   163  T21 = call add$rr, 2
+   164  print T19
+   165  print T21
+   166  println
+   167  return 0
+   168  end launch
+
+round 1, unreachable code elimination, function launch: 3 change(s), 125 -> 122 instructions
+  59: removed goto L15 (jump to the next instruction)
+  125: removed goto L37 (jump to the next instruction)
+  137: removed goto L41 (jump to the next instruction)
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  alloc age : int
+     3  read age : int
+     4  if age >= 0 goto L2
+     5  L1:
+     6  print 'invalid age'
+     7  println
+     8  goto L3
+     9  L2:
+    10  if age < 18 goto L5
+    11  L6:
+    12  if age > 60 goto L5
+    13  L4:
+    14  T1 = real(age)
+    15  print 'working age:'
+    16  print T1
+    17  println
+    18  goto L3
+    19  L5:
+    20  print 'outside range'
+    21  println
+    22  L3:
+    23  T2 = age
+    24  goto L10
+    25  L7:
+    26  print 'just adult'
+    27  println
+    28  goto L11
+    29  L8:
+    30  print 'retiring'
+    31  println
+    32  goto L11
+    33  L9:
+    34  print 'other'
+    35  println
+    36  goto L11
+    37  L10:
+    38  if age == 18 goto L7
+    39  if age == 19 goto L7
+    40  if age == 60 goto L8
+    41  goto L9
+    42  L11:
+    43  alloc grade : chr
+    44  grade = `B`
+    45  T3 = `B`
+    46  goto L14
+    47  L12:
+    48  print 'top'
+    49  println
+    50  goto L15
+    51  L13:
+    52  print 'pass'
+    53  println
+    54  goto L15
+    55  L14:
+    56  if T3 == `A` goto L12
+    57  if T3 == `B` goto L13
+    58  if T3 == `C` goto L13
+    59  L15:
+    60  T4 = size nums
+    61  T5 = T4 - 1
+    62  alloc i : int
+    63  i = 0
+    64  L16:
+    65  if i > T5 goto L19
+    66  L17:
+    67  boundscheck nums, i
+    68  T6 = i * 4
+    69  T7 = nums[T6]
+    70  param T7
+    71  T8 = call square, 1
+    72  print T8
+    73  println
+    74  L18:
+    75  i = i + 1
+    76  goto L16
+    77  L19:
+    78  alloc i.2 : int
+    79  i.2 = 10
+    80  L20:
+    81  if i.2 < 0 goto L23
+    82  L21:
+    83  if i.2 != 4 goto L25
+    84  L24:
+    85  goto L23
+    86  L25:
+    87  print i.2
+    88  println
+    89  L22:
+    90  i.2 = i.2 + -2
+    91  goto L20
+    92  L23:
+    93  T9 = 0
+    94  L26:
+    95  if T9 >= 3 goto L29
+    96  L27:
+    97  param 'crew'
+    98  call greet, 1
+    99  L28:
+   100  T9 = T9 + 1
+   101  goto L26
+   102  L29:
+   103  alloc x : int
+   104  x = 0
+   105  L30:
+   106  if x >= limit goto L32
+   107  L31:
+   108  T10 = x + 1
+   109  x = T10
+   110  if T10 != 3 goto L34
+   111  L33:
+   112  goto L30
+   113  L34:
+   114  print 'x is'
+   115  print T10
+   116  println
+   117  goto L30
+   118  L32:
+   119  L35:
+   120  T11 = x - 1
+   121  x = T11
+   122  L36:
+   123  if T11 > 0 goto L35
+   124  L37:
+   125  boundscheck nums, 0
+   126  T12 = 0
+   127  boundscheck nums, 2
+   128  T13 = 8
+   129  T14 = nums[0]
+   130  T15 = nums[8]
+   131  nums[0] = T15
+   132  nums[8] = T14
+   133  alloc done : bit
+   134  if T11 > 0 goto L39
+   135  L41:
+   136  goto L38
+   137  L39:
+   138  T16 = off
+   139  goto L40
+   140  L38:
+   141  T16 = on
+   142  L40:
+   143  done = T16
+   144  param nums
+   145  T17 = call total, 1
+   146  param 5
+   147  T18 = call fact, 1
+   148  print 'sum'
+   149  print T17
+   150  print 'fact'
+   151  print T18
+   152  print T16
+   153  println
+   154  param 2
+   155  param 3
+   156  T19 = call add$ii, 2
+   157  T20 = 1.0
+   158  param 2.5
+   159  param 1.0
+   160  T21 = call add$rr, 2
+   161  print T19
+   162  print T21
+   163  println
+   164  return 0
+   165  end launch
+
+round 1, dead-code elimination, function launch: 12 change(s), 122 -> 110 instructions
+  2: removed alloc age : int
+  23: removed T2 = age
+  43: removed alloc grade : chr
+  44: removed grade = `B`
+  62: removed alloc i : int
+  78: removed alloc i.2 : int
+  103: removed alloc x : int
+  126: removed T12 = 0
+  128: removed T13 = 8
+  133: removed alloc done : bit
+  143: removed done = T16
+  157: removed T20 = 1.0
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  read age : int
+     3  if age >= 0 goto L2
+     4  L1:
+     5  print 'invalid age'
+     6  println
+     7  goto L3
+     8  L2:
+     9  if age < 18 goto L5
+    10  L6:
+    11  if age > 60 goto L5
+    12  L4:
+    13  T1 = real(age)
+    14  print 'working age:'
+    15  print T1
+    16  println
+    17  goto L3
+    18  L5:
+    19  print 'outside range'
+    20  println
+    21  L3:
+    22  goto L10
+    23  L7:
+    24  print 'just adult'
+    25  println
+    26  goto L11
+    27  L8:
+    28  print 'retiring'
+    29  println
+    30  goto L11
+    31  L9:
+    32  print 'other'
+    33  println
+    34  goto L11
+    35  L10:
+    36  if age == 18 goto L7
+    37  if age == 19 goto L7
+    38  if age == 60 goto L8
+    39  goto L9
+    40  L11:
+    41  T3 = `B`
+    42  goto L14
+    43  L12:
+    44  print 'top'
+    45  println
+    46  goto L15
+    47  L13:
+    48  print 'pass'
+    49  println
+    50  goto L15
+    51  L14:
+    52  if T3 == `A` goto L12
+    53  if T3 == `B` goto L13
+    54  if T3 == `C` goto L13
+    55  L15:
+    56  T4 = size nums
+    57  T5 = T4 - 1
+    58  i = 0
+    59  L16:
+    60  if i > T5 goto L19
+    61  L17:
+    62  boundscheck nums, i
+    63  T6 = i * 4
+    64  T7 = nums[T6]
+    65  param T7
+    66  T8 = call square, 1
+    67  print T8
+    68  println
+    69  L18:
+    70  i = i + 1
+    71  goto L16
+    72  L19:
+    73  i.2 = 10
+    74  L20:
+    75  if i.2 < 0 goto L23
+    76  L21:
+    77  if i.2 != 4 goto L25
+    78  L24:
+    79  goto L23
+    80  L25:
+    81  print i.2
+    82  println
+    83  L22:
+    84  i.2 = i.2 + -2
+    85  goto L20
+    86  L23:
+    87  T9 = 0
+    88  L26:
+    89  if T9 >= 3 goto L29
+    90  L27:
+    91  param 'crew'
+    92  call greet, 1
+    93  L28:
+    94  T9 = T9 + 1
+    95  goto L26
+    96  L29:
+    97  x = 0
+    98  L30:
+    99  if x >= limit goto L32
+   100  L31:
+   101  T10 = x + 1
+   102  x = T10
+   103  if T10 != 3 goto L34
+   104  L33:
+   105  goto L30
+   106  L34:
+   107  print 'x is'
+   108  print T10
+   109  println
+   110  goto L30
+   111  L32:
+   112  L35:
+   113  T11 = x - 1
+   114  x = T11
+   115  L36:
+   116  if T11 > 0 goto L35
+   117  L37:
+   118  boundscheck nums, 0
+   119  boundscheck nums, 2
+   120  T14 = nums[0]
+   121  T15 = nums[8]
+   122  nums[0] = T15
+   123  nums[8] = T14
+   124  if T11 > 0 goto L39
+   125  L41:
+   126  goto L38
+   127  L39:
+   128  T16 = off
+   129  goto L40
+   130  L38:
+   131  T16 = on
+   132  L40:
+   133  param nums
+   134  T17 = call total, 1
+   135  param 5
+   136  T18 = call fact, 1
+   137  print 'sum'
+   138  print T17
+   139  print 'fact'
+   140  print T18
+   141  print T16
+   142  println
+   143  param 2
+   144  param 3
+   145  T19 = call add$ii, 2
+   146  param 2.5
+   147  param 1.0
+   148  T21 = call add$rr, 2
+   149  print T19
+   150  print T21
+   151  println
+   152  return 0
+   153  end launch
+
+round 1, strength reduction of induction variables, function launch: 4 change(s), 110 -> 112 instructions
+  loop with header B23 (L16): preheader L15 (the block right before it)
+  63: T6 = i * 4  =>  T6 = T22
+  T22 = i * 4 is computed in the preheader L15, and T22 = T22 + 4 follows each change of i
+  Instead of performing multiplication (T6 = i * 4), the optimized code uses addition (T22 = T22 + 4), which is faster.
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  read age : int
+     3  if age >= 0 goto L2
+     4  L1:
+     5  print 'invalid age'
+     6  println
+     7  goto L3
+     8  L2:
+     9  if age < 18 goto L5
+    10  L6:
+    11  if age > 60 goto L5
+    12  L4:
+    13  T1 = real(age)
+    14  print 'working age:'
+    15  print T1
+    16  println
+    17  goto L3
+    18  L5:
+    19  print 'outside range'
+    20  println
+    21  L3:
+    22  goto L10
+    23  L7:
+    24  print 'just adult'
+    25  println
+    26  goto L11
+    27  L8:
+    28  print 'retiring'
+    29  println
+    30  goto L11
+    31  L9:
+    32  print 'other'
+    33  println
+    34  goto L11
+    35  L10:
+    36  if age == 18 goto L7
+    37  if age == 19 goto L7
+    38  if age == 60 goto L8
+    39  goto L9
+    40  L11:
+    41  T3 = `B`
+    42  goto L14
+    43  L12:
+    44  print 'top'
+    45  println
+    46  goto L15
+    47  L13:
+    48  print 'pass'
+    49  println
+    50  goto L15
+    51  L14:
+    52  if T3 == `A` goto L12
+    53  if T3 == `B` goto L13
+    54  if T3 == `C` goto L13
+    55  L15:
+    56  T4 = size nums
+    57  T5 = T4 - 1
+    58  i = 0
+    59  T22 = i * 4
+    60  L16:
+    61  if i > T5 goto L19
+    62  L17:
+    63  boundscheck nums, i
+    64  T6 = T22
+    65  T7 = nums[T6]
+    66  param T7
+    67  T8 = call square, 1
+    68  print T8
+    69  println
+    70  L18:
+    71  i = i + 1
+    72  T22 = T22 + 4
+    73  goto L16
+    74  L19:
+    75  i.2 = 10
+    76  L20:
+    77  if i.2 < 0 goto L23
+    78  L21:
+    79  if i.2 != 4 goto L25
+    80  L24:
+    81  goto L23
+    82  L25:
+    83  print i.2
+    84  println
+    85  L22:
+    86  i.2 = i.2 + -2
+    87  goto L20
+    88  L23:
+    89  T9 = 0
+    90  L26:
+    91  if T9 >= 3 goto L29
+    92  L27:
+    93  param 'crew'
+    94  call greet, 1
+    95  L28:
+    96  T9 = T9 + 1
+    97  goto L26
+    98  L29:
+    99  x = 0
+   100  L30:
+   101  if x >= limit goto L32
+   102  L31:
+   103  T10 = x + 1
+   104  x = T10
+   105  if T10 != 3 goto L34
+   106  L33:
+   107  goto L30
+   108  L34:
+   109  print 'x is'
+   110  print T10
+   111  println
+   112  goto L30
+   113  L32:
+   114  L35:
+   115  T11 = x - 1
+   116  x = T11
+   117  L36:
+   118  if T11 > 0 goto L35
+   119  L37:
+   120  boundscheck nums, 0
+   121  boundscheck nums, 2
+   122  T14 = nums[0]
+   123  T15 = nums[8]
+   124  nums[0] = T15
+   125  nums[8] = T14
+   126  if T11 > 0 goto L39
+   127  L41:
+   128  goto L38
+   129  L39:
+   130  T16 = off
+   131  goto L40
+   132  L38:
+   133  T16 = on
+   134  L40:
+   135  param nums
+   136  T17 = call total, 1
+   137  param 5
+   138  T18 = call fact, 1
+   139  print 'sum'
+   140  print T17
+   141  print 'fact'
+   142  print T18
+   143  print T16
+   144  println
+   145  param 2
+   146  param 3
+   147  T19 = call add$ii, 2
+   148  param 2.5
+   149  param 1.0
+   150  T21 = call add$rr, 2
+   151  print T19
+   152  print T21
+   153  println
+   154  return 0
+   155  end launch
+
+round 2, constant propagation, function launch: 4 change(s), 112 -> 112 instructions
+  52: if T3 == `A` goto L12  =>  if `B` == `A` goto L12
+  53: if T3 == `B` goto L13  =>  if `B` == `B` goto L13
+  54: if T3 == `C` goto L13  =>  if `B` == `C` goto L13
+  59: T22 = i * 4  =>  T22 = 0 * 4
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  read age : int
+     3  if age >= 0 goto L2
+     4  L1:
+     5  print 'invalid age'
+     6  println
+     7  goto L3
+     8  L2:
+     9  if age < 18 goto L5
+    10  L6:
+    11  if age > 60 goto L5
+    12  L4:
+    13  T1 = real(age)
+    14  print 'working age:'
+    15  print T1
+    16  println
+    17  goto L3
+    18  L5:
+    19  print 'outside range'
+    20  println
+    21  L3:
+    22  goto L10
+    23  L7:
+    24  print 'just adult'
+    25  println
+    26  goto L11
+    27  L8:
+    28  print 'retiring'
+    29  println
+    30  goto L11
+    31  L9:
+    32  print 'other'
+    33  println
+    34  goto L11
+    35  L10:
+    36  if age == 18 goto L7
+    37  if age == 19 goto L7
+    38  if age == 60 goto L8
+    39  goto L9
+    40  L11:
+    41  T3 = `B`
+    42  goto L14
+    43  L12:
+    44  print 'top'
+    45  println
+    46  goto L15
+    47  L13:
+    48  print 'pass'
+    49  println
+    50  goto L15
+    51  L14:
+    52  if `B` == `A` goto L12
+    53  if `B` == `B` goto L13
+    54  if `B` == `C` goto L13
+    55  L15:
+    56  T4 = size nums
+    57  T5 = T4 - 1
+    58  i = 0
+    59  T22 = 0 * 4
+    60  L16:
+    61  if i > T5 goto L19
+    62  L17:
+    63  boundscheck nums, i
+    64  T6 = T22
+    65  T7 = nums[T6]
+    66  param T7
+    67  T8 = call square, 1
+    68  print T8
+    69  println
+    70  L18:
+    71  i = i + 1
+    72  T22 = T22 + 4
+    73  goto L16
+    74  L19:
+    75  i.2 = 10
+    76  L20:
+    77  if i.2 < 0 goto L23
+    78  L21:
+    79  if i.2 != 4 goto L25
+    80  L24:
+    81  goto L23
+    82  L25:
+    83  print i.2
+    84  println
+    85  L22:
+    86  i.2 = i.2 + -2
+    87  goto L20
+    88  L23:
+    89  T9 = 0
+    90  L26:
+    91  if T9 >= 3 goto L29
+    92  L27:
+    93  param 'crew'
+    94  call greet, 1
+    95  L28:
+    96  T9 = T9 + 1
+    97  goto L26
+    98  L29:
+    99  x = 0
+   100  L30:
+   101  if x >= limit goto L32
+   102  L31:
+   103  T10 = x + 1
+   104  x = T10
+   105  if T10 != 3 goto L34
+   106  L33:
+   107  goto L30
+   108  L34:
+   109  print 'x is'
+   110  print T10
+   111  println
+   112  goto L30
+   113  L32:
+   114  L35:
+   115  T11 = x - 1
+   116  x = T11
+   117  L36:
+   118  if T11 > 0 goto L35
+   119  L37:
+   120  boundscheck nums, 0
+   121  boundscheck nums, 2
+   122  T14 = nums[0]
+   123  T15 = nums[8]
+   124  nums[0] = T15
+   125  nums[8] = T14
+   126  if T11 > 0 goto L39
+   127  L41:
+   128  goto L38
+   129  L39:
+   130  T16 = off
+   131  goto L40
+   132  L38:
+   133  T16 = on
+   134  L40:
+   135  param nums
+   136  T17 = call total, 1
+   137  param 5
+   138  T18 = call fact, 1
+   139  print 'sum'
+   140  print T17
+   141  print 'fact'
+   142  print T18
+   143  print T16
+   144  println
+   145  param 2
+   146  param 3
+   147  T19 = call add$ii, 2
+   148  param 2.5
+   149  param 1.0
+   150  T21 = call add$rr, 2
+   151  print T19
+   152  print T21
+   153  println
+   154  return 0
+   155  end launch
+
+round 2, copy propagation, function launch: 1 change(s), 112 -> 112 instructions
+  65: T7 = nums[T6]  =>  T7 = nums[T22]
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  read age : int
+     3  if age >= 0 goto L2
+     4  L1:
+     5  print 'invalid age'
+     6  println
+     7  goto L3
+     8  L2:
+     9  if age < 18 goto L5
+    10  L6:
+    11  if age > 60 goto L5
+    12  L4:
+    13  T1 = real(age)
+    14  print 'working age:'
+    15  print T1
+    16  println
+    17  goto L3
+    18  L5:
+    19  print 'outside range'
+    20  println
+    21  L3:
+    22  goto L10
+    23  L7:
+    24  print 'just adult'
+    25  println
+    26  goto L11
+    27  L8:
+    28  print 'retiring'
+    29  println
+    30  goto L11
+    31  L9:
+    32  print 'other'
+    33  println
+    34  goto L11
+    35  L10:
+    36  if age == 18 goto L7
+    37  if age == 19 goto L7
+    38  if age == 60 goto L8
+    39  goto L9
+    40  L11:
+    41  T3 = `B`
+    42  goto L14
+    43  L12:
+    44  print 'top'
+    45  println
+    46  goto L15
+    47  L13:
+    48  print 'pass'
+    49  println
+    50  goto L15
+    51  L14:
+    52  if `B` == `A` goto L12
+    53  if `B` == `B` goto L13
+    54  if `B` == `C` goto L13
+    55  L15:
+    56  T4 = size nums
+    57  T5 = T4 - 1
+    58  i = 0
+    59  T22 = 0 * 4
+    60  L16:
+    61  if i > T5 goto L19
+    62  L17:
+    63  boundscheck nums, i
+    64  T6 = T22
+    65  T7 = nums[T22]
+    66  param T7
+    67  T8 = call square, 1
+    68  print T8
+    69  println
+    70  L18:
+    71  i = i + 1
+    72  T22 = T22 + 4
+    73  goto L16
+    74  L19:
+    75  i.2 = 10
+    76  L20:
+    77  if i.2 < 0 goto L23
+    78  L21:
+    79  if i.2 != 4 goto L25
+    80  L24:
+    81  goto L23
+    82  L25:
+    83  print i.2
+    84  println
+    85  L22:
+    86  i.2 = i.2 + -2
+    87  goto L20
+    88  L23:
+    89  T9 = 0
+    90  L26:
+    91  if T9 >= 3 goto L29
+    92  L27:
+    93  param 'crew'
+    94  call greet, 1
+    95  L28:
+    96  T9 = T9 + 1
+    97  goto L26
+    98  L29:
+    99  x = 0
+   100  L30:
+   101  if x >= limit goto L32
+   102  L31:
+   103  T10 = x + 1
+   104  x = T10
+   105  if T10 != 3 goto L34
+   106  L33:
+   107  goto L30
+   108  L34:
+   109  print 'x is'
+   110  print T10
+   111  println
+   112  goto L30
+   113  L32:
+   114  L35:
+   115  T11 = x - 1
+   116  x = T11
+   117  L36:
+   118  if T11 > 0 goto L35
+   119  L37:
+   120  boundscheck nums, 0
+   121  boundscheck nums, 2
+   122  T14 = nums[0]
+   123  T15 = nums[8]
+   124  nums[0] = T15
+   125  nums[8] = T14
+   126  if T11 > 0 goto L39
+   127  L41:
+   128  goto L38
+   129  L39:
+   130  T16 = off
+   131  goto L40
+   132  L38:
+   133  T16 = on
+   134  L40:
+   135  param nums
+   136  T17 = call total, 1
+   137  param 5
+   138  T18 = call fact, 1
+   139  print 'sum'
+   140  print T17
+   141  print 'fact'
+   142  print T18
+   143  print T16
+   144  println
+   145  param 2
+   146  param 3
+   147  T19 = call add$ii, 2
+   148  param 2.5
+   149  param 1.0
+   150  T21 = call add$rr, 2
+   151  print T19
+   152  print T21
+   153  println
+   154  return 0
+   155  end launch
+
+round 2, DAG local optimization, function launch: 1 change(s), 112 -> 112 instructions
+  59: T22 = 0 * 4  =>  T22 = 0
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  read age : int
+     3  if age >= 0 goto L2
+     4  L1:
+     5  print 'invalid age'
+     6  println
+     7  goto L3
+     8  L2:
+     9  if age < 18 goto L5
+    10  L6:
+    11  if age > 60 goto L5
+    12  L4:
+    13  T1 = real(age)
+    14  print 'working age:'
+    15  print T1
+    16  println
+    17  goto L3
+    18  L5:
+    19  print 'outside range'
+    20  println
+    21  L3:
+    22  goto L10
+    23  L7:
+    24  print 'just adult'
+    25  println
+    26  goto L11
+    27  L8:
+    28  print 'retiring'
+    29  println
+    30  goto L11
+    31  L9:
+    32  print 'other'
+    33  println
+    34  goto L11
+    35  L10:
+    36  if age == 18 goto L7
+    37  if age == 19 goto L7
+    38  if age == 60 goto L8
+    39  goto L9
+    40  L11:
+    41  T3 = `B`
+    42  goto L14
+    43  L12:
+    44  print 'top'
+    45  println
+    46  goto L15
+    47  L13:
+    48  print 'pass'
+    49  println
+    50  goto L15
+    51  L14:
+    52  if `B` == `A` goto L12
+    53  if `B` == `B` goto L13
+    54  if `B` == `C` goto L13
+    55  L15:
+    56  T4 = size nums
+    57  T5 = T4 - 1
+    58  i = 0
+    59  T22 = 0
+    60  L16:
+    61  if i > T5 goto L19
+    62  L17:
+    63  boundscheck nums, i
+    64  T6 = T22
+    65  T7 = nums[T22]
+    66  param T7
+    67  T8 = call square, 1
+    68  print T8
+    69  println
+    70  L18:
+    71  i = i + 1
+    72  T22 = T22 + 4
+    73  goto L16
+    74  L19:
+    75  i.2 = 10
+    76  L20:
+    77  if i.2 < 0 goto L23
+    78  L21:
+    79  if i.2 != 4 goto L25
+    80  L24:
+    81  goto L23
+    82  L25:
+    83  print i.2
+    84  println
+    85  L22:
+    86  i.2 = i.2 + -2
+    87  goto L20
+    88  L23:
+    89  T9 = 0
+    90  L26:
+    91  if T9 >= 3 goto L29
+    92  L27:
+    93  param 'crew'
+    94  call greet, 1
+    95  L28:
+    96  T9 = T9 + 1
+    97  goto L26
+    98  L29:
+    99  x = 0
+   100  L30:
+   101  if x >= limit goto L32
+   102  L31:
+   103  T10 = x + 1
+   104  x = T10
+   105  if T10 != 3 goto L34
+   106  L33:
+   107  goto L30
+   108  L34:
+   109  print 'x is'
+   110  print T10
+   111  println
+   112  goto L30
+   113  L32:
+   114  L35:
+   115  T11 = x - 1
+   116  x = T11
+   117  L36:
+   118  if T11 > 0 goto L35
+   119  L37:
+   120  boundscheck nums, 0
+   121  boundscheck nums, 2
+   122  T14 = nums[0]
+   123  T15 = nums[8]
+   124  nums[0] = T15
+   125  nums[8] = T14
+   126  if T11 > 0 goto L39
+   127  L41:
+   128  goto L38
+   129  L39:
+   130  T16 = off
+   131  goto L40
+   132  L38:
+   133  T16 = on
+   134  L40:
+   135  param nums
+   136  T17 = call total, 1
+   137  param 5
+   138  T18 = call fact, 1
+   139  print 'sum'
+   140  print T17
+   141  print 'fact'
+   142  print T18
+   143  print T16
+   144  println
+   145  param 2
+   146  param 3
+   147  T19 = call add$ii, 2
+   148  param 2.5
+   149  param 1.0
+   150  T21 = call add$rr, 2
+   151  print T19
+   152  print T21
+   153  println
+   154  return 0
+   155  end launch
+
+round 2, dead-code elimination, function launch: 2 change(s), 112 -> 110 instructions
+  41: removed T3 = `B`
+  64: removed T6 = T22
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  read age : int
+     3  if age >= 0 goto L2
+     4  L1:
+     5  print 'invalid age'
+     6  println
+     7  goto L3
+     8  L2:
+     9  if age < 18 goto L5
+    10  L6:
+    11  if age > 60 goto L5
+    12  L4:
+    13  T1 = real(age)
+    14  print 'working age:'
+    15  print T1
+    16  println
+    17  goto L3
+    18  L5:
+    19  print 'outside range'
+    20  println
+    21  L3:
+    22  goto L10
+    23  L7:
+    24  print 'just adult'
+    25  println
+    26  goto L11
+    27  L8:
+    28  print 'retiring'
+    29  println
+    30  goto L11
+    31  L9:
+    32  print 'other'
+    33  println
+    34  goto L11
+    35  L10:
+    36  if age == 18 goto L7
+    37  if age == 19 goto L7
+    38  if age == 60 goto L8
+    39  goto L9
+    40  L11:
+    41  goto L14
+    42  L12:
+    43  print 'top'
+    44  println
+    45  goto L15
+    46  L13:
+    47  print 'pass'
+    48  println
+    49  goto L15
+    50  L14:
+    51  if `B` == `A` goto L12
+    52  if `B` == `B` goto L13
+    53  if `B` == `C` goto L13
+    54  L15:
+    55  T4 = size nums
+    56  T5 = T4 - 1
+    57  i = 0
+    58  T22 = 0
+    59  L16:
+    60  if i > T5 goto L19
+    61  L17:
+    62  boundscheck nums, i
+    63  T7 = nums[T22]
+    64  param T7
+    65  T8 = call square, 1
+    66  print T8
+    67  println
+    68  L18:
+    69  i = i + 1
+    70  T22 = T22 + 4
+    71  goto L16
+    72  L19:
+    73  i.2 = 10
+    74  L20:
+    75  if i.2 < 0 goto L23
+    76  L21:
+    77  if i.2 != 4 goto L25
+    78  L24:
+    79  goto L23
+    80  L25:
+    81  print i.2
+    82  println
+    83  L22:
+    84  i.2 = i.2 + -2
+    85  goto L20
+    86  L23:
+    87  T9 = 0
+    88  L26:
+    89  if T9 >= 3 goto L29
+    90  L27:
+    91  param 'crew'
+    92  call greet, 1
+    93  L28:
+    94  T9 = T9 + 1
+    95  goto L26
+    96  L29:
+    97  x = 0
+    98  L30:
+    99  if x >= limit goto L32
+   100  L31:
+   101  T10 = x + 1
+   102  x = T10
+   103  if T10 != 3 goto L34
+   104  L33:
+   105  goto L30
+   106  L34:
+   107  print 'x is'
+   108  print T10
+   109  println
+   110  goto L30
+   111  L32:
+   112  L35:
+   113  T11 = x - 1
+   114  x = T11
+   115  L36:
+   116  if T11 > 0 goto L35
+   117  L37:
+   118  boundscheck nums, 0
+   119  boundscheck nums, 2
+   120  T14 = nums[0]
+   121  T15 = nums[8]
+   122  nums[0] = T15
+   123  nums[8] = T14
+   124  if T11 > 0 goto L39
+   125  L41:
+   126  goto L38
+   127  L39:
+   128  T16 = off
+   129  goto L40
+   130  L38:
+   131  T16 = on
+   132  L40:
+   133  param nums
+   134  T17 = call total, 1
+   135  param 5
+   136  T18 = call fact, 1
+   137  print 'sum'
+   138  print T17
+   139  print 'fact'
+   140  print T18
+   141  print T16
+   142  println
+   143  param 2
+   144  param 3
+   145  T19 = call add$ii, 2
+   146  param 2.5
+   147  param 1.0
+   148  T21 = call add$rr, 2
+   149  print T19
+   150  print T21
+   151  println
+   152  return 0
+   153  end launch
+
+round 3, constant folding, function launch: 3 change(s), 110 -> 108 instructions
+  51: removed if `B` == `A` goto L12
+  52: if `B` == `B` goto L13  =>  goto L13
+  53: removed if `B` == `C` goto L13
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  read age : int
+     3  if age >= 0 goto L2
+     4  L1:
+     5  print 'invalid age'
+     6  println
+     7  goto L3
+     8  L2:
+     9  if age < 18 goto L5
+    10  L6:
+    11  if age > 60 goto L5
+    12  L4:
+    13  T1 = real(age)
+    14  print 'working age:'
+    15  print T1
+    16  println
+    17  goto L3
+    18  L5:
+    19  print 'outside range'
+    20  println
+    21  L3:
+    22  goto L10
+    23  L7:
+    24  print 'just adult'
+    25  println
+    26  goto L11
+    27  L8:
+    28  print 'retiring'
+    29  println
+    30  goto L11
+    31  L9:
+    32  print 'other'
+    33  println
+    34  goto L11
+    35  L10:
+    36  if age == 18 goto L7
+    37  if age == 19 goto L7
+    38  if age == 60 goto L8
+    39  goto L9
+    40  L11:
+    41  goto L14
+    42  L12:
+    43  print 'top'
+    44  println
+    45  goto L15
+    46  L13:
+    47  print 'pass'
+    48  println
+    49  goto L15
+    50  L14:
+    51  goto L13
+    52  L15:
+    53  T4 = size nums
+    54  T5 = T4 - 1
+    55  i = 0
+    56  T22 = 0
+    57  L16:
+    58  if i > T5 goto L19
+    59  L17:
+    60  boundscheck nums, i
+    61  T7 = nums[T22]
+    62  param T7
+    63  T8 = call square, 1
+    64  print T8
+    65  println
+    66  L18:
+    67  i = i + 1
+    68  T22 = T22 + 4
+    69  goto L16
+    70  L19:
+    71  i.2 = 10
+    72  L20:
+    73  if i.2 < 0 goto L23
+    74  L21:
+    75  if i.2 != 4 goto L25
+    76  L24:
+    77  goto L23
+    78  L25:
+    79  print i.2
+    80  println
+    81  L22:
+    82  i.2 = i.2 + -2
+    83  goto L20
+    84  L23:
+    85  T9 = 0
+    86  L26:
+    87  if T9 >= 3 goto L29
+    88  L27:
+    89  param 'crew'
+    90  call greet, 1
+    91  L28:
+    92  T9 = T9 + 1
+    93  goto L26
+    94  L29:
+    95  x = 0
+    96  L30:
+    97  if x >= limit goto L32
+    98  L31:
+    99  T10 = x + 1
+   100  x = T10
+   101  if T10 != 3 goto L34
+   102  L33:
+   103  goto L30
+   104  L34:
+   105  print 'x is'
+   106  print T10
+   107  println
+   108  goto L30
+   109  L32:
+   110  L35:
+   111  T11 = x - 1
+   112  x = T11
+   113  L36:
+   114  if T11 > 0 goto L35
+   115  L37:
+   116  boundscheck nums, 0
+   117  boundscheck nums, 2
+   118  T14 = nums[0]
+   119  T15 = nums[8]
+   120  nums[0] = T15
+   121  nums[8] = T14
+   122  if T11 > 0 goto L39
+   123  L41:
+   124  goto L38
+   125  L39:
+   126  T16 = off
+   127  goto L40
+   128  L38:
+   129  T16 = on
+   130  L40:
+   131  param nums
+   132  T17 = call total, 1
+   133  param 5
+   134  T18 = call fact, 1
+   135  print 'sum'
+   136  print T17
+   137  print 'fact'
+   138  print T18
+   139  print T16
+   140  println
+   141  param 2
+   142  param 3
+   143  T19 = call add$ii, 2
+   144  param 2.5
+   145  param 1.0
+   146  T21 = call add$rr, 2
+   147  print T19
+   148  print T21
+   149  println
+   150  return 0
+   151  end launch
+
+round 3, unreachable code elimination, function launch: 4 change(s), 108 -> 105 instructions
+  42: removed L12: (unreachable)
+  43: removed print 'top' (unreachable)
+  44: removed println (unreachable)
+  45: removed goto L15 (unreachable)
+  code after this pass:
+  function launch()
+     1  begin launch
+     2  read age : int
+     3  if age >= 0 goto L2
+     4  L1:
+     5  print 'invalid age'
+     6  println
+     7  goto L3
+     8  L2:
+     9  if age < 18 goto L5
+    10  L6:
+    11  if age > 60 goto L5
+    12  L4:
+    13  T1 = real(age)
+    14  print 'working age:'
+    15  print T1
+    16  println
+    17  goto L3
+    18  L5:
+    19  print 'outside range'
+    20  println
+    21  L3:
+    22  goto L10
+    23  L7:
+    24  print 'just adult'
+    25  println
+    26  goto L11
+    27  L8:
+    28  print 'retiring'
+    29  println
+    30  goto L11
+    31  L9:
+    32  print 'other'
+    33  println
+    34  goto L11
+    35  L10:
+    36  if age == 18 goto L7
+    37  if age == 19 goto L7
+    38  if age == 60 goto L8
+    39  goto L9
+    40  L11:
+    41  goto L14
+    42  L13:
+    43  print 'pass'
+    44  println
+    45  goto L15
+    46  L14:
+    47  goto L13
+    48  L15:
+    49  T4 = size nums
+    50  T5 = T4 - 1
+    51  i = 0
+    52  T22 = 0
+    53  L16:
+    54  if i > T5 goto L19
+    55  L17:
+    56  boundscheck nums, i
+    57  T7 = nums[T22]
+    58  param T7
+    59  T8 = call square, 1
+    60  print T8
+    61  println
+    62  L18:
+    63  i = i + 1
+    64  T22 = T22 + 4
+    65  goto L16
+    66  L19:
+    67  i.2 = 10
+    68  L20:
+    69  if i.2 < 0 goto L23
+    70  L21:
+    71  if i.2 != 4 goto L25
+    72  L24:
+    73  goto L23
+    74  L25:
+    75  print i.2
+    76  println
+    77  L22:
+    78  i.2 = i.2 + -2
+    79  goto L20
+    80  L23:
+    81  T9 = 0
+    82  L26:
+    83  if T9 >= 3 goto L29
+    84  L27:
+    85  param 'crew'
+    86  call greet, 1
+    87  L28:
+    88  T9 = T9 + 1
+    89  goto L26
+    90  L29:
+    91  x = 0
+    92  L30:
+    93  if x >= limit goto L32
+    94  L31:
+    95  T10 = x + 1
+    96  x = T10
+    97  if T10 != 3 goto L34
+    98  L33:
+    99  goto L30
+   100  L34:
+   101  print 'x is'
+   102  print T10
+   103  println
+   104  goto L30
+   105  L32:
+   106  L35:
+   107  T11 = x - 1
+   108  x = T11
+   109  L36:
+   110  if T11 > 0 goto L35
+   111  L37:
+   112  boundscheck nums, 0
+   113  boundscheck nums, 2
+   114  T14 = nums[0]
+   115  T15 = nums[8]
+   116  nums[0] = T15
+   117  nums[8] = T14
+   118  if T11 > 0 goto L39
+   119  L41:
+   120  goto L38
+   121  L39:
+   122  T16 = off
+   123  goto L40
+   124  L38:
+   125  T16 = on
+   126  L40:
+   127  param nums
+   128  T17 = call total, 1
+   129  param 5
+   130  T18 = call fact, 1
+   131  print 'sum'
+   132  print T17
+   133  print 'fact'
+   134  print T18
+   135  print T16
+   136  println
+   137  param 2
+   138  param 3
+   139  T19 = call add$ii, 2
+   140  param 2.5
+   141  param 1.0
+   142  T21 = call add$rr, 2
+   143  print T19
+   144  print T21
+   145  println
+   146  return 0
+   147  end launch
+
+optimized TAC
+global initialization
+   1  alloc limit : int
+   2  limit = 5
+   3  alloc nums : int[3] (12 bytes)
+   4  nums[0] = 4
+   5  nums[4] = 8
+   6  nums[8] = 15
+
+function square(n)
+   1  begin square
+   2  T1 = n * n
+   3  return T1
+   4  end square
+
+function add$ii(a, b)
+   1  begin add$ii
+   2  T1 = a + b
+   3  return T1
+   4  end add$ii
+
+function add$rr(a, b)
+   1  begin add$rr
+   2  T1 = a + b
+   3  return T1
+   4  end add$rr
+
+function fact(n)
+   1  begin fact
+   2  if n > 1 goto L2
+   3  L1:
+   4  return 1
+   5  L2:
+   6  T1 = n - 1
+   7  param T1
+   8  T2 = call fact, 1
+   9  T3 = n * T2
+  10  return T3
+  11  end fact
+
+function total(a)
+   1  begin total
+   2  s = 0
+   3  T1 = size a
+   4  T2 = T1 - 1
+   5  i = 0
+   6  L5:
+   7  T6 = 0
+   8  L1:
+   9  if i > T2 goto L4
+  10  L2:
+  11  boundscheck a, i
+  12  T4 = a[T6]
+  13  T5 = s + T4
+  14  s = T5
+  15  L3:
+  16  i = i + 1
+  17  T6 = T6 + 4
+  18  goto L1
+  19  L4:
+  20  return s
+  21  end total
+
+function greet(who)
+   1  begin greet
+   2  if who != '' goto L2
+   3  L1:
+   4  return
+   5  L2:
+   6  T1 = 'hello, ' + who
+   7  print T1
+   8  println
+   9  return
+  10  end greet
+
+function launch()
+   1  begin launch
+   2  read age : int
+   3  if age >= 0 goto L2
+   4  L1:
+   5  print 'invalid age'
+   6  println
+   7  goto L3
+   8  L2:
+   9  if age < 18 goto L5
+  10  L6:
+  11  if age > 60 goto L5
+  12  L4:
+  13  T1 = real(age)
+  14  print 'working age:'
+  15  print T1
+  16  println
+  17  goto L3
+  18  L5:
+  19  print 'outside range'
+  20  println
+  21  L3:
+  22  goto L10
+  23  L7:
+  24  print 'just adult'
+  25  println
+  26  goto L11
+  27  L8:
+  28  print 'retiring'
+  29  println
+  30  goto L11
+  31  L9:
+  32  print 'other'
+  33  println
+  34  goto L11
+  35  L10:
+  36  if age == 18 goto L7
+  37  if age == 19 goto L7
+  38  if age == 60 goto L8
+  39  goto L9
+  40  L11:
+  41  goto L14
+  42  L13:
+  43  print 'pass'
+  44  println
+  45  goto L15
+  46  L14:
+  47  goto L13
+  48  L15:
+  49  T4 = size nums
+  50  T5 = T4 - 1
+  51  i = 0
+  52  T22 = 0
+  53  L16:
+  54  if i > T5 goto L19
+  55  L17:
+  56  boundscheck nums, i
+  57  T7 = nums[T22]
+  58  param T7
+  59  T8 = call square, 1
+  60  print T8
+  61  println
+  62  L18:
+  63  i = i + 1
+  64  T22 = T22 + 4
+  65  goto L16
+  66  L19:
+  67  i.2 = 10
+  68  L20:
+  69  if i.2 < 0 goto L23
+  70  L21:
+  71  if i.2 != 4 goto L25
+  72  L24:
+  73  goto L23
+  74  L25:
+  75  print i.2
+  76  println
+  77  L22:
+  78  i.2 = i.2 + -2
+  79  goto L20
+  80  L23:
+  81  T9 = 0
+  82  L26:
+  83  if T9 >= 3 goto L29
+  84  L27:
+  85  param 'crew'
+  86  call greet, 1
+  87  L28:
+  88  T9 = T9 + 1
+  89  goto L26
+  90  L29:
+  91  x = 0
+  92  L30:
+  93  if x >= limit goto L32
+  94  L31:
+  95  T10 = x + 1
+  96  x = T10
+  97  if T10 != 3 goto L34
+  98  L33:
+  99  goto L30
+ 100  L34:
+ 101  print 'x is'
+ 102  print T10
+ 103  println
+ 104  goto L30
+ 105  L32:
+ 106  L35:
+ 107  T11 = x - 1
+ 108  x = T11
+ 109  L36:
+ 110  if T11 > 0 goto L35
+ 111  L37:
+ 112  boundscheck nums, 0
+ 113  boundscheck nums, 2
+ 114  T14 = nums[0]
+ 115  T15 = nums[8]
+ 116  nums[0] = T15
+ 117  nums[8] = T14
+ 118  if T11 > 0 goto L39
+ 119  L41:
+ 120  goto L38
+ 121  L39:
+ 122  T16 = off
+ 123  goto L40
+ 124  L38:
+ 125  T16 = on
+ 126  L40:
+ 127  param nums
+ 128  T17 = call total, 1
+ 129  param 5
+ 130  T18 = call fact, 1
+ 131  print 'sum'
+ 132  print T17
+ 133  print 'fact'
+ 134  print T18
+ 135  print T16
+ 136  println
+ 137  param 2
+ 138  param 3
+ 139  T19 = call add$ii, 2
+ 140  param 2.5
+ 141  param 1.0
+ 142  T21 = call add$rr, 2
+ 143  print T19
+ 144  print T21
+ 145  println
+ 146  return 0
+ 147  end launch
+
+statistics
+round  function  pass                                       changes  before  after
+1      fact      flow of control: jump over jump            1        10      9
+1      fact      unreachable code elimination               3        9       7
+1      total     flow of control: jump over jump            1        16      15
+1      total     dead-code elimination                      2        15      13
+1      total     strength reduction of induction variables  4        13      15
+2      total     constant propagation                       1        15      15
+2      total     copy propagation                           1        15      15
+2      total     DAG local optimization                     1        15      15
+2      total     dead-code elimination                      1        15      14
+1      greet     flow of control: jump over jump            1        7       6
+1      launch    flow of control: jump over jump            9        135     126
+1      launch    constant folding                           3        126     126
+1      launch    constant propagation                       6        126     126
+1      launch    copy propagation                           8        126     126
+1      launch    DAG local optimization                     1        126     125
+1      launch    unreachable code elimination               3        125     122
+1      launch    dead-code elimination                      12       122     110
+1      launch    strength reduction of induction variables  4        110     112
+2      launch    constant propagation                       4        112     112
+2      launch    copy propagation                           1        112     112
+2      launch    DAG local optimization                     1        112     112
+2      launch    dead-code elimination                      2        112     110
+3      launch    constant folding                           3        110     108
+3      launch    unreachable code elimination               4        108     105
+
+square: 2 -> 2 instructions
+add$ii: 2 -> 2 instructions
+add$rr: 2 -> 2 instructions
+fact: 10 -> 7 instructions
+total: 16 -> 14 instructions
+greet: 7 -> 6 instructions
+launch: 135 -> 105 instructions
+total: 174 -> 138 instructions
+(exit code 0)

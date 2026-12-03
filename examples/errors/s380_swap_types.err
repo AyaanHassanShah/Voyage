@@ -1,0 +1,1 @@
+s380_swap_types.voy:5:3: error[S380]: cannot swap int with real; both sides must have the same type

@@ -1,0 +1,193 @@
+; Voyage grammar in BNF.
+; Generated from the PLY parser by `python voy.py --bnf`; do not edit by hand.
+; <name> is a nonterminal, 'text' a keyword or operator, ID/INT_LIT/... a token class.
+; <empty> derives the empty string.
+; Productions with `error` are PLY's error-recovery rules (resynchronize at '.' or 'end').
+; <comparison_chain> and <equality_chain> are error productions: they recognize
+; a < b < c and a == b == c only to report error P203 (these operators do not chain).
+
+<expr>             ::= <or_expr>
+
+<or_expr>          ::= <or_expr> 'or' <and_expr>
+                     | <and_expr>
+
+<and_expr>         ::= <and_expr> 'and' <not_expr>
+                     | <not_expr>
+
+<program>          ::= <top_items>
+
+<not_expr>         ::= 'not' <not_expr>
+                     | <eq_expr>
+
+<top_items>        ::= <top_items> <top_item>
+                     | <empty>
+
+<top_item>         ::= <declaration>
+                     | <mission>
+                     | <launch_block>
+                     | error '.'
+                     | error 'end'
+
+<eq_expr>          ::= <rel_expr> <eq_op> <rel_expr>
+                     | <rel_expr>
+                     | <equality_chain>
+
+<launch_block>     ::= 'launch' <stmts> 'halt'
+
+<equality_chain>   ::= <rel_expr> <eq_op> <rel_expr> <eq_op> <rel_expr>
+                     | <equality_chain> <eq_op> <rel_expr>
+
+<mission>          ::= 'mission' <type_name> ID '(' <params> ')' <stmts> 'end'
+                     | 'mission' ID '(' <params> ')' <stmts> 'end'
+
+<eq_op>            ::= '=='
+                     | '!='
+
+<params>           ::= <param_list>
+                     | <empty>
+
+<param_list>       ::= <param>
+                     | <param_list> ',' <param>
+
+<rel_expr>         ::= <add_expr> <rel_op> <add_expr>
+                     | <add_expr> 'in' <add_expr> 'to' <add_expr>
+                     | <add_expr>
+                     | <comparison_chain>
+
+<param>            ::= <type_name> ID
+                     | <type_name> ID '[' ']'
+
+<comparison_chain> ::= <add_expr> <rel_op> <add_expr> <rel_op> <add_expr>
+                     | <comparison_chain> <rel_op> <add_expr>
+
+<declaration>      ::= <type_name> ID '.'
+                     | <type_name> ID '=' <initializer> '.'
+                     | <type_name> ID '[' <array_size> ']' '.'
+                     | <type_name> ID '[' <array_size> ']' '=' <initializer> '.'
+
+<rel_op>           ::= '<'
+                     | '>'
+                     | '<='
+                     | '>='
+
+<array_size>       ::= <expr>
+                     | <empty>
+
+<add_expr>         ::= <add_expr> '+' <mul_expr>
+                     | <add_expr> '-' <mul_expr>
+                     | <mul_expr>
+
+<initializer>      ::= <expr>
+                     | <array_literal>
+
+<array_literal>    ::= '[' ']'
+                     | '[' <expr_list> ']'
+
+<mul_expr>         ::= <mul_expr> '*' <unary_expr>
+                     | <mul_expr> '/' <unary_expr>
+                     | <mul_expr> '%' <unary_expr>
+                     | <unary_expr>
+
+<stmts>            ::= <stmts> <stmt>
+                     | <empty>
+
+<unary_expr>       ::= '-' <unary_expr>
+                     | <primary>
+
+<stmt>             ::= <declaration>
+                     | <assign_stmt>
+                     | <if_stmt>
+                     | <orbit_stmt>
+                     | <aim_stmt>
+                     | <eject_stmt>
+                     | <skip_stmt>
+                     | <swap_stmt>
+                     | <beam_stmt>
+                     | <listen_stmt>
+                     | <land_stmt>
+                     | <call_stmt>
+                     | error '.'
+                     | error 'end'
+
+<primary>          ::= INT_LIT
+                     | REAL_LIT
+                     | STR_LIT
+                     | CHR_LIT
+                     | 'on'
+                     | 'off'
+                     | <ref>
+                     | <call>
+                     | <type_name> '(' <expr> ')'
+                     | '(' <expr> ')'
+
+<assign_stmt>      ::= <ref> <assign_op> <expr> '.'
+
+<assign_op>        ::= '='
+                     | '+='
+                     | '-='
+                     | '*='
+                     | '/='
+                     | '%='
+
+<eject_stmt>       ::= 'eject' '.'
+
+<ref>              ::= ID
+                     | ID '[' <expr> ']'
+
+<skip_stmt>        ::= 'skip' '.'
+
+<swap_stmt>        ::= 'swap' <expr> ',' <expr> '.'
+
+<call>             ::= ID '(' <args> ')'
+
+<beam_stmt>        ::= 'beam' <expr_list> '.'
+                     | 'beam' '.'
+
+<args>             ::= <expr_list>
+                     | <empty>
+
+<expr_list>        ::= <expr>
+                     | <expr_list> ',' <expr>
+
+<listen_stmt>      ::= 'listen' <ref> '.'
+
+<land_stmt>        ::= 'land' <expr> '.'
+                     | 'land' '.'
+
+<type_name>        ::= 'int'
+                     | 'real'
+                     | 'chr'
+                     | 'str'
+                     | 'bit'
+
+<call_stmt>        ::= <call> '.'
+
+<empty>            ::= ε
+
+<if_stmt>          ::= 'if' <expr> 'then' <stmts> <elif_list> <else_part> 'end'
+
+<elif_list>        ::= <elif_list> 'elif' <expr> 'then' <stmts>
+                     | <empty>
+
+<else_part>        ::= 'else' <stmts>
+                     | <empty>
+
+<orbit_stmt>       ::= 'orbit' 'while' <expr> <stmts> 'end'
+                     | 'orbit' ID 'from' <add_expr> 'to' <add_expr> <step> <stmts> 'end'
+                     | 'orbit' <expr> 'times' <stmts> 'end'
+                     | 'orbit' <do_body> 'again' 'while' <expr> '.'
+                     | 'orbit' 'again' 'while' <expr> '.'
+
+<step>             ::= 'by' <add_expr>
+                     | <empty>
+
+<do_body>          ::= <stmt>
+                     | <do_body> <stmt>
+
+<aim_stmt>         ::= 'aim' <expr> <arms> 'end'
+
+<arms>             ::= <arm>
+                     | <arms> <arm>
+
+<arm>              ::= 'hit' <expr_list> <stmts>
+                     | 'miss' <stmts>

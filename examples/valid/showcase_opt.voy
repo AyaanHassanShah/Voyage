@@ -1,0 +1,56 @@
+-- stage: 5
+-- Optimization showcase (PDF Phase 6): every optimization pass changes something here.
+-- Run:  python voy.py examples/showcase_opt.voy --opt
+-- Input: one integer n (examples/showcase_opt.in holds 4).
+int scale = 3.
+
+launch
+  int n.
+  listen n.
+  int a[10].
+
+  -- constant folding: 2 * 5 becomes 10 at compile time
+  int k = 2 * 5.
+  -- constant propagation: k is known to be 10, so k - 1 becomes 10 - 1, then 9
+  int limit = k - 1.
+  -- dead code (unreachable): k > 100 is known to be false, so this branch disappears
+  if k > 100 then
+    beam 'never'.
+  end
+
+  -- copy propagation: m is a copy of n, so m + 1 becomes n + 1
+  int m = n.
+  int p = m + 1.
+
+  -- algebraic simplification: n * 1 is just n (strength reduction: (n + 1) * 2
+  -- below becomes an addition); the unused q then disappears (dead code)
+  int q = n * 1.
+
+  -- DAG local optimization: n * n is computed once in this block
+  int d = n * n + n * n.
+
+  -- common subexpression elimination: (n + 1) * 2 is still available after the if
+  int x = (n + 1) * 2.
+  if x > 4 then
+    beam 'big'.
+  end
+  int y = (n + 1) * 2 + 1.
+
+  -- dead code (liveness): unused is computed but never read
+  int unused = n * 7.
+
+  -- loop-invariant code motion: scale * 4 moves to a preheader; strength reduction of
+  -- induction variables: the array offset i * 4 becomes an addition
+  orbit i from 0 to limit
+    a[i] = i * 2 + scale * 4.
+  end
+
+  -- induction variable elimination: j only indexes b and counts the passes, so the
+  -- test uses the offset j * 4 instead (j <= 4 becomes offset <= 16) and j disappears
+  int b[5].
+  orbit j from 0 to 4
+    b[j] = n.
+  end
+
+  beam p, x, y, a[9], d.
+halt

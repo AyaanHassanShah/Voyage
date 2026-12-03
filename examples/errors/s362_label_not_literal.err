@@ -1,0 +1,1 @@
+s362_label_not_literal.voy:6:9: error[S362]: a 'hit' label must be a literal such as 3, -1 or `a`

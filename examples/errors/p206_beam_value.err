@@ -1,0 +1,1 @@
+p206_beam_value.voy:3:8: error[P206]: beam needs a value to print here, e.g. 'beam n.' ('beam.' alone prints an empty line)

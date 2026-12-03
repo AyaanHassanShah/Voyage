@@ -1,0 +1,1 @@
+s333_result_type_only.voy:5:1: error[S333]: mission 'f(int)' differs from the one on line 2 only in its result type

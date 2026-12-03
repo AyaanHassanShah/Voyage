@@ -1,0 +1,284 @@
+$ python voy.py examples/sample.voy --ast < examples/sample.in
+=== AST ===
+program
+├── function
+│   ├── ident square
+│   ├── paramlist
+│   │   └── ident n : int
+│   └── body
+│       ├── declist
+│       └── stmtlist
+│           └── return (land)
+│               └── *
+│                   ├── n
+│                   └── n
+├── function
+│   ├── ident add
+│   ├── paramlist
+│   │   ├── ident a : int
+│   │   └── ident b : int
+│   └── body
+│       ├── declist
+│       └── stmtlist
+│           └── return (land)
+│               └── +
+│                   ├── a
+│                   └── b
+├── function
+│   ├── ident add
+│   ├── paramlist
+│   │   ├── ident a : real
+│   │   └── ident b : real
+│   └── body
+│       ├── declist
+│       └── stmtlist
+│           └── return (land)
+│               └── +
+│                   ├── a
+│                   └── b
+├── function
+│   ├── ident fact
+│   ├── paramlist
+│   │   └── ident n : int
+│   └── body
+│       ├── declist
+│       └── stmtlist
+│           └── if
+│               ├── <=
+│               │   ├── n
+│               │   └── 1
+│               ├── then
+│               │   └── return (land)
+│               │       └── 1
+│               └── else
+│                   └── return (land)
+│                       └── *
+│                           ├── n
+│                           └── call
+│                               ├── ident fact
+│                               └── arglist
+│                                   └── -
+│                                       ├── n
+│                                       └── 1
+├── function
+│   ├── ident total
+│   ├── paramlist
+│   │   └── ident a : int[]
+│   └── body
+│       ├── declist
+│       │   └── ident s : int
+│       │       └── 0
+│       └── stmtlist
+│           ├── for (orbit)
+│           │   ├── i
+│           │   ├── from
+│           │   │   └── 0
+│           │   ├── to
+│           │   │   └── -
+│           │   │       ├── call
+│           │   │       │   ├── ident size
+│           │   │       │   └── arglist
+│           │   │       │       └── a
+│           │   │       └── 1
+│           │   ├── by
+│           │   │   └── 1
+│           │   └── stmtlist
+│           │       └── assign
+│           │           ├── s
+│           │           └── +
+│           │               ├── s
+│           │               └── []
+│           │                   ├── a
+│           │                   └── i
+│           └── return (land)
+│               └── s
+├── function
+│   ├── ident greet
+│   ├── paramlist
+│   │   └── ident who : str
+│   └── body
+│       ├── declist
+│       └── stmtlist
+│           ├── if
+│           │   ├── ==
+│           │   │   ├── who
+│           │   │   └── ''
+│           │   └── then
+│           │       └── return (land)
+│           └── print (beam)
+│               └── +
+│                   ├── 'hello, '
+│                   └── who
+├── ident limit : int
+│   └── 5
+├── ident nums : int[3]
+│   └── arraylist
+│       ├── 4
+│       ├── 8
+│       └── 15
+└── function launch
+    └── body
+        ├── declist
+        │   ├── ident age : int
+        │   ├── ident grade : chr
+        │   │   └── `B`
+        │   ├── ident x : int
+        │   │   └── 0
+        │   └── ident done : bit
+        │       └── and
+        │           ├── not
+        │           │   └── >
+        │           │       ├── x
+        │           │       └── 0
+        │           └── on
+        └── stmtlist
+            ├── read (listen)
+            │   └── age
+            ├── if
+            │   ├── <
+            │   │   ├── age
+            │   │   └── 0
+            │   ├── then
+            │   │   └── print (beam)
+            │   │       └── 'invalid age'
+            │   └── else
+            │       └── if (elif)
+            │           ├── in
+            │           │   ├── age
+            │           │   ├── 18
+            │           │   └── 60
+            │           ├── then
+            │           │   └── print (beam)
+            │           │       ├── 'working age:'
+            │           │       └── real()
+            │           │           └── age
+            │           └── else
+            │               └── print (beam)
+            │                   └── 'outside range'
+            ├── switch (aim)
+            │   ├── age
+            │   ├── case 18, 19
+            │   │   └── print (beam)
+            │   │       └── 'just adult'
+            │   ├── case 60
+            │   │   └── print (beam)
+            │   │       └── 'retiring'
+            │   └── default (miss)
+            │       └── print (beam)
+            │           └── 'other'
+            ├── switch (aim)
+            │   ├── grade
+            │   ├── case `A`
+            │   │   └── print (beam)
+            │   │       └── 'top'
+            │   └── case `B`, `C`
+            │       └── print (beam)
+            │           └── 'pass'
+            ├── for (orbit)
+            │   ├── i
+            │   ├── from
+            │   │   └── 0
+            │   ├── to
+            │   │   └── -
+            │   │       ├── call
+            │   │       │   ├── ident size
+            │   │       │   └── arglist
+            │   │       │       └── nums
+            │   │       └── 1
+            │   ├── by
+            │   │   └── 1
+            │   └── stmtlist
+            │       └── print (beam)
+            │           └── call
+            │               ├── ident square
+            │               └── arglist
+            │                   └── []
+            │                       ├── nums
+            │                       └── i
+            ├── for (orbit)
+            │   ├── i
+            │   ├── from
+            │   │   └── 10
+            │   ├── to
+            │   │   └── 0
+            │   ├── by
+            │   │   └── uminus
+            │   │       └── 2
+            │   └── stmtlist
+            │       ├── if
+            │       │   ├── ==
+            │       │   │   ├── i
+            │       │   │   └── 4
+            │       │   └── then
+            │       │       └── break (eject)
+            │       └── print (beam)
+            │           └── i
+            ├── times (orbit)
+            │   ├── 3
+            │   └── stmtlist
+            │       └── call
+            │           ├── ident greet
+            │           └── arglist
+            │               └── 'crew'
+            ├── while (orbit)
+            │   ├── <
+            │   │   ├── x
+            │   │   └── limit
+            │   └── stmtlist
+            │       ├── assign
+            │       │   ├── x
+            │       │   └── +
+            │       │       ├── x
+            │       │       └── 1
+            │       ├── if
+            │       │   ├── ==
+            │       │   │   ├── x
+            │       │   │   └── 3
+            │       │   └── then
+            │       │       └── continue (skip)
+            │       └── print (beam)
+            │           ├── 'x is'
+            │           └── x
+            ├── do-while (orbit again)
+            │   ├── stmtlist
+            │   │   └── assign
+            │   │       ├── x
+            │   │       └── -
+            │   │           ├── x
+            │   │           └── 1
+            │   └── >
+            │       ├── x
+            │       └── 0
+            ├── swap
+            │   ├── []
+            │   │   ├── nums
+            │   │   └── 0
+            │   └── []
+            │       ├── nums
+            │       └── 2
+            ├── print (beam)
+            │   ├── 'sum'
+            │   ├── call
+            │   │   ├── ident total
+            │   │   └── arglist
+            │   │       └── nums
+            │   ├── 'fact'
+            │   ├── call
+            │   │   ├── ident fact
+            │   │   └── arglist
+            │   │       └── 5
+            │   └── done
+            ├── print (beam)
+            │   ├── call
+            │   │   ├── ident add
+            │   │   └── arglist
+            │   │       ├── 2
+            │   │       └── 3
+            │   └── call
+            │       ├── ident add
+            │       └── arglist
+            │           ├── 2.5
+            │           └── 1
+            └── return (land)
+                └── 0
+(exit code 0)

@@ -1,0 +1,258 @@
+$ python voy.py examples/sample.voy --tac < examples/sample.in
+=== TAC ===
+global:
+    limit = 5
+    nums[0] = 4
+    nums[4] = 8
+    nums[8] = 15
+
+function square(n):
+    T1 = n * n
+    return T1
+
+function add$ii(a, b):
+    T1 = a + b
+    return T1
+
+function add$rr(a, b):
+    T1 = a + b
+    return T1
+
+function fact(n):
+    if n <= 1 goto L1
+    goto L2
+L1:
+    return 1
+    goto L3
+L2:
+    T1 = n - 1
+    param T1
+    T2 = call fact, 1
+    T3 = n * T2
+    return T3
+L3:
+    return
+
+function total(a):
+    s = 0
+    T1 = size a
+    T2 = T1 - 1
+    i = 0
+L1:
+    if i <= T2 goto L2
+    goto L4
+L2:
+    boundscheck a, i
+    T3 = i * 4
+    T4 = a[T3]
+    T5 = s + T4
+    s = T5
+L3:
+    i = i + 1
+    goto L1
+L4:
+    return s
+
+function greet(who):
+    if who == '' goto L1
+    goto L2
+L1:
+    return
+L2:
+    T1 = 'hello, ' + who
+    param T1
+    call print, 1
+    call println, 0
+    return
+
+function launch():
+    age = call read_int, 0
+    if age < 0 goto L1
+    goto L2
+L1:
+    param 'invalid age'
+    call print, 1
+    call println, 0
+    goto L3
+L2:
+    if age >= 18 goto L6
+    goto L5
+L6:
+    if age <= 60 goto L4
+    goto L5
+L4:
+    T1 = real(age)
+    param 'working age:'
+    call print, 1
+    param T1
+    call print, 1
+    call println, 0
+    goto L3
+L5:
+    param 'outside range'
+    call print, 1
+    call println, 0
+L3:
+    T2 = age
+    goto L10
+L7:
+    param 'just adult'
+    call print, 1
+    call println, 0
+    goto L11
+L8:
+    param 'retiring'
+    call print, 1
+    call println, 0
+    goto L11
+L9:
+    param 'other'
+    call print, 1
+    call println, 0
+    goto L11
+L10:    -- test
+    if T2 == 18 goto L7
+    if T2 == 19 goto L7
+    if T2 == 60 goto L8
+    goto L9
+L11:    -- last
+    grade = `B`
+    T3 = grade
+    goto L14
+L12:
+    param 'top'
+    call print, 1
+    call println, 0
+    goto L15
+L13:
+    param 'pass'
+    call print, 1
+    call println, 0
+    goto L15
+L14:    -- test
+    if T3 == `A` goto L12
+    if T3 == `B` goto L13
+    if T3 == `C` goto L13
+    goto L15
+L15:    -- last
+    T4 = size nums
+    T5 = T4 - 1
+    i = 0
+L16:
+    if i <= T5 goto L17
+    goto L19
+L17:
+    boundscheck nums, i
+    T6 = i * 4
+    T7 = nums[T6]
+    param T7
+    T8 = call square, 1
+    param T8
+    call print, 1
+    call println, 0
+L18:
+    i = i + 1
+    goto L16
+L19:
+    i.2 = 10
+L20:
+    if i.2 >= 0 goto L21
+    goto L23
+L21:
+    if i.2 == 4 goto L24
+    goto L25
+L24:
+    goto L23
+L25:
+    param i.2
+    call print, 1
+    call println, 0
+L22:
+    i.2 = i.2 + -2
+    goto L20
+L23:
+    T9 = 0
+L26:
+    if T9 < 3 goto L27
+    goto L29
+L27:
+    param 'crew'
+    call greet, 1
+L28:
+    T9 = T9 + 1
+    goto L26
+L29:
+    x = 0
+L30:
+    if x < limit goto L31
+    goto L32
+L31:
+    T10 = x + 1
+    x = T10
+    if x == 3 goto L33
+    goto L34
+L33:
+    goto L30
+L34:
+    param 'x is'
+    call print, 1
+    param x
+    call print, 1
+    call println, 0
+    goto L30
+L32:
+L35:
+    T11 = x - 1
+    x = T11
+L36:
+    if x > 0 goto L35
+    goto L37
+L37:
+    boundscheck nums, 0
+    T12 = 0 * 4
+    boundscheck nums, 2
+    T13 = 2 * 4
+    T14 = nums[T12]
+    T15 = nums[T13]
+    nums[T12] = T15
+    nums[T13] = T14
+    if x > 0 goto L39
+    goto L41
+L41:
+    goto L38
+L39:
+    T16 = off
+    goto L40
+L38:
+    T16 = on
+L40:
+    done = T16
+    param nums
+    T17 = call total, 1
+    param 5
+    T18 = call fact, 1
+    param 'sum'
+    call print, 1
+    param T17
+    call print, 1
+    param 'fact'
+    call print, 1
+    param T18
+    call print, 1
+    param done
+    call print, 1
+    call println, 0
+    param 2
+    param 3
+    T19 = call add$ii, 2
+    T20 = real(1)
+    param 2.5
+    param T20
+    T21 = call add$rr, 2
+    param T19
+    call print, 1
+    param T21
+    call print, 1
+    call println, 0
+    return 0
+(exit code 0)

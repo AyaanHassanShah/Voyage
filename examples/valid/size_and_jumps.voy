@@ -1,0 +1,23 @@
+-- stage: 4
+mission int count_above(int values[], int limit)
+  int found = 0.
+  orbit i from 0 to size(values) - 1
+    if values[i] > limit then
+      found += 1.
+    end
+  end
+  land found.
+end
+
+launch
+  int data[] = [5, 12, 7, 20, 3].
+  beam size(data), count_above(data, 6).
+  orbit i from 0 to 9
+    aim i
+      hit 2 skip.
+      hit 4 eject.
+      miss beam 'i =', i.
+    end
+  end
+  beam 'done'.
+halt

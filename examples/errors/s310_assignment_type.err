@@ -1,0 +1,1 @@
+s310_assignment_type.voy:4:5: error[S310]: cannot assign str to 'x' of type int

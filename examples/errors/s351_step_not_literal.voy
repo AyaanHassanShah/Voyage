@@ -1,0 +1,6 @@
+-- stage: 4
+launch
+  int k = 2.
+  orbit i from 1 to 9 by k
+  end
+halt

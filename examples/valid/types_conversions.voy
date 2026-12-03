@@ -1,0 +1,13 @@
+-- stage: 4
+launch
+  real r = 7.
+  int n = int(r / 2.0).
+  chr c = chr(65 + n).
+  bit b = bit(n).
+  str s = str(r) + '/' + str(c) + '/' + str(b).
+  beam r, n, c, b, s.
+  beam -7 / 2, -7 % 2, 7 / -2, int(-3.9).
+  beam `a` < `b`, 3 in 1 to 3, 2.5 in 1 to 2.
+  s += '!'.
+  beam s.
+halt

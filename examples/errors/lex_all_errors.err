@@ -1,0 +1,7 @@
+lex_all_errors.voy:3:11: error[L107]: malformed number '12abc': a name cannot start with a digit
+lex_all_errors.voy:4:11: error[L105]: character literal `xy` has more than one character; use a string in single quotes for text
+lex_all_errors.voy:5:11: error[L104]: empty character literal: put exactly one character between the backticks
+lex_all_errors.voy:6:16: error[L106]: unknown escape sequence '\q' in a string (valid: \n \t \\ \')
+lex_all_errors.voy:7:13: error[L101]: unknown character '#'
+lex_all_errors.voy:8:11: error[L102]: unterminated string: add the closing ' before the end of the line
+lex_all_errors.voy:9:11: error[L103]: unterminated character literal: add the closing ` before the end of the line

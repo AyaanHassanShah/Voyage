@@ -1,0 +1,6 @@
+-- stage: 5
+launch
+  int a[3].
+  int i = 5.
+  beam a[i].
+halt

@@ -1,0 +1,1 @@
+r406_call_depth.voy:3:8: error[R406]: call depth limit of 10000 exceeded (runaway recursion?)

@@ -1,0 +1,1 @@
+s352_assign_loop_variable.voy:4:7: error[S352]: cannot change the loop variable 'i' inside its loop

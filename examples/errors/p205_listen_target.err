@@ -1,0 +1,2 @@
+p205_listen_target.voy:4:9: error[P205]: listen needs a variable to read into, e.g. 'listen n.'
+p205_listen_target.voy:6:12: error[P205]: listen can only read into a variable or array element

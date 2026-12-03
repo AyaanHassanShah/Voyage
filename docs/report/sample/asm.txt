@@ -1,0 +1,793 @@
+$ python voy.py examples/sample.voy --asm < examples/sample.in
+=== ASM ===
+target code before peephole optimization (4 registers; cost = 1 + added cost of each operand: M, c(R), #c add 1, R adds 0)
+<entry>: global initialization, then CALL launch and HALT
+   1  MOV    R0, #5                      cost 2 (1 + #c)        % int limit = 5
+   2  ARRAY  nums, int[3]                cost 2 (1 + M)         % int nums[3] = [4, 8, 15]
+   3  MOV    R1, #0                      cost 2 (1 + #c)
+   4  MOV    R2, #4                      cost 2 (1 + #c)
+   5  ST     nums(R1), R2                cost 2 (1 + c(R))      % store nums
+   6  MOV    R1, #4                      cost 2 (1 + #c)
+   7  MOV    R2, #8                      cost 2 (1 + #c)
+   8  ST     nums(R1), R2                cost 2 (1 + c(R))      % store nums
+   9  MOV    R1, #8                      cost 2 (1 + #c)
+  10  MOV    R2, #15                     cost 2 (1 + #c)
+  11  ST     nums(R1), R2                cost 2 (1 + c(R))      % store nums
+  12  ST     limit, R0                   cost 2 (1 + M)         % store limit
+  13  CALL   launch, #0                  cost 3 (1 + M + #c)    % call launch
+  14  HALT                               cost 1 (1)
+  instruction selection (one row per kind of TAC statement):
+    | TAC statement              | Instructions chosen                  |
+    | x = c                      | MOV R, #c                            |
+    | alloc x : int[3] (c bytes) | ARRAY x, int[3]                      |
+    | x[c] = c                   | MOV R, #c / MOV R', #c / ST x(R), R' |
+  register assignment of temporaries:
+    (no temporaries; 4 registers)
+
+function square: frame n=0(FP), T1=1(FP)
+square:
+   1  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % land n * n
+   2  MUL    R0, R0, R0                  cost 1 (1)
+   3  RET                                cost 1 (1)             % restore SP, BP
+  instruction selection (one row per kind of TAC statement):
+    | TAC statement | Instructions chosen   |
+    | x = y * z     | LD R, y / MUL R, R, R |
+    | return y      | RET                   |
+  register assignment of temporaries:
+    4 registers (--regs)
+    | Temporary | Register | Live range (instructions) | Spilled? |
+    | T1        | R0       | 2–3                       | no       |
+
+function add$ii: frame a=0(FP), b=1(FP), T1=2(FP)
+add$ii:
+   1  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % land a + b
+   2  LD     R1, 1(FP)                   cost 2 (1 + c(R))      % load b
+   3  ADD    R0, R0, R1                  cost 1 (1)
+   4  RET                                cost 1 (1)             % restore SP, BP
+  instruction selection (one row per kind of TAC statement):
+    | TAC statement | Instructions chosen               |
+    | x = y + z     | LD R, y / LD R', z / ADD R, R, R' |
+    | return y      | RET                               |
+  register assignment of temporaries:
+    4 registers (--regs)
+    | Temporary | Register | Live range (instructions) | Spilled? |
+    | T1        | R0       | 3–4                       | no       |
+
+function add$rr: frame a=0(FP), b=1(FP), T1=2(FP)
+add$rr:
+   1  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % land a + b
+   2  LD     R1, 1(FP)                   cost 2 (1 + c(R))      % load b
+   3  ADD    R0, R0, R1                  cost 1 (1)
+   4  RET                                cost 1 (1)             % restore SP, BP
+  instruction selection (one row per kind of TAC statement):
+    | TAC statement | Instructions chosen               |
+    | x = y + z     | LD R, y / LD R', z / ADD R, R, R' |
+    | return y      | RET                               |
+  register assignment of temporaries:
+    4 registers (--regs)
+    | Temporary | Register | Live range (instructions) | Spilled? |
+    | T1        | R0       | 3–4                       | no       |
+
+function fact: frame n=0(FP), T1=1(FP), T2=2(FP), T3=3(FP)
+fact:
+   1  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % if (n <= 1)
+   2  CMP    R0, #1                      cost 2 (1 + #c)
+   3  BGT    fact.L2                     cost 2 (1 + M)
+fact.L1:
+   4  MOV    R0, #1                      cost 2 (1 + #c)        % land 1
+   5  RET                                cost 1 (1)             % return
+fact.L2:
+   6  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % land n * fact(n - 1)
+   7  SUB    R0, R0, #1                  cost 2 (1 + #c)
+   8  PUSH   R0                          cost 1 (1)
+   9  CALL   fact, #1                    cost 3 (1 + M + #c)    % call fact
+  10  LD     R1, 0(FP)                   cost 2 (1 + c(R))      % load n
+  11  MUL    R1, R1, R0                  cost 1 (1)
+  12  MOV    R0, R1                      cost 1 (1)
+  13  RET                                cost 1 (1)             % restore SP, BP
+  instruction selection (one row per kind of TAC statement):
+    | TAC statement    | Instructions chosen         |
+    | if y > c goto L  | LD R, y / CMP R, #c / BGT L |
+    | return c         | MOV R, #c / RET             |
+    | x = y - c        | LD R, y / SUB R, R, #c      |
+    | param y          | PUSH R                      |
+    | x = call fact, c | CALL f, #c                  |
+    | x = y * z        | LD R, y / MUL R, R, R'      |
+    | return y         | MOV R, R' / RET             |
+  register assignment of temporaries:
+    4 registers (--regs)
+    | Temporary | Register | Live range (instructions) | Spilled? |
+    | T1        | R0       | 7–8                       | no       |
+    | T2        | R0       | 9–11                      | no       |
+    | T3        | R1       | 11–13                     | no       |
+
+function total: frame a=0(FP), s=1(FP), T1=2(FP), T2=3(FP), i=4(FP), T6=5(FP), T4=6(FP), T5=7(FP)
+total:
+   1  MOV    R0, #0                      cost 2 (1 + #c)        % int s = 0
+   2  LEN    R1, 0(FP)                   cost 2 (1 + c(R))      % for (i = 0 to size(a) - 1)
+   3  SUB    R1, R1, #1                  cost 2 (1 + #c)
+   4  MOV    R2, #0                      cost 2 (1 + #c)
+   5  ST     4(FP), R2                   cost 2 (1 + c(R))      % store i
+   6  ST     1(FP), R0                   cost 2 (1 + c(R))      % store s
+   7  ST     3(FP), R1                   cost 2 (1 + c(R))      % store T2
+total.L5:
+   8  MOV    R0, #0                      cost 2 (1 + #c)
+   9  ST     5(FP), R0                   cost 2 (1 + c(R))      % store T6
+total.L1:
+  10  LD     R0, 4(FP)                   cost 2 (1 + c(R))      % load i
+  11  LD     R1, 3(FP)                   cost 2 (1 + c(R))      % load T2
+  12  CMP    R0, R1                      cost 1 (1)
+  13  BGT    total.L4                    cost 2 (1 + M)
+total.L2:
+  14  LD     R0, 4(FP)                   cost 2 (1 + c(R))      % s += a[i]
+  15  CHK    0(FP), R0                   cost 2 (1 + c(R))
+  16  LD     R1, 5(FP)                   cost 2 (1 + c(R))      % load T6
+  17  LD     R1, 0(FP)(R1)               cost 2 (1 + c(R))      % load a
+  18  LD     R2, 1(FP)                   cost 2 (1 + c(R))      % load s
+  19  ADD    R2, R2, R1                  cost 1 (1)
+  20  ST     1(FP), R2                   cost 2 (1 + c(R))      % store s
+total.L3:
+  21  LD     R0, 4(FP)                   cost 2 (1 + c(R))      % load i
+  22  ADD    R0, R0, #1                  cost 2 (1 + #c)
+  23  LD     R1, 5(FP)                   cost 2 (1 + c(R))      % load T6
+  24  ADD    R1, R1, #4                  cost 2 (1 + #c)
+  25  ST     4(FP), R0                   cost 2 (1 + c(R))      % store i
+  26  ST     5(FP), R1                   cost 2 (1 + c(R))      % store T6
+  27  BR     total.L1                    cost 2 (1 + M)
+total.L4:
+  28  LD     R0, 1(FP)                   cost 2 (1 + c(R))      % land s
+  29  RET                                cost 1 (1)             % restore SP, BP
+  instruction selection (one row per kind of TAC statement):
+    | TAC statement    | Instructions chosen                    |
+    | x = c            | MOV R, #c                              |
+    | x = size y       | LEN R, y                               |
+    | x = y - c        | SUB R, R, #c                           |
+    | if y > z goto L  | LD R, y / LD R', z / CMP R, R' / BGT L |
+    | boundscheck y, z | LD R, z / CHK y, R                     |
+    | x = y[z]         | LD R, z / LD R, y(R)                   |
+    | x = y + z        | LD R, y / ADD R, R, R'                 |
+    | x = y            | (no instruction)                       |
+    | x = y + c        | LD R, x / ADD R, R, #c                 |
+    | goto L           | ST v, R / ST v, R' / BR L              |
+    | return y         | LD R, y / RET                          |
+  register assignment of temporaries:
+    4 registers (--regs)
+    | Temporary | Register | Live range (instructions) | Spilled? |
+    | T1        | R1       | 2–3                       | no       |
+    | T2        | R1       | 3–13                      | no       |
+    | T6        | R0, R1   | 8–24                      | no       |
+    | T4        | R1       | 17–19                     | no       |
+    | T5        | R2       | 19                        | no       |
+
+function greet: frame who=0(FP), T1=1(FP)
+greet:
+   1  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % if (who == '')
+   2  CMP    R0, #''                     cost 2 (1 + #c)
+   3  BNE    greet.L2                    cost 2 (1 + M)
+greet.L1:
+   4  RET                                cost 1 (1)             % land
+greet.L2:
+   5  MOV    R0, #'hello, '              cost 2 (1 + #c)        % beam 'hello, ' + who
+   6  LD     R1, 0(FP)                   cost 2 (1 + c(R))      % load who
+   7  ADD    R0, R0, R1                  cost 1 (1)
+   8  OUT    R0                          cost 1 (1)
+   9  OUTLN                              cost 1 (1)
+  10  RET                                cost 1 (1)             % restore SP, BP
+  instruction selection (one row per kind of TAC statement):
+    | TAC statement    | Instructions chosen                 |
+    | if y != c goto L | LD R, y / CMP R, #c / BNE L         |
+    | return           | RET                                 |
+    | x = c + z        | MOV R, #c / LD R', z / ADD R, R, R' |
+    | print y          | OUT R                               |
+    | println          | OUTLN                               |
+  register assignment of temporaries:
+    4 registers (--regs)
+    | Temporary | Register | Live range (instructions) | Spilled? |
+    | T1        | R0       | 7–8                       | no       |
+
+function launch: frame age=0(FP), T1=1(FP), T4=2(FP), T5=3(FP), i=4(FP), T22=5(FP), T7=6(FP), T8=7(FP), i.2=8(FP), T9=9(FP), x=10(FP), T10=11(FP), T11=12(FP), T14=13(FP), T15=14(FP), T16=15(FP), T17=16(FP), T18=17(FP), T19=18(FP), T21=19(FP)
+launch:
+   1  IN     R0, int                     cost 1 (1)             % listen age
+   2  ST     0(FP), R0                   cost 2 (1 + c(R))      % store age
+   3  CMP    R0, #0                      cost 2 (1 + #c)        % if (age < 0)
+   4  BGE    launch.L2                   cost 2 (1 + M)
+launch.L1:
+   5  OUT    #'invalid age'              cost 2 (1 + #c)        % beam 'invalid age'
+   6  OUTLN                              cost 1 (1)
+   7  BR     launch.L3                   cost 2 (1 + M)
+launch.L2:
+   8  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % elif (age in 18 to 60)
+   9  CMP    R0, #18                     cost 2 (1 + #c)
+  10  BLT    launch.L5                   cost 2 (1 + M)
+launch.L6:
+  11  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % load age
+  12  CMP    R0, #60                     cost 2 (1 + #c)
+  13  BGT    launch.L5                   cost 2 (1 + M)
+launch.L4:
+  14  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % beam 'working age:', real(age)
+  15  TOREAL R0, R0                      cost 1 (1)
+  16  OUT    #'working age:'             cost 2 (1 + #c)
+  17  OUT    R0                          cost 1 (1)
+  18  OUTLN                              cost 1 (1)
+  19  BR     launch.L3                   cost 2 (1 + M)
+launch.L5:
+  20  OUT    #'outside range'            cost 2 (1 + #c)        % beam 'outside range'
+  21  OUTLN                              cost 1 (1)
+launch.L3:
+  22  BR     launch.L10                  cost 2 (1 + M)         % switch (age)
+launch.L7:
+  23  OUT    #'just adult'               cost 2 (1 + #c)        % beam 'just adult'
+  24  OUTLN                              cost 1 (1)
+  25  BR     launch.L11                  cost 2 (1 + M)
+launch.L8:
+  26  OUT    #'retiring'                 cost 2 (1 + #c)        % beam 'retiring'
+  27  OUTLN                              cost 1 (1)
+  28  BR     launch.L11                  cost 2 (1 + M)
+launch.L9:
+  29  OUT    #'other'                    cost 2 (1 + #c)        % beam 'other'
+  30  OUTLN                              cost 1 (1)
+  31  BR     launch.L11                  cost 2 (1 + M)
+launch.L10:
+  32  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % switch test (age)
+  33  CMP    R0, #18                     cost 2 (1 + #c)
+  34  BEQ    launch.L7                   cost 2 (1 + M)
+  35  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % load age
+  36  CMP    R0, #19                     cost 2 (1 + #c)
+  37  BEQ    launch.L7                   cost 2 (1 + M)
+  38  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % load age
+  39  CMP    R0, #60                     cost 2 (1 + #c)
+  40  BEQ    launch.L8                   cost 2 (1 + M)
+  41  BR     launch.L9                   cost 2 (1 + M)
+launch.L11:
+  42  BR     launch.L14                  cost 2 (1 + M)         % switch (grade)
+launch.L13:
+  43  OUT    #'pass'                     cost 2 (1 + #c)        % beam 'pass'
+  44  OUTLN                              cost 1 (1)
+  45  BR     launch.L15                  cost 2 (1 + M)
+launch.L14:
+  46  BR     launch.L13                  cost 2 (1 + M)         % switch test (grade)
+launch.L15:
+  47  LEN    R0, nums                    cost 2 (1 + M)         % for (i = 0 to size(nums) - 1)
+  48  SUB    R0, R0, #1                  cost 2 (1 + #c)
+  49  MOV    R1, #0                      cost 2 (1 + #c)
+  50  MOV    R2, #0                      cost 2 (1 + #c)
+  51  ST     4(FP), R1                   cost 2 (1 + c(R))      % store i
+  52  ST     5(FP), R2                   cost 2 (1 + c(R))      % store T22
+  53  ST     3(FP), R0                   cost 2 (1 + c(R))      % store T5
+launch.L16:
+  54  LD     R0, 4(FP)                   cost 2 (1 + c(R))      % load i
+  55  LD     R1, 3(FP)                   cost 2 (1 + c(R))      % load T5
+  56  CMP    R0, R1                      cost 1 (1)
+  57  BGT    launch.L19                  cost 2 (1 + M)
+launch.L17:
+  58  LD     R0, 4(FP)                   cost 2 (1 + c(R))      % beam square(nums[i])
+  59  CHK    nums, R0                    cost 2 (1 + M)
+  60  LD     R1, 5(FP)                   cost 2 (1 + c(R))      % load T22
+  61  LD     R1, nums(R1)                cost 2 (1 + c(R))      % load nums
+  62  PUSH   R1                          cost 1 (1)
+  63  CALL   square, #1                  cost 3 (1 + M + #c)    % call square
+  64  OUT    R0                          cost 1 (1)
+  65  OUTLN                              cost 1 (1)
+launch.L18:
+  66  LD     R0, 4(FP)                   cost 2 (1 + c(R))      % load i
+  67  ADD    R0, R0, #1                  cost 2 (1 + #c)
+  68  LD     R1, 5(FP)                   cost 2 (1 + c(R))      % load T22
+  69  ADD    R1, R1, #4                  cost 2 (1 + #c)
+  70  ST     4(FP), R0                   cost 2 (1 + c(R))      % store i
+  71  ST     5(FP), R1                   cost 2 (1 + c(R))      % store T22
+  72  BR     launch.L16                  cost 2 (1 + M)
+launch.L19:
+  73  MOV    R0, #10                     cost 2 (1 + #c)        % for (i = 10 to 0 by -2)
+  74  ST     8(FP), R0                   cost 2 (1 + c(R))      % store i.2
+launch.L20:
+  75  LD     R0, 8(FP)                   cost 2 (1 + c(R))      % load i.2
+  76  CMP    R0, #0                      cost 2 (1 + #c)
+  77  BLT    launch.L23                  cost 2 (1 + M)
+launch.L21:
+  78  LD     R0, 8(FP)                   cost 2 (1 + c(R))      % if (i == 4)
+  79  CMP    R0, #4                      cost 2 (1 + #c)
+  80  BNE    launch.L25                  cost 2 (1 + M)
+launch.L24:
+  81  BR     launch.L23                  cost 2 (1 + M)         % eject
+launch.L25:
+  82  LD     R0, 8(FP)                   cost 2 (1 + c(R))      % beam i
+  83  OUT    R0                          cost 1 (1)
+  84  OUTLN                              cost 1 (1)
+launch.L22:
+  85  LD     R0, 8(FP)                   cost 2 (1 + c(R))      % load i.2
+  86  ADD    R0, R0, #-2                 cost 2 (1 + #c)
+  87  ST     8(FP), R0                   cost 2 (1 + c(R))      % store i.2
+  88  BR     launch.L20                  cost 2 (1 + M)
+launch.L23:
+  89  MOV    R0, #0                      cost 2 (1 + #c)        % times (3)
+  90  ST     9(FP), R0                   cost 2 (1 + c(R))      % store T9
+launch.L26:
+  91  LD     R0, 9(FP)                   cost 2 (1 + c(R))      % load T9
+  92  CMP    R0, #3                      cost 2 (1 + #c)
+  93  BGE    launch.L29                  cost 2 (1 + M)
+launch.L27:
+  94  PUSH   #'crew'                     cost 2 (1 + #c)        % greet('crew')
+  95  CALL   greet, #1                   cost 3 (1 + M + #c)    % call greet
+launch.L28:
+  96  LD     R0, 9(FP)                   cost 2 (1 + c(R))      % load T9
+  97  ADD    R0, R0, #1                  cost 2 (1 + #c)
+  98  ST     9(FP), R0                   cost 2 (1 + c(R))      % store T9
+  99  BR     launch.L26                  cost 2 (1 + M)
+launch.L29:
+ 100  MOV    R0, #0                      cost 2 (1 + #c)        % int x = 0
+ 101  ST     10(FP), R0                  cost 2 (1 + c(R))      % store x
+launch.L30:
+ 102  LD     R0, 10(FP)                  cost 2 (1 + c(R))      % while (x < limit)
+ 103  LD     R1, limit                   cost 2 (1 + M)         % load limit
+ 104  CMP    R0, R1                      cost 1 (1)
+ 105  BGE    launch.L32                  cost 2 (1 + M)
+launch.L31:
+ 106  LD     R0, 10(FP)                  cost 2 (1 + c(R))      % x += 1
+ 107  ADD    R0, R0, #1                  cost 2 (1 + #c)
+ 108  ST     10(FP), R0                  cost 2 (1 + c(R))      % store x
+ 109  ST     11(FP), R0                  cost 2 (1 + c(R))      % store T10
+ 110  CMP    R0, #3                      cost 2 (1 + #c)        % if (x == 3)
+ 111  BNE    launch.L34                  cost 2 (1 + M)
+launch.L33:
+ 112  BR     launch.L30                  cost 2 (1 + M)         % skip
+launch.L34:
+ 113  OUT    #'x is'                     cost 2 (1 + #c)        % beam 'x is', x
+ 114  LD     R0, 11(FP)                  cost 2 (1 + c(R))      % load T10
+ 115  OUT    R0                          cost 1 (1)
+ 116  OUTLN                              cost 1 (1)
+ 117  BR     launch.L30                  cost 2 (1 + M)
+launch.L32:
+launch.L35:                                                     % do
+ 118  LD     R0, 10(FP)                  cost 2 (1 + c(R))      % x -= 1
+ 119  SUB    R0, R0, #1                  cost 2 (1 + #c)
+ 120  ST     10(FP), R0                  cost 2 (1 + c(R))      % store x
+ 121  ST     12(FP), R0                  cost 2 (1 + c(R))      % store T11
+launch.L36:
+ 122  LD     R0, 12(FP)                  cost 2 (1 + c(R))      % while (x > 0)
+ 123  CMP    R0, #0                      cost 2 (1 + #c)
+ 124  BGT    launch.L35                  cost 2 (1 + M)
+launch.L37:
+ 125  CHK    nums, #0                    cost 3 (1 + M + #c)    % swap nums[0], nums[2]
+ 126  CHK    nums, #2                    cost 3 (1 + M + #c)
+ 127  MOV    R0, #0                      cost 2 (1 + #c)
+ 128  LD     R0, nums(R0)                cost 2 (1 + c(R))      % load nums
+ 129  MOV    R1, #8                      cost 2 (1 + #c)
+ 130  LD     R1, nums(R1)                cost 2 (1 + c(R))      % load nums
+ 131  MOV    R2, #0                      cost 2 (1 + #c)
+ 132  ST     nums(R2), R1                cost 2 (1 + c(R))      % store nums
+ 133  MOV    R2, #8                      cost 2 (1 + #c)
+ 134  ST     nums(R2), R0                cost 2 (1 + c(R))      % store nums
+ 135  LD     R2, 12(FP)                  cost 2 (1 + c(R))      % bit done = not x > 0 and on
+ 136  CMP    R2, #0                      cost 2 (1 + #c)
+ 137  BGT    launch.L39                  cost 2 (1 + M)
+launch.L41:
+ 138  BR     launch.L38                  cost 2 (1 + M)
+launch.L39:
+ 139  MOV    R0, #off                    cost 2 (1 + #c)
+ 140  ST     15(FP), R0                  cost 2 (1 + c(R))      % store T16
+ 141  BR     launch.L40                  cost 2 (1 + M)
+launch.L38:
+ 142  MOV    R0, #on                     cost 2 (1 + #c)
+ 143  ST     15(FP), R0                  cost 2 (1 + c(R))      % store T16
+launch.L40:
+ 144  PUSH   nums                        cost 2 (1 + M)         % beam 'sum', total(nums), 'fact', fact(5), done
+ 145  CALL   total, #1                   cost 3 (1 + M + #c)    % call total
+ 146  PUSH   #5                          cost 2 (1 + #c)
+ 147  ST     16(FP), R0                  cost 2 (1 + c(R))      % store T17
+ 148  CALL   fact, #1                    cost 3 (1 + M + #c)    % call fact
+ 149  OUT    #'sum'                      cost 2 (1 + #c)
+ 150  LD     R1, 16(FP)                  cost 2 (1 + c(R))      % load T17
+ 151  OUT    R1                          cost 1 (1)
+ 152  OUT    #'fact'                     cost 2 (1 + #c)
+ 153  OUT    R0                          cost 1 (1)
+ 154  LD     R2, 15(FP)                  cost 2 (1 + c(R))      % load T16
+ 155  OUT    R2                          cost 1 (1)
+ 156  OUTLN                              cost 1 (1)
+ 157  PUSH   #2                          cost 2 (1 + #c)        % beam add(2, 3), add(2.5, 1)
+ 158  PUSH   #3                          cost 2 (1 + #c)
+ 159  CALL   add$ii, #2                  cost 3 (1 + M + #c)    % call add$ii
+ 160  PUSH   #2.5                        cost 2 (1 + #c)
+ 161  PUSH   #1.0                        cost 2 (1 + #c)
+ 162  ST     18(FP), R0                  cost 2 (1 + c(R))      % store T19
+ 163  CALL   add$rr, #2                  cost 3 (1 + M + #c)    % call add$rr
+ 164  LD     R1, 18(FP)                  cost 2 (1 + c(R))      % load T19
+ 165  OUT    R1                          cost 1 (1)
+ 166  OUT    R0                          cost 1 (1)
+ 167  OUTLN                              cost 1 (1)
+ 168  MOV    R0, #0                      cost 2 (1 + #c)        % land 0
+ 169  RET                                cost 1 (1)             % restore SP, BP
+  instruction selection (one row per kind of TAC statement):
+    | TAC statement      | Instructions chosen                    |
+    | read x : int       | IN R, int                              |
+    | if y >= c goto L   | ST y, R / CMP R, #c / BGE L            |
+    | print c            | OUT #c                                 |
+    | println            | OUTLN                                  |
+    | goto L             | BR L                                   |
+    | if y < c goto L    | LD R, y / CMP R, #c / BLT L            |
+    | if y > c goto L    | LD R, y / CMP R, #c / BGT L            |
+    | x = real(y)        | LD R, y / TOREAL R, R                  |
+    | print y            | OUT R                                  |
+    | if y == c goto L   | LD R, y / CMP R, #c / BEQ L            |
+    | x = size y         | LEN R, y                               |
+    | x = y - c          | SUB R, R, #c                           |
+    | x = c              | MOV R, #c                              |
+    | if y > z goto L    | LD R, y / LD R', z / CMP R, R' / BGT L |
+    | boundscheck y, z   | LD R, z / CHK y, R                     |
+    | x = y[z]           | LD R, z / LD R, y(R)                   |
+    | param y            | PUSH R                                 |
+    | x = call square, c | CALL f, #c                             |
+    | x = y + c          | LD R, x / ADD R, R, #c                 |
+    | if y != c goto L   | LD R, y / CMP R, #c / BNE L            |
+    | param c            | PUSH #c                                |
+    | call greet, c      | CALL f, #c                             |
+    | if y >= z goto L   | LD R, y / LD R', z / CMP R, R' / BGE L |
+    | x = y              | (no instruction)                       |
+    | boundscheck y, c   | CHK y, #c                              |
+    | x = y[c]           | MOV R, #c / LD R, y(R)                 |
+    | x[c] = z           | MOV R, #c / ST x(R), R'                |
+    | x = call total, c  | CALL f, #c                             |
+    | x = call fact, c   | ST v, R / CALL f, #c                   |
+    | x = call add$ii, c | CALL f, #c                             |
+    | x = call add$rr, c | ST v, R / CALL f, #c                   |
+    | return c           | MOV R, #c / RET                        |
+  register assignment of temporaries:
+    4 registers (--regs)
+    | Temporary | Register | Live range (instructions) | Spilled? |
+    | T1        | R0       | 15–17                     | no       |
+    | T4        | R0       | 47–48                     | no       |
+    | T5        | R0, R1   | 48–57                     | no       |
+    | T22       | R2, R1   | 50–69                     | no       |
+    | T7        | R1       | 61–62                     | no       |
+    | T8        | R0       | 63–64                     | no       |
+    | T9        | R0       | 89–97                     | no       |
+    | T10       | R0       | 107–115                   | no       |
+    | T11       | R0, R2   | 119–137                   | no       |
+    | T14       | R0       | 128–134                   | no       |
+    | T15       | R1       | 130–132                   | no       |
+    | T16       | R0, R2   | 139–155                   | no       |
+    | T17       | R0, R1   | 145–151                   | no       |
+    | T18       | R0       | 148–153                   | no       |
+    | T19       | R0, R1   | 159–165                   | no       |
+    | T21       | R0       | 163–166                   | no       |
+
+total cost: 455
+
+peephole changes:
+  fact: machine idiom: SUB R0, R0, #1 -> DEC R0
+  total: machine idiom: SUB R1, R1, #1 -> DEC R1
+  total: machine idiom: ADD R0, R0, #1 -> INC R0
+  launch: flow of control: jump to jump: BR launch.L3 -> BR launch.L10
+  launch: flow of control: jump to jump: BR launch.L3 -> BR launch.L10
+  launch: flow of control: jump to jump: BR launch.L11 -> BR launch.L14
+  launch: flow of control: jump to jump: BR launch.L11 -> BR launch.L14
+  launch: flow of control: jump to jump: BR launch.L11 -> BR launch.L14
+  launch: flow of control: jump to jump: BR launch.L14 -> BR launch.L13
+  launch: flow of control: jump to next: dropped BR launch.L13
+  launch: unreachable code: removed launch.L11
+  launch: machine idiom: SUB R0, R0, #1 -> DEC R0
+  launch: machine idiom: ADD R0, R0, #1 -> INC R0
+  launch: machine idiom: ADD R0, R0, #1 -> INC R0
+  launch: machine idiom: ADD R0, R0, #1 -> INC R0
+  launch: machine idiom: SUB R0, R0, #1 -> DEC R0
+  launch: flow of control: jump to jump: BR launch.L14 -> BR launch.L13
+  launch: flow of control: jump to jump: BR launch.L14 -> BR launch.L13
+  launch: flow of control: jump to jump: BR launch.L14 -> BR launch.L13
+  launch: unreachable code: removed launch.L14
+  launch: flow of control: jump to next: dropped BR launch.L15
+
+target code after peephole optimization
+<entry>: global initialization, then CALL launch and HALT
+   1  MOV    R0, #5                      cost 2 (1 + #c)        % int limit = 5
+   2  ARRAY  nums, int[3]                cost 2 (1 + M)         % int nums[3] = [4, 8, 15]
+   3  MOV    R1, #0                      cost 2 (1 + #c)
+   4  MOV    R2, #4                      cost 2 (1 + #c)
+   5  ST     nums(R1), R2                cost 2 (1 + c(R))      % store nums
+   6  MOV    R1, #4                      cost 2 (1 + #c)
+   7  MOV    R2, #8                      cost 2 (1 + #c)
+   8  ST     nums(R1), R2                cost 2 (1 + c(R))      % store nums
+   9  MOV    R1, #8                      cost 2 (1 + #c)
+  10  MOV    R2, #15                     cost 2 (1 + #c)
+  11  ST     nums(R1), R2                cost 2 (1 + c(R))      % store nums
+  12  ST     limit, R0                   cost 2 (1 + M)         % store limit
+  13  CALL   launch, #0                  cost 3 (1 + M + #c)    % call launch
+  14  HALT                               cost 1 (1)
+
+function square: frame n=0(FP), T1=1(FP)
+square:
+   1  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % land n * n
+   2  MUL    R0, R0, R0                  cost 1 (1)
+   3  RET                                cost 1 (1)             % restore SP, BP
+
+function add$ii: frame a=0(FP), b=1(FP), T1=2(FP)
+add$ii:
+   1  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % land a + b
+   2  LD     R1, 1(FP)                   cost 2 (1 + c(R))      % load b
+   3  ADD    R0, R0, R1                  cost 1 (1)
+   4  RET                                cost 1 (1)             % restore SP, BP
+
+function add$rr: frame a=0(FP), b=1(FP), T1=2(FP)
+add$rr:
+   1  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % land a + b
+   2  LD     R1, 1(FP)                   cost 2 (1 + c(R))      % load b
+   3  ADD    R0, R0, R1                  cost 1 (1)
+   4  RET                                cost 1 (1)             % restore SP, BP
+
+function fact: frame n=0(FP), T1=1(FP), T2=2(FP), T3=3(FP)
+fact:
+   1  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % if (n <= 1)
+   2  CMP    R0, #1                      cost 2 (1 + #c)
+   3  BGT    fact.L2                     cost 2 (1 + M)
+fact.L1:
+   4  MOV    R0, #1                      cost 2 (1 + #c)        % land 1
+   5  RET                                cost 1 (1)             % return
+fact.L2:
+   6  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % land n * fact(n - 1)
+   7  DEC    R0                          cost 1 (1)
+   8  PUSH   R0                          cost 1 (1)
+   9  CALL   fact, #1                    cost 3 (1 + M + #c)    % call fact
+  10  LD     R1, 0(FP)                   cost 2 (1 + c(R))      % load n
+  11  MUL    R1, R1, R0                  cost 1 (1)
+  12  MOV    R0, R1                      cost 1 (1)
+  13  RET                                cost 1 (1)             % restore SP, BP
+
+function total: frame a=0(FP), s=1(FP), T1=2(FP), T2=3(FP), i=4(FP), T6=5(FP), T4=6(FP), T5=7(FP)
+total:
+   1  MOV    R0, #0                      cost 2 (1 + #c)        % int s = 0
+   2  LEN    R1, 0(FP)                   cost 2 (1 + c(R))      % for (i = 0 to size(a) - 1)
+   3  DEC    R1                          cost 1 (1)
+   4  MOV    R2, #0                      cost 2 (1 + #c)
+   5  ST     4(FP), R2                   cost 2 (1 + c(R))      % store i
+   6  ST     1(FP), R0                   cost 2 (1 + c(R))      % store s
+   7  ST     3(FP), R1                   cost 2 (1 + c(R))      % store T2
+total.L5:
+   8  MOV    R0, #0                      cost 2 (1 + #c)
+   9  ST     5(FP), R0                   cost 2 (1 + c(R))      % store T6
+total.L1:
+  10  LD     R0, 4(FP)                   cost 2 (1 + c(R))      % load i
+  11  LD     R1, 3(FP)                   cost 2 (1 + c(R))      % load T2
+  12  CMP    R0, R1                      cost 1 (1)
+  13  BGT    total.L4                    cost 2 (1 + M)
+total.L2:
+  14  LD     R0, 4(FP)                   cost 2 (1 + c(R))      % s += a[i]
+  15  CHK    0(FP), R0                   cost 2 (1 + c(R))
+  16  LD     R1, 5(FP)                   cost 2 (1 + c(R))      % load T6
+  17  LD     R1, 0(FP)(R1)               cost 2 (1 + c(R))      % load a
+  18  LD     R2, 1(FP)                   cost 2 (1 + c(R))      % load s
+  19  ADD    R2, R2, R1                  cost 1 (1)
+  20  ST     1(FP), R2                   cost 2 (1 + c(R))      % store s
+total.L3:
+  21  LD     R0, 4(FP)                   cost 2 (1 + c(R))      % load i
+  22  INC    R0                          cost 1 (1)
+  23  LD     R1, 5(FP)                   cost 2 (1 + c(R))      % load T6
+  24  ADD    R1, R1, #4                  cost 2 (1 + #c)
+  25  ST     4(FP), R0                   cost 2 (1 + c(R))      % store i
+  26  ST     5(FP), R1                   cost 2 (1 + c(R))      % store T6
+  27  BR     total.L1                    cost 2 (1 + M)
+total.L4:
+  28  LD     R0, 1(FP)                   cost 2 (1 + c(R))      % land s
+  29  RET                                cost 1 (1)             % restore SP, BP
+
+function greet: frame who=0(FP), T1=1(FP)
+greet:
+   1  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % if (who == '')
+   2  CMP    R0, #''                     cost 2 (1 + #c)
+   3  BNE    greet.L2                    cost 2 (1 + M)
+greet.L1:
+   4  RET                                cost 1 (1)             % land
+greet.L2:
+   5  MOV    R0, #'hello, '              cost 2 (1 + #c)        % beam 'hello, ' + who
+   6  LD     R1, 0(FP)                   cost 2 (1 + c(R))      % load who
+   7  ADD    R0, R0, R1                  cost 1 (1)
+   8  OUT    R0                          cost 1 (1)
+   9  OUTLN                              cost 1 (1)
+  10  RET                                cost 1 (1)             % restore SP, BP
+
+function launch: frame age=0(FP), T1=1(FP), T4=2(FP), T5=3(FP), i=4(FP), T22=5(FP), T7=6(FP), T8=7(FP), i.2=8(FP), T9=9(FP), x=10(FP), T10=11(FP), T11=12(FP), T14=13(FP), T15=14(FP), T16=15(FP), T17=16(FP), T18=17(FP), T19=18(FP), T21=19(FP)
+launch:
+   1  IN     R0, int                     cost 1 (1)             % listen age
+   2  ST     0(FP), R0                   cost 2 (1 + c(R))      % store age
+   3  CMP    R0, #0                      cost 2 (1 + #c)        % if (age < 0)
+   4  BGE    launch.L2                   cost 2 (1 + M)
+launch.L1:
+   5  OUT    #'invalid age'              cost 2 (1 + #c)        % beam 'invalid age'
+   6  OUTLN                              cost 1 (1)
+   7  BR     launch.L10                  cost 2 (1 + M)
+launch.L2:
+   8  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % elif (age in 18 to 60)
+   9  CMP    R0, #18                     cost 2 (1 + #c)
+  10  BLT    launch.L5                   cost 2 (1 + M)
+launch.L6:
+  11  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % load age
+  12  CMP    R0, #60                     cost 2 (1 + #c)
+  13  BGT    launch.L5                   cost 2 (1 + M)
+launch.L4:
+  14  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % beam 'working age:', real(age)
+  15  TOREAL R0, R0                      cost 1 (1)
+  16  OUT    #'working age:'             cost 2 (1 + #c)
+  17  OUT    R0                          cost 1 (1)
+  18  OUTLN                              cost 1 (1)
+  19  BR     launch.L10                  cost 2 (1 + M)
+launch.L5:
+  20  OUT    #'outside range'            cost 2 (1 + #c)        % beam 'outside range'
+  21  OUTLN                              cost 1 (1)
+launch.L3:
+  22  BR     launch.L10                  cost 2 (1 + M)         % switch (age)
+launch.L7:
+  23  OUT    #'just adult'               cost 2 (1 + #c)        % beam 'just adult'
+  24  OUTLN                              cost 1 (1)
+  25  BR     launch.L13                  cost 2 (1 + M)
+launch.L8:
+  26  OUT    #'retiring'                 cost 2 (1 + #c)        % beam 'retiring'
+  27  OUTLN                              cost 1 (1)
+  28  BR     launch.L13                  cost 2 (1 + M)
+launch.L9:
+  29  OUT    #'other'                    cost 2 (1 + #c)        % beam 'other'
+  30  OUTLN                              cost 1 (1)
+  31  BR     launch.L13                  cost 2 (1 + M)
+launch.L10:
+  32  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % switch test (age)
+  33  CMP    R0, #18                     cost 2 (1 + #c)
+  34  BEQ    launch.L7                   cost 2 (1 + M)
+  35  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % load age
+  36  CMP    R0, #19                     cost 2 (1 + #c)
+  37  BEQ    launch.L7                   cost 2 (1 + M)
+  38  LD     R0, 0(FP)                   cost 2 (1 + c(R))      % load age
+  39  CMP    R0, #60                     cost 2 (1 + #c)
+  40  BEQ    launch.L8                   cost 2 (1 + M)
+  41  BR     launch.L9                   cost 2 (1 + M)
+launch.L13:
+  42  OUT    #'pass'                     cost 2 (1 + #c)        % beam 'pass'
+  43  OUTLN                              cost 1 (1)
+launch.L15:
+  44  LEN    R0, nums                    cost 2 (1 + M)         % for (i = 0 to size(nums) - 1)
+  45  DEC    R0                          cost 1 (1)
+  46  MOV    R1, #0                      cost 2 (1 + #c)
+  47  MOV    R2, #0                      cost 2 (1 + #c)
+  48  ST     4(FP), R1                   cost 2 (1 + c(R))      % store i
+  49  ST     5(FP), R2                   cost 2 (1 + c(R))      % store T22
+  50  ST     3(FP), R0                   cost 2 (1 + c(R))      % store T5
+launch.L16:
+  51  LD     R0, 4(FP)                   cost 2 (1 + c(R))      % load i
+  52  LD     R1, 3(FP)                   cost 2 (1 + c(R))      % load T5
+  53  CMP    R0, R1                      cost 1 (1)
+  54  BGT    launch.L19                  cost 2 (1 + M)
+launch.L17:
+  55  LD     R0, 4(FP)                   cost 2 (1 + c(R))      % beam square(nums[i])
+  56  CHK    nums, R0                    cost 2 (1 + M)
+  57  LD     R1, 5(FP)                   cost 2 (1 + c(R))      % load T22
+  58  LD     R1, nums(R1)                cost 2 (1 + c(R))      % load nums
+  59  PUSH   R1                          cost 1 (1)
+  60  CALL   square, #1                  cost 3 (1 + M + #c)    % call square
+  61  OUT    R0                          cost 1 (1)
+  62  OUTLN                              cost 1 (1)
+launch.L18:
+  63  LD     R0, 4(FP)                   cost 2 (1 + c(R))      % load i
+  64  INC    R0                          cost 1 (1)
+  65  LD     R1, 5(FP)                   cost 2 (1 + c(R))      % load T22
+  66  ADD    R1, R1, #4                  cost 2 (1 + #c)
+  67  ST     4(FP), R0                   cost 2 (1 + c(R))      % store i
+  68  ST     5(FP), R1                   cost 2 (1 + c(R))      % store T22
+  69  BR     launch.L16                  cost 2 (1 + M)
+launch.L19:
+  70  MOV    R0, #10                     cost 2 (1 + #c)        % for (i = 10 to 0 by -2)
+  71  ST     8(FP), R0                   cost 2 (1 + c(R))      % store i.2
+launch.L20:
+  72  LD     R0, 8(FP)                   cost 2 (1 + c(R))      % load i.2
+  73  CMP    R0, #0                      cost 2 (1 + #c)
+  74  BLT    launch.L23                  cost 2 (1 + M)
+launch.L21:
+  75  LD     R0, 8(FP)                   cost 2 (1 + c(R))      % if (i == 4)
+  76  CMP    R0, #4                      cost 2 (1 + #c)
+  77  BNE    launch.L25                  cost 2 (1 + M)
+launch.L24:
+  78  BR     launch.L23                  cost 2 (1 + M)         % eject
+launch.L25:
+  79  LD     R0, 8(FP)                   cost 2 (1 + c(R))      % beam i
+  80  OUT    R0                          cost 1 (1)
+  81  OUTLN                              cost 1 (1)
+launch.L22:
+  82  LD     R0, 8(FP)                   cost 2 (1 + c(R))      % load i.2
+  83  ADD    R0, R0, #-2                 cost 2 (1 + #c)
+  84  ST     8(FP), R0                   cost 2 (1 + c(R))      % store i.2
+  85  BR     launch.L20                  cost 2 (1 + M)
+launch.L23:
+  86  MOV    R0, #0                      cost 2 (1 + #c)        % times (3)
+  87  ST     9(FP), R0                   cost 2 (1 + c(R))      % store T9
+launch.L26:
+  88  LD     R0, 9(FP)                   cost 2 (1 + c(R))      % load T9
+  89  CMP    R0, #3                      cost 2 (1 + #c)
+  90  BGE    launch.L29                  cost 2 (1 + M)
+launch.L27:
+  91  PUSH   #'crew'                     cost 2 (1 + #c)        % greet('crew')
+  92  CALL   greet, #1                   cost 3 (1 + M + #c)    % call greet
+launch.L28:
+  93  LD     R0, 9(FP)                   cost 2 (1 + c(R))      % load T9
+  94  INC    R0                          cost 1 (1)
+  95  ST     9(FP), R0                   cost 2 (1 + c(R))      % store T9
+  96  BR     launch.L26                  cost 2 (1 + M)
+launch.L29:
+  97  MOV    R0, #0                      cost 2 (1 + #c)        % int x = 0
+  98  ST     10(FP), R0                  cost 2 (1 + c(R))      % store x
+launch.L30:
+  99  LD     R0, 10(FP)                  cost 2 (1 + c(R))      % while (x < limit)
+ 100  LD     R1, limit                   cost 2 (1 + M)         % load limit
+ 101  CMP    R0, R1                      cost 1 (1)
+ 102  BGE    launch.L32                  cost 2 (1 + M)
+launch.L31:
+ 103  LD     R0, 10(FP)                  cost 2 (1 + c(R))      % x += 1
+ 104  INC    R0                          cost 1 (1)
+ 105  ST     10(FP), R0                  cost 2 (1 + c(R))      % store x
+ 106  ST     11(FP), R0                  cost 2 (1 + c(R))      % store T10
+ 107  CMP    R0, #3                      cost 2 (1 + #c)        % if (x == 3)
+ 108  BNE    launch.L34                  cost 2 (1 + M)
+launch.L33:
+ 109  BR     launch.L30                  cost 2 (1 + M)         % skip
+launch.L34:
+ 110  OUT    #'x is'                     cost 2 (1 + #c)        % beam 'x is', x
+ 111  LD     R0, 11(FP)                  cost 2 (1 + c(R))      % load T10
+ 112  OUT    R0                          cost 1 (1)
+ 113  OUTLN                              cost 1 (1)
+ 114  BR     launch.L30                  cost 2 (1 + M)
+launch.L32:
+launch.L35:                                                     % do
+ 115  LD     R0, 10(FP)                  cost 2 (1 + c(R))      % x -= 1
+ 116  DEC    R0                          cost 1 (1)
+ 117  ST     10(FP), R0                  cost 2 (1 + c(R))      % store x
+ 118  ST     12(FP), R0                  cost 2 (1 + c(R))      % store T11
+launch.L36:
+ 119  LD     R0, 12(FP)                  cost 2 (1 + c(R))      % while (x > 0)
+ 120  CMP    R0, #0                      cost 2 (1 + #c)
+ 121  BGT    launch.L35                  cost 2 (1 + M)
+launch.L37:
+ 122  CHK    nums, #0                    cost 3 (1 + M + #c)    % swap nums[0], nums[2]
+ 123  CHK    nums, #2                    cost 3 (1 + M + #c)
+ 124  MOV    R0, #0                      cost 2 (1 + #c)
+ 125  LD     R0, nums(R0)                cost 2 (1 + c(R))      % load nums
+ 126  MOV    R1, #8                      cost 2 (1 + #c)
+ 127  LD     R1, nums(R1)                cost 2 (1 + c(R))      % load nums
+ 128  MOV    R2, #0                      cost 2 (1 + #c)
+ 129  ST     nums(R2), R1                cost 2 (1 + c(R))      % store nums
+ 130  MOV    R2, #8                      cost 2 (1 + #c)
+ 131  ST     nums(R2), R0                cost 2 (1 + c(R))      % store nums
+ 132  LD     R2, 12(FP)                  cost 2 (1 + c(R))      % bit done = not x > 0 and on
+ 133  CMP    R2, #0                      cost 2 (1 + #c)
+ 134  BGT    launch.L39                  cost 2 (1 + M)
+launch.L41:
+ 135  BR     launch.L38                  cost 2 (1 + M)
+launch.L39:
+ 136  MOV    R0, #off                    cost 2 (1 + #c)
+ 137  ST     15(FP), R0                  cost 2 (1 + c(R))      % store T16
+ 138  BR     launch.L40                  cost 2 (1 + M)
+launch.L38:
+ 139  MOV    R0, #on                     cost 2 (1 + #c)
+ 140  ST     15(FP), R0                  cost 2 (1 + c(R))      % store T16
+launch.L40:
+ 141  PUSH   nums                        cost 2 (1 + M)         % beam 'sum', total(nums), 'fact', fact(5), done
+ 142  CALL   total, #1                   cost 3 (1 + M + #c)    % call total
+ 143  PUSH   #5                          cost 2 (1 + #c)
+ 144  ST     16(FP), R0                  cost 2 (1 + c(R))      % store T17
+ 145  CALL   fact, #1                    cost 3 (1 + M + #c)    % call fact
+ 146  OUT    #'sum'                      cost 2 (1 + #c)
+ 147  LD     R1, 16(FP)                  cost 2 (1 + c(R))      % load T17
+ 148  OUT    R1                          cost 1 (1)
+ 149  OUT    #'fact'                     cost 2 (1 + #c)
+ 150  OUT    R0                          cost 1 (1)
+ 151  LD     R2, 15(FP)                  cost 2 (1 + c(R))      % load T16
+ 152  OUT    R2                          cost 1 (1)
+ 153  OUTLN                              cost 1 (1)
+ 154  PUSH   #2                          cost 2 (1 + #c)        % beam add(2, 3), add(2.5, 1)
+ 155  PUSH   #3                          cost 2 (1 + #c)
+ 156  CALL   add$ii, #2                  cost 3 (1 + M + #c)    % call add$ii
+ 157  PUSH   #2.5                        cost 2 (1 + #c)
+ 158  PUSH   #1.0                        cost 2 (1 + #c)
+ 159  ST     18(FP), R0                  cost 2 (1 + c(R))      % store T19
+ 160  CALL   add$rr, #2                  cost 3 (1 + M + #c)    % call add$rr
+ 161  LD     R1, 18(FP)                  cost 2 (1 + c(R))      % load T19
+ 162  OUT    R1                          cost 1 (1)
+ 163  OUT    R0                          cost 1 (1)
+ 164  OUTLN                              cost 1 (1)
+ 165  MOV    R0, #0                      cost 2 (1 + #c)        % land 0
+ 166  RET                                cost 1 (1)             % restore SP, BP
+
+total cost: 441 (before 455, saved 14)
+(exit code 0)

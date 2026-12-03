@@ -1,0 +1,1 @@
+s341_duplicate_launch.voy:4:1: error[S341]: a second 'launch' block (the first is on line 2)

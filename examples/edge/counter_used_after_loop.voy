@@ -1,0 +1,11 @@
+-- Edge case (Part C safety): the loop counter is printed after the loop, so induction
+-- variable elimination must not remove it.
+launch
+  int a[5].
+  int i = 0.
+  orbit while i < 5
+    a[i] = i * 3.
+    i = i + 1.
+  end
+  beam i, a[4].
+halt

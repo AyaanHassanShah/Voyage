@@ -1,0 +1,508 @@
+$ python voy.py examples/sample.voy --sdt < examples/sample.in
+=== SDT ===
+global:
+
+line 37: int limit = 5
+  annotated syntax tree (interior nodes numbered in post-order):
+    D  D.code = "limit = 5"
+    ├── type.int
+    ├── id.limit
+    ├── =
+    └── E  E.place = 5   E.code = ""
+        └── num.5
+  steps:
+    Step 1: E → num     E.place = 5, E.code = ""
+    Step 2: D → type id = E insert(limit), gen(limit = 5)
+    Result: limit = 5
+
+function square:
+
+line 3: land n * n
+  annotated syntax tree (interior nodes numbered in post-order):
+    S  S.code = "T1 = n * n ; return T1"
+    ├── return
+    └── E ①  E.place = T1   E.code = "T1 = n * n"
+        ├── E  E.place = n   E.code = ""
+        │   └── id.n
+        ├── *
+        └── E  E.place = n   E.code = ""
+            └── id.n
+  steps:
+    Step 1: E → id      lookup(n) → found, E.place = n, E.code = ""
+    Step 2: E → id      lookup(n) → found, E.place = n, E.code = ""
+    Step 3: E → E1 * E2 newtemp() → T1, gen(T1 = n * n)
+    Step 4: S → return E gen(return T1)
+    Result: T1 = n * n ; return T1
+
+function add$ii:
+
+line 7: land a + b
+  annotated syntax tree (interior nodes numbered in post-order):
+    S  S.code = "T1 = a + b ; return T1"
+    ├── return
+    └── E ①  E.place = T1   E.code = "T1 = a + b"
+        ├── E  E.place = a   E.code = ""
+        │   └── id.a
+        ├── +
+        └── E  E.place = b   E.code = ""
+            └── id.b
+  steps:
+    Step 1: E → id      lookup(a) → found, E.place = a, E.code = ""
+    Step 2: E → id      lookup(b) → found, E.place = b, E.code = ""
+    Step 3: E → E1 + E2 newtemp() → T1, gen(T1 = a + b)
+    Step 4: S → return E gen(return T1)
+    Result: T1 = a + b ; return T1
+
+function add$rr:
+
+line 11: land a + b
+  annotated syntax tree (interior nodes numbered in post-order):
+    S  S.code = "T1 = a + b ; return T1"
+    ├── return
+    └── E ①  E.place = T1   E.code = "T1 = a + b"
+        ├── E  E.place = a   E.code = ""
+        │   └── id.a
+        ├── +
+        └── E  E.place = b   E.code = ""
+            └── id.b
+  steps:
+    Step 1: E → id      lookup(a) → found, E.place = a, E.code = ""
+    Step 2: E → id      lookup(b) → found, E.place = b, E.code = ""
+    Step 3: E → E1 + E2 newtemp() → T1, gen(T1 = a + b)
+    Step 4: S → return E gen(return T1)
+    Result: T1 = a + b ; return T1
+
+function fact:
+
+line 15: if (line 15)
+  attributes:
+    if (line 15): E.true = L1, E.false = L2, S.next = L3
+  code:
+        if n <= 1 goto L1
+        goto L2
+    L1:
+        return 1
+        goto L3
+    L2:
+        T1 = n - 1
+        param T1
+        T2 = call fact, 1
+        T3 = n * T2
+        return T3
+    L3:
+
+line 16: land 1
+  annotated syntax tree (interior nodes numbered in post-order):
+    S  S.code = "return 1"
+    ├── return
+    └── E  E.place = 1   E.code = ""
+        └── num.1
+  steps:
+    Step 1: E → num     E.place = 1, E.code = ""
+    Step 2: S → return E gen(return 1)
+    Result: return 1
+
+line 18: land n * fact(n - 1)
+  annotated syntax tree (interior nodes numbered in post-order):
+    S  S.code = "T1 = n - 1 ; param T1 ; T2 = call fact, 1 ; T3 = n * T2 ; return T3"
+    ├── return
+    └── E ③  E.place = T3   E.code = "T1 = n - 1 ; param T1 ; T2 = call fact, 1 ; T3 = n * T2"
+        ├── E  E.place = n   E.code = ""
+        │   └── id.n
+        ├── *
+        └── E ②  E.place = T2   E.code = "T1 = n - 1 ; param T1 ; T2 = call fact, 1"
+            ├── id.fact
+            └── E ①  E.place = T1   E.code = "T1 = n - 1"
+                ├── E  E.place = n   E.code = ""
+                │   └── id.n
+                ├── -
+                └── E  E.place = 1   E.code = ""
+                    └── num.1
+  steps:
+    Step 1: E → id      lookup(n) → found, E.place = n, E.code = ""
+    Step 2: E → id      lookup(n) → found, E.place = n, E.code = ""
+    Step 3: E → num     E.place = 1, E.code = ""
+    Step 4: E → E1 - E2 newtemp() → T1, gen(T1 = n - 1)
+    Step 5: E → id ( args ) newtemp() → T2, gen(param T1), gen(T2 = call fact, 1)
+    Step 6: E → E1 * E2 newtemp() → T3, gen(T3 = n * T2)
+    Step 7: S → return E gen(return T3)
+    Result: T1 = n - 1 ; param T1 ; T2 = call fact, 1 ; T3 = n * T2 ; return T3
+
+function total:
+
+line 23: int s = 0
+  annotated syntax tree (interior nodes numbered in post-order):
+    D  D.code = "s = 0"
+    ├── type.int
+    ├── id.s
+    ├── =
+    └── E  E.place = 0   E.code = ""
+        └── num.0
+  steps:
+    Step 1: E → num     E.place = 0, E.code = ""
+    Step 2: D → type id = E insert(s), gen(s = 0)
+    Result: s = 0
+
+line 24: orbit i from (line 24)
+  attributes:
+    orbit i from (line 24): S.begin = L1, E.true = L2, S1.next = L3, E.false = S.next = L4
+  code:
+        T1 = size a
+        T2 = T1 - 1
+        i = 0
+    L1:
+        if i <= T2 goto L2
+        goto L4
+    L2:
+        boundscheck a, i
+        T3 = i * 4
+        T4 = a[T3]
+        T5 = s + T4
+        s = T5
+    L3:
+        i = i + 1
+        goto L1
+    L4:
+
+line 25: s += a[i]
+  annotated syntax tree (interior nodes numbered in post-order):
+    S  S.code = "boundscheck a, i ; T1 = i * 4 ; T2 = a[T1] ; T3 = s + T2 ; s = T3"
+    ├── id.s
+    ├── +=
+    └── E ①  E.place = T2   E.code = "boundscheck a, i ; T1 = i * 4 ; T2 = a[T1]"
+        ├── id.a
+        └── E  E.place = i   E.code = ""
+            └── id.i
+  steps:
+    Step 1: E → id      lookup(i) → found, E.place = i, E.code = ""
+    Step 2: E → id [ E1 ] newtemp() → T1, newtemp() → T2, gen(boundscheck a, i), gen(T1 = i * 4), gen(T2 = a[T1])
+    Step 3: S → id += E lookup(s) → found, newtemp() → T3, gen(T3 = s + T2), gen(s = T3)
+    Result: boundscheck a, i ; T1 = i * 4 ; T2 = a[T1] ; T3 = s + T2 ; s = T3
+
+line 27: land s
+  annotated syntax tree (interior nodes numbered in post-order):
+    S  S.code = "return s"
+    ├── return
+    └── E  E.place = s   E.code = ""
+        └── id.s
+  steps:
+    Step 1: E → id      lookup(s) → found, E.place = s, E.code = ""
+    Step 2: S → return E gen(return s)
+    Result: return s
+
+function greet:
+
+line 31: if (line 31)
+  attributes:
+    if (line 31): E.true = L1, E.false = S.next = L2
+  code:
+        if who == '' goto L1
+        goto L2
+    L1:
+        return
+    L2:
+
+function launch:
+
+line 43: if (line 43)
+  attributes:
+    if (line 43): E.true = L1, E.false = L2, S.next = L3
+    elif (line 45): E.true = L4, E.false = L5, S.next = L3
+  code:
+        if age < 0 goto L1
+        goto L2
+    L1:
+        param 'invalid age'
+        call print, 1
+        call println, 0
+        goto L3
+    L2:
+        if age >= 18 goto L6
+        goto L5
+    L6:
+        if age <= 60 goto L4
+        goto L5
+    L4:
+        T1 = real(age)
+        param 'working age:'
+        call print, 1
+        param T1
+        call print, 1
+        call println, 0
+        goto L3
+    L5:
+        param 'outside range'
+        call print, 1
+        call println, 0
+    L3:
+
+line 51: aim (line 51)
+  attributes:
+    aim (line 51): T = T1, case labels = L1, L2, L3, Ltest = L4, Llast = S.next = L5
+  code:
+        T1 = age
+        goto L4
+    L1:
+        param 'just adult'
+        call print, 1
+        call println, 0
+        goto L5
+    L2:
+        param 'retiring'
+        call print, 1
+        call println, 0
+        goto L5
+    L3:
+        param 'other'
+        call print, 1
+        call println, 0
+        goto L5
+    L4:    -- test
+        if T1 == 18 goto L1
+        if T1 == 19 goto L1
+        if T1 == 60 goto L2
+        goto L3
+    L5:    -- last
+
+line 57: chr grade = `B`
+  annotated syntax tree (interior nodes numbered in post-order):
+    D  D.code = "grade = `B`"
+    ├── type.chr
+    ├── id.grade
+    ├── =
+    └── E  E.place = `B`   E.code = ""
+        └── literal.`B`
+  steps:
+    Step 1: E → literal E.place = `B`, E.code = ""
+    Step 2: D → type id = E insert(grade), gen(grade = `B`)
+    Result: grade = `B`
+
+line 58: aim (line 58)
+  attributes:
+    aim (line 58): T = T1, case labels = L1, L2, Ltest = L3, Llast = S.next = L4
+  code:
+        T1 = grade
+        goto L3
+    L1:
+        param 'top'
+        call print, 1
+        call println, 0
+        goto L4
+    L2:
+        param 'pass'
+        call print, 1
+        call println, 0
+        goto L4
+    L3:    -- test
+        if T1 == `A` goto L1
+        if T1 == `B` goto L2
+        if T1 == `C` goto L2
+        goto L4
+    L4:    -- last
+
+line 63: orbit i from (line 63)
+  attributes:
+    orbit i from (line 63): S.begin = L1, E.true = L2, S1.next = L3, E.false = S.next = L4
+  code:
+        T1 = size nums
+        T2 = T1 - 1
+        i = 0
+    L1:
+        if i <= T2 goto L2
+        goto L4
+    L2:
+        boundscheck nums, i
+        T3 = i * 4
+        T4 = nums[T3]
+        param T4
+        T5 = call square, 1
+        param T5
+        call print, 1
+        call println, 0
+    L3:
+        i = i + 1
+        goto L1
+    L4:
+
+line 67: orbit i from (line 67)
+  attributes:
+    orbit i from (line 67): S.begin = L1, E.true = L2, S1.next = L3, E.false = S.next = L4
+  code:
+        i.2 = 10
+    L1:
+        if i.2 >= 0 goto L2
+        goto L4
+    L2:
+        if i.2 == 4 goto L5
+        goto L6
+    L5:
+        goto L4
+    L6:
+        param i.2
+        call print, 1
+        call println, 0
+    L3:
+        i.2 = i.2 + -2
+        goto L1
+    L4:
+
+line 68: if (line 68)
+  attributes:
+    if (line 68): E.true = L1, E.false = S.next = L2
+  code:
+        if i.2 == 4 goto L1
+        goto L2
+    L1:
+        goto S.next
+    L2:
+
+line 72: orbit times (line 72)
+  attributes:
+    orbit times (line 72): S.begin = L1, E.true = L2, S1.next = L3, E.false = S.next = L4
+  code:
+        T1 = 0
+    L1:
+        if T1 < 3 goto L2
+        goto L4
+    L2:
+        param 'crew'
+        call greet, 1
+    L3:
+        T1 = T1 + 1
+        goto L1
+    L4:
+
+line 73: greet('crew')
+  annotated syntax tree (interior nodes numbered in post-order):
+    S  S.code = "param 'crew' ; call greet, 1"
+    ├── id.greet
+    ├── (
+    ├── E  E.place = 'crew'   E.code = ""
+    │   └── literal.'crew'
+    └── )
+  steps:
+    Step 1: E → literal E.place = 'crew', E.code = ""
+    Step 2: S → id ( args ) lookup(greet) → found, gen(param 'crew'), gen(call greet, 1)
+    Result: param 'crew' ; call greet, 1
+
+line 76: int x = 0
+  annotated syntax tree (interior nodes numbered in post-order):
+    D  D.code = "x = 0"
+    ├── type.int
+    ├── id.x
+    ├── =
+    └── E  E.place = 0   E.code = ""
+        └── num.0
+  steps:
+    Step 1: E → num     E.place = 0, E.code = ""
+    Step 2: D → type id = E insert(x), gen(x = 0)
+    Result: x = 0
+
+line 77: orbit while (line 77)
+  attributes:
+    orbit while (line 77): S.begin = L1, E.true = L2, E.false = S.next = L3, S1.next = S.begin = L1
+  code:
+    L1:
+        if x < limit goto L2
+        goto L3
+    L2:
+        T1 = x + 1
+        x = T1
+        if x == 3 goto L4
+        goto L5
+    L4:
+        goto L1
+    L5:
+        param 'x is'
+        call print, 1
+        param x
+        call print, 1
+        call println, 0
+        goto L1
+    L3:
+
+line 78: x += 1
+  annotated syntax tree (interior nodes numbered in post-order):
+    S  S.code = "T1 = x + 1 ; x = T1"
+    ├── id.x
+    ├── +=
+    └── E  E.place = 1   E.code = ""
+        └── num.1
+  steps:
+    Step 1: E → num     E.place = 1, E.code = ""
+    Step 2: S → id += E lookup(x) → found, newtemp() → T1, gen(T1 = x + 1), gen(x = T1)
+    Result: T1 = x + 1 ; x = T1
+
+line 79: if (line 79)
+  attributes:
+    if (line 79): E.true = L1, E.false = S.next = L2
+  code:
+        if x == 3 goto L1
+        goto L2
+    L1:
+        goto S.continue
+    L2:
+
+line 83: orbit ... again while (line 83)
+  attributes:
+    orbit ... again while (line 83): S.begin = L1, S1.next = L2, E.true = S.begin = L1, E.false = S.next = L3
+  code:
+    L1:
+        T1 = x - 1
+        x = T1
+    L2:
+        if x > 0 goto L1
+        goto L3
+    L3:
+
+line 84: x -= 1
+  annotated syntax tree (interior nodes numbered in post-order):
+    S  S.code = "T1 = x - 1 ; x = T1"
+    ├── id.x
+    ├── -=
+    └── E  E.place = 1   E.code = ""
+        └── num.1
+  steps:
+    Step 1: E → num     E.place = 1, E.code = ""
+    Step 2: S → id -= E lookup(x) → found, newtemp() → T1, gen(T1 = x - 1), gen(x = T1)
+    Result: T1 = x - 1 ; x = T1
+
+line 88: bit done = not x > 0 and on
+  annotated syntax tree (interior nodes numbered in post-order):
+    D  D.code = "if x > 0 goto L2 ; goto L4 ; L4: ; goto L1 ; L2: ; T1 = off ; goto L3 ; L1: ; T1 = on ; L3: ; done = T1"
+    ├── type.bit
+    ├── id.done
+    ├── =
+    └── E ③  E.place = T1   E.code = "if x > 0 goto L2 ; goto L4 ; L4: ; goto L1 ; L2: ; T1 = off ; goto L3 ; L1: ; T1 = on ; L3:"
+        ├── E ②  E.place = –   E.code = ""
+        │   ├── not
+        │   └── E ①  E.place = –   E.code = ""
+        │       ├── E  E.place = x   E.code = ""
+        │       │   └── id.x
+        │       ├── >
+        │       └── E  E.place = 0   E.code = ""
+        │           └── num.0
+        ├── and
+        └── E  E.place = on   E.code = ""
+            └── literal.on
+  steps:
+    Step 1: E → id      lookup(x) → found, E.place = x, E.code = ""
+    Step 2: E → num     E.place = 0, E.code = ""
+    Step 3: E → E1 > E2 jumping code: E.true / E.false labels
+    Step 4: E → not E1  jumping code: E.true / E.false labels
+    Step 5: E → literal jumping code: goto E.true or E.false
+    Step 6: E → E1 and E2 newtemp() → T1, gen(if x > 0 goto L2), gen(goto L4), gen(L4:), gen(goto L1), gen(L2:), gen(T1 = off), gen(goto L3), gen(L1:), gen(T1 = on), gen(L3:)
+    Step 7: D → type id = E insert(done), gen(done = T1)
+    Result: if x > 0 goto L2 ; goto L4 ; L4: ; goto L1 ; L2: ; T1 = off ; goto L3 ; L1: ; T1 = on ; L3: ; done = T1
+
+line 91: land 0
+  annotated syntax tree (interior nodes numbered in post-order):
+    S  S.code = "return 0"
+    ├── return
+    └── E  E.place = 0   E.code = ""
+        └── num.0
+  steps:
+    Step 1: E → num     E.place = 0, E.code = ""
+    Step 2: S → return E gen(return 0)
+    Result: return 0
+(exit code 0)

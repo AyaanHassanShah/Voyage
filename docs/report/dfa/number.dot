@@ -1,0 +1,19 @@
+digraph number {
+  rankdir=LR;
+  node [shape=circle];
+  begin [shape=point];
+  begin -> s0;
+  s0 [label="0", shape=circle];
+  s1 [label="1\naccept INT_LIT", shape=doublecircle];
+  s2 [label="2", shape=circle];
+  s3 [label="3\naccept REAL_LIT", shape=doublecircle];
+  s4 [label="4\nerror L107", shape=doublecircle];
+  s0 -> s1 [label="digit"];
+  s1 -> s1 [label="digit"];
+  s1 -> s2 [label="dot"];
+  s1 -> s4 [label="letter"];
+  s2 -> s3 [label="digit"];
+  s3 -> s3 [label="digit"];
+  s3 -> s4 [label="letter"];
+  s4 -> s4 [label="letter, digit"];
+}

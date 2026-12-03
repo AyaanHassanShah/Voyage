@@ -1,0 +1,1 @@
+s301_redeclared.voy:4:7: error[S301]: 'x' is already declared in this scope (line 3)

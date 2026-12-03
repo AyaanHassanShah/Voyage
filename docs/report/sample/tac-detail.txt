@@ -1,0 +1,262 @@
+$ python voy.py examples/sample.voy --tac-detail < examples/sample.in
+=== TAC (DETAIL) ===
+global initialization
+   1  alloc limit : int
+   2  limit = 5
+   3  alloc nums : int[3] (12 bytes)
+   4  nums[0] = 4
+   5  nums[4] = 8
+   6  nums[8] = 15
+
+function square(n)
+   1  begin square
+   2  T1 = n * n
+   3  return T1
+   4  end square
+
+function add$ii(a, b)
+   1  begin add$ii
+   2  T1 = a + b
+   3  return T1
+   4  end add$ii
+
+function add$rr(a, b)
+   1  begin add$rr
+   2  T1 = a + b
+   3  return T1
+   4  end add$rr
+
+function fact(n)
+   1  begin fact
+   2  if n <= 1 goto L1
+   3  goto L2
+   4  L1:
+   5  return 1
+   6  goto L3
+   7  L2:
+   8  T1 = n - 1
+   9  param T1
+  10  T2 = call fact, 1
+  11  T3 = n * T2
+  12  return T3
+  13  L3:
+  14  return
+  15  end fact
+
+function total(a)
+   1  begin total
+   2  alloc s : int
+   3  s = 0
+   4  T1 = size a
+   5  T2 = T1 - 1
+   6  alloc i : int
+   7  i = 0
+   8  L1:
+   9  if i <= T2 goto L2
+  10  goto L4
+  11  L2:
+  12  boundscheck a, i
+  13  T3 = i * 4
+  14  T4 = a[T3]
+  15  T5 = s + T4
+  16  s = T5
+  17  L3:
+  18  i = i + 1
+  19  goto L1
+  20  L4:
+  21  return s
+  22  end total
+
+function greet(who)
+   1  begin greet
+   2  if who == '' goto L1
+   3  goto L2
+   4  L1:
+   5  return
+   6  L2:
+   7  T1 = 'hello, ' + who
+   8  print T1
+   9  println
+  10  return
+  11  end greet
+
+function launch()
+   1  begin launch
+   2  alloc age : int
+   3  age = 0
+   4  read age : int
+   5  if age < 0 goto L1
+   6  goto L2
+   7  L1:
+   8  print 'invalid age'
+   9  println
+  10  goto L3
+  11  L2:
+  12  if age >= 18 goto L6
+  13  goto L5
+  14  L6:
+  15  if age <= 60 goto L4
+  16  goto L5
+  17  L4:
+  18  T1 = real(age)
+  19  print 'working age:'
+  20  print T1
+  21  println
+  22  goto L3
+  23  L5:
+  24  print 'outside range'
+  25  println
+  26  L3:
+  27  T2 = age
+  28  goto L10
+  29  L7:
+  30  print 'just adult'
+  31  println
+  32  goto L11
+  33  L8:
+  34  print 'retiring'
+  35  println
+  36  goto L11
+  37  L9:
+  38  print 'other'
+  39  println
+  40  goto L11
+  41  L10:
+  42  if T2 == 18 goto L7
+  43  if T2 == 19 goto L7
+  44  if T2 == 60 goto L8
+  45  goto L9
+  46  L11:
+  47  alloc grade : chr
+  48  grade = `B`
+  49  T3 = grade
+  50  goto L14
+  51  L12:
+  52  print 'top'
+  53  println
+  54  goto L15
+  55  L13:
+  56  print 'pass'
+  57  println
+  58  goto L15
+  59  L14:
+  60  if T3 == `A` goto L12
+  61  if T3 == `B` goto L13
+  62  if T3 == `C` goto L13
+  63  goto L15
+  64  L15:
+  65  T4 = size nums
+  66  T5 = T4 - 1
+  67  alloc i : int
+  68  i = 0
+  69  L16:
+  70  if i <= T5 goto L17
+  71  goto L19
+  72  L17:
+  73  boundscheck nums, i
+  74  T6 = i * 4
+  75  T7 = nums[T6]
+  76  param T7
+  77  T8 = call square, 1
+  78  print T8
+  79  println
+  80  L18:
+  81  i = i + 1
+  82  goto L16
+  83  L19:
+  84  alloc i.2 : int
+  85  i.2 = 10
+  86  L20:
+  87  if i.2 >= 0 goto L21
+  88  goto L23
+  89  L21:
+  90  if i.2 == 4 goto L24
+  91  goto L25
+  92  L24:
+  93  goto L23
+  94  L25:
+  95  print i.2
+  96  println
+  97  L22:
+  98  i.2 = i.2 + -2
+  99  goto L20
+ 100  L23:
+ 101  T9 = 0
+ 102  L26:
+ 103  if T9 < 3 goto L27
+ 104  goto L29
+ 105  L27:
+ 106  param 'crew'
+ 107  call greet, 1
+ 108  L28:
+ 109  T9 = T9 + 1
+ 110  goto L26
+ 111  L29:
+ 112  alloc x : int
+ 113  x = 0
+ 114  L30:
+ 115  if x < limit goto L31
+ 116  goto L32
+ 117  L31:
+ 118  T10 = x + 1
+ 119  x = T10
+ 120  if x == 3 goto L33
+ 121  goto L34
+ 122  L33:
+ 123  goto L30
+ 124  L34:
+ 125  print 'x is'
+ 126  print x
+ 127  println
+ 128  goto L30
+ 129  L32:
+ 130  L35:
+ 131  T11 = x - 1
+ 132  x = T11
+ 133  L36:
+ 134  if x > 0 goto L35
+ 135  goto L37
+ 136  L37:
+ 137  boundscheck nums, 0
+ 138  T12 = 0 * 4
+ 139  boundscheck nums, 2
+ 140  T13 = 2 * 4
+ 141  T14 = nums[T12]
+ 142  T15 = nums[T13]
+ 143  nums[T12] = T15
+ 144  nums[T13] = T14
+ 145  alloc done : bit
+ 146  if x > 0 goto L39
+ 147  goto L41
+ 148  L41:
+ 149  goto L38
+ 150  L39:
+ 151  T16 = off
+ 152  goto L40
+ 153  L38:
+ 154  T16 = on
+ 155  L40:
+ 156  done = T16
+ 157  param nums
+ 158  T17 = call total, 1
+ 159  param 5
+ 160  T18 = call fact, 1
+ 161  print 'sum'
+ 162  print T17
+ 163  print 'fact'
+ 164  print T18
+ 165  print done
+ 166  println
+ 167  param 2
+ 168  param 3
+ 169  T19 = call add$ii, 2
+ 170  T20 = real(1)
+ 171  param 2.5
+ 172  param T20
+ 173  T21 = call add$rr, 2
+ 174  print T19
+ 175  print T21
+ 176  println
+ 177  return 0
+ 178  end launch
+(exit code 0)

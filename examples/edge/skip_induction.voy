@@ -1,0 +1,12 @@
+-- Edge case (Part C safety): skip jumps to the step of the loop, and the induction
+-- variable i is used after the skip (index and product).
+launch
+  int a[10].
+  int s = 0.
+  orbit i from 0 to 9
+    if i % 3 == 0 then skip. end
+    a[i] = i * 4.
+    s = s + a[i].
+  end
+  beam s.
+halt

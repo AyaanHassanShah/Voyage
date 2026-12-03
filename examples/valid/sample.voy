@@ -1,0 +1,93 @@
+-- stage: 1
+-- Voyage sample: every construct
+mission int square(int n)
+  land n * n.
+end
+
+mission int add(int a, int b)
+  land a + b.
+end
+
+mission real add(real a, real b)
+  land a + b.
+end
+
+mission int fact(int n)
+  if n <= 1 then
+    land 1.
+  else
+    land n * fact(n - 1).
+  end
+end
+
+mission int total(int a[])
+  int s = 0.
+  orbit i from 0 to size(a) - 1
+    s += a[i].
+  end
+  land s.
+end
+
+mission greet(str who)
+  if who == '' then
+    land.
+  end
+  beam 'hello, ' + who.
+end
+
+int limit = 5.
+int nums[3] = [4, 8, 15].
+
+launch
+  int age.
+  listen age.
+  if age < 0 then
+    beam 'invalid age'.
+  elif age in 18 to 60 then
+    beam 'working age:', real(age).
+  else
+    beam 'outside range'.
+  end
+
+  aim age
+    hit 18, 19 beam 'just adult'.
+    hit 60 beam 'retiring'.
+    miss beam 'other'.
+  end
+
+  chr grade = `B`.
+  aim grade
+    hit `A` beam 'top'.
+    hit `B`, `C` beam 'pass'.
+  end
+
+  orbit i from 0 to size(nums) - 1
+    beam square(nums[i]).
+  end
+
+  orbit i from 10 to 0 by -2
+    if i == 4 then eject. end
+    beam i.
+  end
+
+  orbit 3 times
+    greet('crew').
+  end
+
+  int x = 0.
+  orbit while x < limit
+    x += 1.
+    if x == 3 then skip. end
+    beam 'x is', x.
+  end
+
+  orbit
+    x -= 1.
+  again while x > 0.
+
+  swap nums[0], nums[2].
+  bit done = not (x > 0) and on.
+  beam 'sum', total(nums), 'fact', fact(5), done.
+  beam add(2, 3), add(2.5, 1).
+  land 0.
+halt

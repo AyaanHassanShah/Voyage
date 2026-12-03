@@ -1,0 +1,1 @@
+s381_swap_operand.voy:4:11: error[S381]: 'swap' needs two variables or array elements

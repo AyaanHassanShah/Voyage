@@ -1,0 +1,7 @@
+-- stage: 4
+mission int square(int n)
+  land n * n.
+end
+launch
+  beam square(1, 2).
+halt

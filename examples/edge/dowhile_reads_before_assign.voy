@@ -1,0 +1,13 @@
+-- Edge case (Part C safety): the do-while prints a before assigning a = 5, so the
+-- assignment must not move before the loop (the first pass prints 1).
+launch
+  int n.
+  listen n.
+  int a = 1.
+  int i = 0.
+  orbit
+    beam a.
+    a = 5.
+    i = i + 1.
+  again while i < n.
+halt

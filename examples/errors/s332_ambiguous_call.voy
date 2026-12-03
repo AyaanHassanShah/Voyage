@@ -1,0 +1,8 @@
+-- stage: 4
+mission f(int a, real b)
+end
+mission f(real a, int b)
+end
+launch
+  f(1, 1).
+halt

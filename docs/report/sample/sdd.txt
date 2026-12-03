@@ -1,0 +1,224 @@
+$ python voy.py examples/sample.voy --sdd < examples/sample.in
+=== SDD ===
+S-attributed definition: synthesized type and val, evaluated bottom-up
+(#k = evaluation order of the semantic rules, postorder)
+  globals, line 37: limit = 5
+  #1 expr -> or_expr -> and_expr -> not_expr -> eq_expr -> rel_expr -> add_expr -> mul_expr -> unary_expr -> primary  [type=int, val=5]
+    INT_LIT 5
+  mission total (line 22), line 23: s = 0
+  #1 expr -> or_expr -> and_expr -> not_expr -> eq_expr -> rel_expr -> add_expr -> mul_expr -> unary_expr -> primary  [type=int, val=0]
+    INT_LIT 0
+  mission total (line 22), line 25: s += a[i]
+  #2 expr -> or_expr -> and_expr -> not_expr -> eq_expr -> rel_expr -> add_expr -> mul_expr -> unary_expr -> primary  [type=int, val=?]
+    ID a
+    '['
+    #1 expr -> or_expr -> and_expr -> not_expr -> eq_expr -> rel_expr -> add_expr -> mul_expr -> unary_expr -> primary  [type=int, val=?]
+      ID i
+    ']'
+  launch (line 40), line 57: grade = `B`
+  #1 expr -> or_expr -> and_expr -> not_expr -> eq_expr -> rel_expr -> add_expr -> mul_expr -> unary_expr -> primary  [type=chr, val=B]
+    CHR_LIT `B`
+  launch (line 40), line 76: x = 0
+  #1 expr -> or_expr -> and_expr -> not_expr -> eq_expr -> rel_expr -> add_expr -> mul_expr -> unary_expr -> primary  [type=int, val=0]
+    INT_LIT 0
+  launch (line 40), line 78: x += 1
+  #1 expr -> or_expr -> and_expr -> not_expr -> eq_expr -> rel_expr -> add_expr -> mul_expr -> unary_expr -> primary  [type=int, val=1]
+    INT_LIT 1
+  launch (line 40), line 84: x -= 1
+  #1 expr -> or_expr -> and_expr -> not_expr -> eq_expr -> rel_expr -> add_expr -> mul_expr -> unary_expr -> primary  [type=int, val=1]
+    INT_LIT 1
+  launch (line 40), line 88: done = not x > 0 and on
+  #6 expr -> or_expr -> and_expr  [type=bit, val=?]
+    #4 and_expr -> not_expr  [type=bit, val=?]
+      'not'
+      #3 not_expr -> eq_expr -> rel_expr  [type=bit, val=?]
+        #1 add_expr -> mul_expr -> unary_expr -> primary  [type=int, val=?]
+          ID x
+        '>'
+        #2 add_expr -> mul_expr -> unary_expr -> primary  [type=int, val=0]
+          INT_LIT 0
+    'and'
+    #5 not_expr -> eq_expr -> rel_expr -> add_expr -> mul_expr -> unary_expr -> primary  [type=bit, val=on]
+      ON/OFF on
+
+L-attributed definition 1: element type inherited by array initializer lists
+  line 38: int nums[3] = [4, 8, 15]
+    (1) T.type = int    (synthesized from the type keyword)
+    (2) L.inh = T.type = int    (inherited by the list)
+    (3) element 1: L.inh = int, E.type = int -> matches
+    (4) element 2: L.inh = int, E.type = int -> matches
+    (5) element 3: L.inh = int, E.type = int -> matches
+    (6) D.size = 3 (from the declared size or the list length)
+
+L-attributed definition 2: break (eject) and next (skip) labels inherited by loop bodies
+  mission total (line 22)
+    orbit from (line 24): body.break = B1, body.next = N1 (next = the step)
+  launch (line 40)
+    orbit from (line 63): body.break = B1, body.next = N1 (next = the step)
+    orbit from (line 67): body.break = B2, body.next = N2 (next = the step)
+      if (line 68): branches inherit break = B2, next = N2
+        eject (line 68) -> goto B2
+    orbit times (line 72): body.break = B3, body.next = N3 (next = the counter)
+    orbit while (line 77): body.break = B4, body.next = N4 (next = the condition)
+      if (line 79): branches inherit break = B4, next = N4
+        skip (line 79) -> goto N4
+    orbit ... again while (line 83): body.break = B5, body.next = N5 (next = the condition)
+
+Type checking as an S-attributed SDT (Lecture 10)
+
+| Type        | Grammar Rule                             | Semantic Rules                                                                                                                                                                                                  |
+| Expressions | E → literal [`c`, 'text']                | E.type = char (or string)                                                                                                                                                                                       |
+|             | E → num                                  | E.type = integer (real for 2.5)                                                                                                                                                                                 |
+|             | E → on | off                             | E.type = boolean                                                                                                                                                                                                |
+|             | E → id                                   | E.type = lookup(id.entry)                                                                                                                                                                                       |
+|             | E → E1 + E2                              | if E1.type == integer and E2.type == integer then integer else if E1.type ∈ {integer, real} and E2.type ∈ {integer, real} then real else if E1.type == string and E2.type == string then string else type_error |
+|             | E → E1 - E2 | E1 * E2 | E1 / E2          | if E1.type == integer and E2.type == integer then integer else if E1.type ∈ {integer, real} and E2.type ∈ {integer, real} then real else type_error                                                             |
+|             | E → E1 % E2 [mod]                        | if E1.type == integer and E2.type == integer then integer else type_error                                                                                                                                       |
+|             | E → E1 relop E2 [<, <=, >, >=]           | if E1.type, E2.type ∈ {integer, real} or both char then boolean else type_error                                                                                                                                 |
+|             | E → E1 == E2 | E1 != E2                  | if E1.type ≡ E2.type or both ∈ {integer, real} then boolean else type_error                                                                                                                                     |
+|             | E → E1 and E2 | E1 or E2                 | if E1.type == boolean and E2.type == boolean then boolean else type_error                                                                                                                                       |
+|             | E → not E1                               | if E1.type == boolean then boolean else type_error                                                                                                                                                              |
+|             | E → - E1                                 | if E1.type ∈ {integer, real} then E1.type else type_error                                                                                                                                                       |
+|             | E → E1 [ E2 ]                            | if E2.type == integer and E1.type == array(s, t) then t else type_error                                                                                                                                         |
+|             | E → E1 in E2 to E3                       | if E1, E2, E3 are all numbers or all char then boolean else type_error                                                                                                                                          |
+|             | E → T ( E1 ) [cast]                      | E.type = if E1.type may be cast to T then T else type_error                                                                                                                                                     |
+|             | E → * E1 [pointer]                       | not in Voyage: it has no pointers                                                                                                                                                                               |
+| Statements  | S → id = E [id := E]                     | S.type = if id.type == E.type (or E widens to it) then void else type_error                                                                                                                                     |
+|             | S → if E then S1 end                     | S.type = if E.type == boolean then S1.type else type_error                                                                                                                                                      |
+|             | S → orbit while E S1 end [while E do S1] | S.type = if E.type == boolean then S1.type else type_error                                                                                                                                                      |
+|             | S → orbit id from E1 to E2 S1 end [for]  | S.type = if E1.type == integer and E2.type == integer then S1.type else type_error                                                                                                                              |
+|             | S → aim E ... end [switch]               | S.type = if E.type ∈ {integer, char} and every label has E.type then void else type_error                                                                                                                       |
+|             | S → land E [return E]                    | S.type = if E.type == the mission's result type then void else type_error                                                                                                                                       |
+|             | S → S1 . S2 [S1 ; S2]                    | S.type = if S1.type == void and S2.type == void then void else type_error                                                                                                                                       |
+| Functions   | E → E1 ( E2 ) [call]                     | if E2.type == s and E1.type == s → t then t else type_error                                                                                                                                                     |
+
+mission square, line 3: land n * n
+| Production  | Semantic rule                                                                                                                                       | Value   |
+| E → id      | E.type = lookup(id.entry)                                                                                                                           | integer |
+| E → id      | E.type = lookup(id.entry)                                                                                                                           | integer |
+| E → E1 * E2 | if E1.type == integer and E2.type == integer then integer else if E1.type ∈ {integer, real} and E2.type ∈ {integer, real} then real else type_error | integer |
+
+mission add, line 7: land a + b
+| Production  | Semantic rule                                                                                                                                                                                                   | Value   |
+| E → id      | E.type = lookup(id.entry)                                                                                                                                                                                       | integer |
+| E → id      | E.type = lookup(id.entry)                                                                                                                                                                                       | integer |
+| E → E1 + E2 | if E1.type == integer and E2.type == integer then integer else if E1.type ∈ {integer, real} and E2.type ∈ {integer, real} then real else if E1.type == string and E2.type == string then string else type_error | integer |
+
+mission add, line 11: land a + b
+| Production  | Semantic rule                                                                                                                                                                                                   | Value |
+| E → id      | E.type = lookup(id.entry)                                                                                                                                                                                       | real  |
+| E → id      | E.type = lookup(id.entry)                                                                                                                                                                                       | real  |
+| E → E1 + E2 | if E1.type == integer and E2.type == integer then integer else if E1.type ∈ {integer, real} and E2.type ∈ {integer, real} then real else if E1.type == string and E2.type == string then string else type_error | real  |
+
+mission fact, line 15: if n <= 1
+| Production   | Semantic rule                                                                   | Value   |
+| E → id       | E.type = lookup(id.entry)                                                       | integer |
+| E → num      | E.type = integer                                                                | integer |
+| E → E1 <= E2 | if E1.type, E2.type ∈ {integer, real} or both char then boolean else type_error | boolean |
+
+mission fact, line 18: land n * fact(n - 1)
+| Production    | Semantic rule                                                                                                                                       | Value   |
+| E → id        | E.type = lookup(id.entry)                                                                                                                           | integer |
+| E → id        | E.type = lookup(id.entry)                                                                                                                           | integer |
+| E → num       | E.type = integer                                                                                                                                    | integer |
+| E → E1 - E2   | if E1.type == integer and E2.type == integer then integer else if E1.type ∈ {integer, real} and E2.type ∈ {integer, real} then real else type_error | integer |
+| E → E1 ( E2 ) | if E2.type == s and E1.type == s → t then t else type_error                                                                                         | integer |
+| E → E1 * E2   | if E1.type == integer and E2.type == integer then integer else if E1.type ∈ {integer, real} and E2.type ∈ {integer, real} then real else type_error | integer |
+
+mission total, line 25: s += a[i]
+| Production    | Semantic rule                                                           | Value   |
+| E → id        | E.type = lookup(id.entry)                                               | integer |
+| E → E1 [ E2 ] | if E2.type == integer and E1.type == array(s, t) then t else type_error | integer |
+
+mission greet, line 31: if who == ''
+| Production   | Semantic rule                                                               | Value   |
+| E → id       | E.type = lookup(id.entry)                                                   | string  |
+| E → literal  | E.type = string                                                             | string  |
+| E → E1 == E2 | if E1.type ≡ E2.type or both ∈ {integer, real} then boolean else type_error | boolean |
+
+mission greet, line 34: beam 'hello, ' + who
+| Production  | Semantic rule                                                                                                                                                                                                   | Value  |
+| E → literal | E.type = string                                                                                                                                                                                                 | string |
+| E → id      | E.type = lookup(id.entry)                                                                                                                                                                                       | string |
+| E → E1 + E2 | if E1.type == integer and E2.type == integer then integer else if E1.type ∈ {integer, real} and E2.type ∈ {integer, real} then real else if E1.type == string and E2.type == string then string else type_error | string |
+
+launch, line 43: if age < 0
+| Production  | Semantic rule                                                                   | Value   |
+| E → id      | E.type = lookup(id.entry)                                                       | integer |
+| E → num     | E.type = integer                                                                | integer |
+| E → E1 < E2 | if E1.type, E2.type ∈ {integer, real} or both char then boolean else type_error | boolean |
+
+launch, line 45: if age in 18 to 60
+| Production         | Semantic rule                                                          | Value   |
+| E → id             | E.type = lookup(id.entry)                                              | integer |
+| E → num            | E.type = integer                                                       | integer |
+| E → num            | E.type = integer                                                       | integer |
+| E → E1 in E2 to E3 | if E1, E2, E3 are all numbers or all char then boolean else type_error | boolean |
+
+launch, line 46: beam real(age)
+| Production      | Semantic rule             | Value   |
+| E → id          | E.type = lookup(id.entry) | integer |
+| E → real ( E1 ) | E.type = the cast's type  | real    |
+
+launch, line 64: beam square(nums[i])
+| Production    | Semantic rule                                                           | Value   |
+| E → id        | E.type = lookup(id.entry)                                               | integer |
+| E → E1 [ E2 ] | if E2.type == integer and E1.type == array(s, t) then t else type_error | integer |
+| E → E1 ( E2 ) | if E2.type == s and E1.type == s → t then t else type_error             | integer |
+
+launch, line 68: if i == 4
+| Production   | Semantic rule                                                               | Value   |
+| E → id       | E.type = lookup(id.entry)                                                   | integer |
+| E → num      | E.type = integer                                                            | integer |
+| E → E1 == E2 | if E1.type ≡ E2.type or both ∈ {integer, real} then boolean else type_error | boolean |
+
+launch, line 77: while x < limit
+| Production  | Semantic rule                                                                   | Value   |
+| E → id      | E.type = lookup(id.entry)                                                       | integer |
+| E → id      | E.type = lookup(id.entry)                                                       | integer |
+| E → E1 < E2 | if E1.type, E2.type ∈ {integer, real} or both char then boolean else type_error | boolean |
+
+launch, line 79: if x == 3
+| Production   | Semantic rule                                                               | Value   |
+| E → id       | E.type = lookup(id.entry)                                                   | integer |
+| E → num      | E.type = integer                                                            | integer |
+| E → E1 == E2 | if E1.type ≡ E2.type or both ∈ {integer, real} then boolean else type_error | boolean |
+
+launch, line 83: while x > 0
+| Production  | Semantic rule                                                                   | Value   |
+| E → id      | E.type = lookup(id.entry)                                                       | integer |
+| E → num     | E.type = integer                                                                | integer |
+| E → E1 > E2 | if E1.type, E2.type ∈ {integer, real} or both char then boolean else type_error | boolean |
+
+launch, line 88: done = not x > 0 and on
+| Production    | Semantic rule                                                                   | Value   |
+| E → id        | E.type = lookup(id.entry)                                                       | integer |
+| E → num       | E.type = integer                                                                | integer |
+| E → E1 > E2   | if E1.type, E2.type ∈ {integer, real} or both char then boolean else type_error | boolean |
+| E → not E1    | if E1.type == boolean then boolean else type_error                              | boolean |
+| E → on | off  | E.type = boolean                                                                | boolean |
+| E → E1 and E2 | if E1.type == boolean and E2.type == boolean then boolean else type_error       | boolean |
+
+launch, line 89: beam total(nums)
+| Production    | Semantic rule                                               | Value             |
+| E → id        | E.type = lookup(id.entry)                                   | array(?, integer) |
+| E → E1 ( E2 ) | if E2.type == s and E1.type == s → t then t else type_error | integer           |
+
+launch, line 89: beam fact(5)
+| Production    | Semantic rule                                               | Value   |
+| E → num       | E.type = integer                                            | integer |
+| E → E1 ( E2 ) | if E2.type == s and E1.type == s → t then t else type_error | integer |
+
+launch, line 90: beam add(2, 3)
+| Production    | Semantic rule                                               | Value   |
+| E → num       | E.type = integer                                            | integer |
+| E → num       | E.type = integer                                            | integer |
+| E → E1 ( E2 ) | if E2.type == s and E1.type == s → t then t else type_error | integer |
+
+launch, line 90: beam add(2.5, 1)
+| Production       | Semantic rule                                               | Value   |
+| E → num          | E.type = real                                               | real    |
+| E → num          | E.type = integer                                            | integer |
+| E → E1 (widened) | E.type = real (implicit int to real)                        | real    |
+| E → E1 ( E2 )    | if E2.type == s and E1.type == s → t then t else type_error | real    |
+(exit code 0)

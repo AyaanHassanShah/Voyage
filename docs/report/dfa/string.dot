@@ -1,0 +1,23 @@
+digraph string {
+  rankdir=LR;
+  node [shape=circle];
+  begin [shape=point];
+  begin -> s0;
+  s0 [label="0", shape=circle];
+  s1 [label="1\nif stuck: error L102", shape=circle];
+  s2 [label="2\nif stuck: error L102", shape=circle];
+  s3 [label="3\naccept STR_LIT", shape=doublecircle];
+  s4 [label="4\nif stuck: error L102", shape=circle];
+  s5 [label="5\nif stuck: error L102", shape=circle];
+  s6 [label="6\nerror L106", shape=doublecircle];
+  s0 -> s1 [label="quote"];
+  s1 -> s1 [label="escape_letter, other"];
+  s1 -> s2 [label="backslash"];
+  s1 -> s3 [label="quote"];
+  s2 -> s1 [label="quote, backslash, escape_letter"];
+  s2 -> s4 [label="other"];
+  s4 -> s4 [label="escape_letter, other"];
+  s4 -> s5 [label="backslash"];
+  s4 -> s6 [label="quote"];
+  s5 -> s4 [label="quote, backslash, escape_letter, other"];
+}

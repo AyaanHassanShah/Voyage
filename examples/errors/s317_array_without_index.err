@@ -1,0 +1,1 @@
+s317_array_without_index.voy:4:8: error[S317]: array 'a' is used without an index where a single value is needed

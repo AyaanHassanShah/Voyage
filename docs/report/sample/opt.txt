@@ -1,0 +1,2438 @@
+$ python voy.py examples/sample.voy --opt < examples/sample.in
+=== OPT ===
+function square(n):
+Step 1: Control flow analysis
+  As generated
+    Three-address code (numbered):
+      (1) T1 := n * n
+      (2) return T1
+    Leaders:
+      1.  T1 := n * n          → Leader 1
+      2.  return T1
+      Statement (1) is a leader by rule 1 (first statement).
+      Basic block 1 includes statements (1) and (2).
+    Flow graph:
+      B1: (1) T1 := n * n
+          (2) return T1
+      edges: none
+      graph: (a single block)
+    DAGs of the basic blocks:
+      B1 DAG:
+        n1   leaf  n
+        n2   *     (n1, n1)        label: T1           [expression statement]
+Step 2: Data flow analysis
+  Data flow analysis determines the flow of scalar values along the flow graph; global optimizations use it to work across basic blocks.
+  The tables are for the code after the flow-of-control pass, in the optimizer's own blocks (a label also starts a block).
+  Reaching definitions (constant propagation, loop optimization)
+  Every variable also has an entry definition (its value when the function starts); those are not listed.
+  Declarations (alloc and default values) are listed only for arrays: a (declaration).
+  | Block      | gen      | kill | in | out      |
+  | B1 (1)–(2) | {(1) T1} | ∅    | ∅  | {(1) T1} |
+  Live variables (dead code elimination, loop optimization)
+  | Block      | use | def  | in  | out |
+  | B1 (1)–(2) | {n} | {T1} | {n} | ∅   |
+  Available expressions (common subexpression elimination)
+  | Block      | e_gen   | e_kill | in | out     |
+  | B1 (1)–(2) | {n * n} | ∅      | ∅  | {n * n} |
+  Available copies (copy propagation)
+  | Block      | c_gen | c_kill | in | out |
+  | B1 (1)–(2) | ∅     | ∅      | ∅  | ∅   |
+  Induction variables (strength reduction, induction variable elimination)
+    (no loops)
+Step 3: Transformations
+  (nothing to improve)
+Step 4: Result
+      T1 = n * n
+      return T1
+  | Measure        | Before | After | Saved |
+  | TAC statements |   2    |   2   |   0   |
+
+function add$ii(a, b):
+Step 1: Control flow analysis
+  As generated
+    Three-address code (numbered):
+      (1) T1 := a + b
+      (2) return T1
+    Leaders:
+      1.  T1 := a + b          → Leader 1
+      2.  return T1
+      Statement (1) is a leader by rule 1 (first statement).
+      Basic block 1 includes statements (1) and (2).
+    Flow graph:
+      B1: (1) T1 := a + b
+          (2) return T1
+      edges: none
+      graph: (a single block)
+    DAGs of the basic blocks:
+      B1 DAG:
+        n1   leaf  a
+        n2   leaf  b
+        n3   +     (n1, n2)        label: T1           [expression statement]
+Step 2: Data flow analysis
+  Data flow analysis determines the flow of scalar values along the flow graph; global optimizations use it to work across basic blocks.
+  The tables are for the code after the flow-of-control pass, in the optimizer's own blocks (a label also starts a block).
+  Reaching definitions (constant propagation, loop optimization)
+  Every variable also has an entry definition (its value when the function starts); those are not listed.
+  Declarations (alloc and default values) are listed only for arrays: a (declaration).
+  | Block      | gen      | kill | in | out      |
+  | B1 (1)–(2) | {(1) T1} | ∅    | ∅  | {(1) T1} |
+  Live variables (dead code elimination, loop optimization)
+  | Block      | use    | def  | in     | out |
+  | B1 (1)–(2) | {a, b} | {T1} | {a, b} | ∅   |
+  Available expressions (common subexpression elimination)
+  | Block      | e_gen   | e_kill | in | out     |
+  | B1 (1)–(2) | {a + b} | ∅      | ∅  | {a + b} |
+  Available copies (copy propagation)
+  | Block      | c_gen | c_kill | in | out |
+  | B1 (1)–(2) | ∅     | ∅      | ∅  | ∅   |
+  Induction variables (strength reduction, induction variable elimination)
+    (no loops)
+Step 3: Transformations
+  (nothing to improve)
+Step 4: Result
+      T1 = a + b
+      return T1
+  | Measure        | Before | After | Saved |
+  | TAC statements |   2    |   2   |   0   |
+
+function add$rr(a, b):
+Step 1: Control flow analysis
+  As generated
+    Three-address code (numbered):
+      (1) T1 := a + b
+      (2) return T1
+    Leaders:
+      1.  T1 := a + b          → Leader 1
+      2.  return T1
+      Statement (1) is a leader by rule 1 (first statement).
+      Basic block 1 includes statements (1) and (2).
+    Flow graph:
+      B1: (1) T1 := a + b
+          (2) return T1
+      edges: none
+      graph: (a single block)
+    DAGs of the basic blocks:
+      B1 DAG:
+        n1   leaf  a
+        n2   leaf  b
+        n3   +     (n1, n2)        label: T1           [expression statement]
+Step 2: Data flow analysis
+  Data flow analysis determines the flow of scalar values along the flow graph; global optimizations use it to work across basic blocks.
+  The tables are for the code after the flow-of-control pass, in the optimizer's own blocks (a label also starts a block).
+  Reaching definitions (constant propagation, loop optimization)
+  Every variable also has an entry definition (its value when the function starts); those are not listed.
+  Declarations (alloc and default values) are listed only for arrays: a (declaration).
+  | Block      | gen      | kill | in | out      |
+  | B1 (1)–(2) | {(1) T1} | ∅    | ∅  | {(1) T1} |
+  Live variables (dead code elimination, loop optimization)
+  | Block      | use    | def  | in     | out |
+  | B1 (1)–(2) | {a, b} | {T1} | {a, b} | ∅   |
+  Available expressions (common subexpression elimination)
+  | Block      | e_gen   | e_kill | in | out     |
+  | B1 (1)–(2) | {a + b} | ∅      | ∅  | {a + b} |
+  Available copies (copy propagation)
+  | Block      | c_gen | c_kill | in | out |
+  | B1 (1)–(2) | ∅     | ∅      | ∅  | ∅   |
+  Induction variables (strength reduction, induction variable elimination)
+    (no loops)
+Step 3: Transformations
+  (nothing to improve)
+Step 4: Result
+      T1 = a + b
+      return T1
+  | Measure        | Before | After | Saved |
+  | TAC statements |   2    |   2   |   0   |
+
+function fact(n):
+Step 1: Control flow analysis
+  As generated
+    Three-address code (numbered):
+      (1)  If n <= 1 goto (3)
+      (2)  goto (5)
+      (3)  return 1
+      (4)  goto (10)
+      (5)  T1 := n - 1
+      (6)  param T1
+      (7)  T2 = call fact, 1
+      (8)  T3 := n * T2
+      (9)  return T3
+      (10) return
+    Leaders:
+       1.  If n <= 1 goto (3)   → Leader 1
+       2.  goto (5)             → Leader 2
+       3.  return 1             → Leader 3
+       4.  goto (10)            → Leader 4
+       5.  T1 := n - 1          → Leader 5
+       6.  param T1
+       7.  T2 = call fact, 1
+       8.  T3 := n * T2
+       9.  return T3
+      10.  return               → Leader 6
+      Statement (1) is a leader by rule 1 (first statement).
+      Statement (2) is a leader by rule 3 (follows the jump in (1)).
+      Statement (3) is a leader by rules 2 and 3 (target of the jump in (1); follows the jump in (2)).
+      Statement (4) is a leader by rule 3 (follows the return in (3)).
+      Statement (5) is a leader by rules 2 and 3 (target of the jump in (2); follows the jump in (4)).
+      Statement (10) is a leader by rules 2 and 3 (target of the jump in (4); follows the return in (9)).
+      Basic block 1 includes statement (1).
+      Basic block 2 includes statement (2).
+      Basic block 3 includes statement (3).
+      Basic block 4 includes statement (4).
+      Basic block 5 includes statements (5)–(9).
+      Basic block 6 includes statement (10).
+    Flow graph:
+      B1: (1) If n <= 1 goto (3)
+      B2: (2) goto (5)
+      B3: (3) return 1
+      B4: (4) goto (10)
+      B5: (5) T1 := n - 1
+          (6) param T1
+          (7) T2 = call fact, 1
+          (8) T3 := n * T2
+          (9) return T3
+      B6: (10) return
+      edges: B1 → B2, B1 → B3, B2 → B5, B4 → B6
+      graph: B1 → {B2, B3}; B2 → B5; B4 → B6
+    DAGs of the basic blocks:
+      B5 DAG:
+        n1   leaf  n
+        n2   leaf  1
+        n3   -     (n1, n2)        label: T1           [expression statement]
+        n4   call fact ()              label: T2           [call]
+        n5   *     (n1, n4)        label: T3           [expression statement]
+  After flow-of-control optimization
+    Three-address code (numbered):
+      (1) If n > 1 goto (4)
+      (2) return 1
+      (3) goto (9)
+      (4) T1 := n - 1
+      (5) param T1
+      (6) T2 = call fact, 1
+      (7) T3 := n * T2
+      (8) return T3
+      (9) return
+    Leaders:
+      1.  If n > 1 goto (4)    → Leader 1
+      2.  return 1             → Leader 2
+      3.  goto (9)             → Leader 3
+      4.  T1 := n - 1          → Leader 4
+      5.  param T1
+      6.  T2 = call fact, 1
+      7.  T3 := n * T2
+      8.  return T3
+      9.  return               → Leader 5
+      Statement (1) is a leader by rule 1 (first statement).
+      Statement (2) is a leader by rule 3 (follows the jump in (1)).
+      Statement (3) is a leader by rule 3 (follows the return in (2)).
+      Statement (4) is a leader by rules 2 and 3 (target of the jump in (1); follows the jump in (3)).
+      Statement (9) is a leader by rules 2 and 3 (target of the jump in (3); follows the return in (8)).
+      Basic block 1 includes statement (1).
+      Basic block 2 includes statement (2).
+      Basic block 3 includes statement (3).
+      Basic block 4 includes statements (4)–(8).
+      Basic block 5 includes statement (9).
+    Flow graph:
+      B1: (1) If n > 1 goto (4)
+      B2: (2) return 1
+      B3: (3) goto (9)
+      B4: (4) T1 := n - 1
+          (5) param T1
+          (6) T2 = call fact, 1
+          (7) T3 := n * T2
+          (8) return T3
+      B5: (9) return
+      edges: B1 → B2, B1 → B4, B3 → B5
+      graph: B1 → {B2, B4}; B3 → B5
+    DAGs of the basic blocks:
+      B4 DAG:
+        n1   leaf  n
+        n2   leaf  1
+        n3   -     (n1, n2)        label: T1           [expression statement]
+        n4   call fact ()              label: T2           [call]
+        n5   *     (n1, n4)        label: T3           [expression statement]
+Step 2: Data flow analysis
+  Data flow analysis determines the flow of scalar values along the flow graph; global optimizations use it to work across basic blocks.
+  The tables are for the code after the flow-of-control pass, in the optimizer's own blocks (a label also starts a block).
+  Reaching definitions (constant propagation, loop optimization)
+  Every variable also has an entry definition (its value when the function starts); those are not listed.
+  Declarations (alloc and default values) are listed only for arrays: a (declaration).
+  | Block      | gen                      | kill | in | out                      |
+  | B1 (1)     | ∅                        | ∅    | ∅  | ∅                        |
+  | B2 (2)     | ∅                        | ∅    | ∅  | ∅                        |
+  | B3 (3)     | ∅                        | ∅    | ∅  | ∅                        |
+  | B4 (4)–(8) | {(4) T1, (6) T2, (7) T3} | ∅    | ∅  | {(4) T1, (6) T2, (7) T3} |
+  | B5 (9)     | ∅                        | ∅    | ∅  | ∅                        |
+  Live variables (dead code elimination, loop optimization)
+  | Block      | use | def          | in  | out |
+  | B1 (1)     | {n} | ∅            | {n} | {n} |
+  | B2 (2)     | ∅   | ∅            | ∅   | ∅   |
+  | B3 (3)     | ∅   | ∅            | ∅   | ∅   |
+  | B4 (4)–(8) | {n} | {T1, T2, T3} | {n} | ∅   |
+  | B5 (9)     | ∅   | ∅            | ∅   | ∅   |
+  Available expressions (common subexpression elimination)
+  | Block      | e_gen           | e_kill | in | out             |
+  | B1 (1)     | ∅               | ∅      | ∅  | ∅               |
+  | B2 (2)     | ∅               | ∅      | ∅  | ∅               |
+  | B3 (3)     | ∅               | ∅      | ∅  | ∅               |
+  | B4 (4)–(8) | {n * T2, n - 1} | ∅      | ∅  | {n * T2, n - 1} |
+  | B5 (9)     | ∅               | ∅      | ∅  | ∅               |
+  Available copies (copy propagation)
+  | Block      | c_gen | c_kill | in | out |
+  | B1 (1)     | ∅     | ∅      | ∅  | ∅   |
+  | B2 (2)     | ∅     | ∅      | ∅  | ∅   |
+  | B3 (3)     | ∅     | ∅      | ∅  | ∅   |
+  | B4 (4)–(8) | ∅     | ∅      | ∅  | ∅   |
+  | B5 (9)     | ∅     | ∅      | ∅  | ∅   |
+  Induction variables (strength reduction, induction variable elimination)
+    (no loops)
+Step 3: Transformations
+  Flow of control: jump over jump   [structure-preserving · machine independent · local · compiler level]
+  | Code before Optimization   | Code after Optimization |
+  | if n <= 1 goto L1; goto L2 | if n > 1 goto L2        |
+
+  Unreachable code elimination   [function-preserving · machine independent · global (control flow) · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | goto L3 (unreachable)    |                         |
+  | L3: (unreachable)        |                         |
+  | return (unreachable)     |                         |
+Step 4: Result
+      if n > 1 goto L2
+  L1:
+      return 1
+  L2:
+      T1 = n - 1
+      param T1
+      T2 = call fact, 1
+      T3 = n * T2
+      return T3
+  | Measure        | Before | After | Saved |
+  | TAC statements |   10   |   7   |   3   |
+
+function total(a):
+Step 1: Control flow analysis
+  As generated
+    Three-address code (numbered):
+      (1)  s := 0
+      (2)  T1 := size a
+      (3)  T2 := T1 - 1
+      (4)  i := 0
+      (5)  If i <= T2 goto (7)
+      (6)  goto (14)
+      (7)  boundscheck a, i
+      (8)  T3 := i * 4
+      (9)  T4 := a[T3]
+      (10) T5 := s + T4
+      (11) s := T5
+      (12) i := i + 1
+      (13) goto (5)
+      (14) return s
+    Leaders:
+       1.  s := 0               → Leader 1
+       2.  T1 := size a
+       3.  T2 := T1 - 1
+       4.  i := 0
+       5.  If i <= T2 goto (7)  → Leader 2
+       6.  goto (14)            → Leader 3
+       7.  boundscheck a, i     → Leader 4
+       8.  T3 := i * 4
+       9.  T4 := a[T3]
+      10.  T5 := s + T4
+      11.  s := T5
+      12.  i := i + 1
+      13.  goto (5)
+      14.  return s             → Leader 5
+      Statement (1) is a leader by rule 1 (first statement).
+      Statement (5) is a leader by rule 2 (target of the jump in (13)).
+      Statement (6) is a leader by rule 3 (follows the jump in (5)).
+      Statement (7) is a leader by rules 2 and 3 (target of the jump in (5); follows the jump in (6)).
+      Statement (14) is a leader by rules 2 and 3 (target of the jump in (6); follows the jump in (13)).
+      Basic block 1 includes statements (1)–(4).
+      Basic block 2 includes statement (5).
+      Basic block 3 includes statement (6).
+      Basic block 4 includes statements (7)–(13).
+      Basic block 5 includes statement (14).
+    Flow graph:
+      B1: (1) s := 0
+          (2) T1 := size a
+          (3) T2 := T1 - 1
+          (4) i := 0
+      B2: (5) If i <= T2 goto (7)
+      B3: (6) goto (14)
+      B4: (7) boundscheck a, i
+          (8) T3 := i * 4
+          (9) T4 := a[T3]
+          (10) T5 := s + T4
+          (11) s := T5
+          (12) i := i + 1
+          (13) goto (5)
+      B5: (14) return s
+      edges: B1 → B2, B2 → B3, B2 → B4, B3 → B5, B4 → B2 (back edge)
+      graph: B1 → B2 → {B3, B4}; B3 → B5; B4 → B2
+    DAGs of the basic blocks:
+      B1 DAG:
+        n1   leaf  0       label: s, i  [copy statement]
+        n2   leaf  a
+        n3   size  (n2)            label: T1           [unary expression]
+        n4   leaf  1
+        n5   -     (n3, n4)        label: T2           [expression statement]
+      B4 DAG:
+        n1   leaf  i₀
+        n2   leaf  4
+        n3   *     (n1, n2)        label: T3           [expression statement]
+        n4   leaf  a
+        n5   []    (n4, n3)        label: T4           [expression statement]
+        n6   leaf  s₀
+        n7   +     (n6, n5)        label: T5, s        [expression statement; copy statement adds s]
+        n8   leaf  1
+        n9   +     (n1, n8)        label: i            [expression statement]
+  After flow-of-control optimization
+    Three-address code (numbered):
+      (1)  s := 0
+      (2)  T1 := size a
+      (3)  T2 := T1 - 1
+      (4)  i := 0
+      (5)  If i > T2 goto (13)
+      (6)  boundscheck a, i
+      (7)  T3 := i * 4
+      (8)  T4 := a[T3]
+      (9)  T5 := s + T4
+      (10) s := T5
+      (11) i := i + 1
+      (12) goto (5)
+      (13) return s
+    Leaders:
+       1.  s := 0               → Leader 1
+       2.  T1 := size a
+       3.  T2 := T1 - 1
+       4.  i := 0
+       5.  If i > T2 goto (13)  → Leader 2
+       6.  boundscheck a, i     → Leader 3
+       7.  T3 := i * 4
+       8.  T4 := a[T3]
+       9.  T5 := s + T4
+      10.  s := T5
+      11.  i := i + 1
+      12.  goto (5)
+      13.  return s             → Leader 4
+      Statement (1) is a leader by rule 1 (first statement).
+      Statement (5) is a leader by rule 2 (target of the jump in (12)).
+      Statement (6) is a leader by rule 3 (follows the jump in (5)).
+      Statement (13) is a leader by rules 2 and 3 (target of the jump in (5); follows the jump in (12)).
+      Basic block 1 includes statements (1)–(4).
+      Basic block 2 includes statement (5).
+      Basic block 3 includes statements (6)–(12).
+      Basic block 4 includes statement (13).
+    Flow graph:
+      B1: (1) s := 0
+          (2) T1 := size a
+          (3) T2 := T1 - 1
+          (4) i := 0
+      B2: (5) If i > T2 goto (13)
+      B3: (6) boundscheck a, i
+          (7) T3 := i * 4
+          (8) T4 := a[T3]
+          (9) T5 := s + T4
+          (10) s := T5
+          (11) i := i + 1
+          (12) goto (5)
+      B4: (13) return s
+      edges: B1 → B2, B2 → B3, B2 → B4, B3 → B2 (back edge)
+      graph: B1 → B2 → {B3, B4}; B3 → B2
+    DAGs of the basic blocks:
+      B1 DAG:
+        n1   leaf  0       label: s, i  [copy statement]
+        n2   leaf  a
+        n3   size  (n2)            label: T1           [unary expression]
+        n4   leaf  1
+        n5   -     (n3, n4)        label: T2           [expression statement]
+      B3 DAG:
+        n1   leaf  i₀
+        n2   leaf  4
+        n3   *     (n1, n2)        label: T3           [expression statement]
+        n4   leaf  a
+        n5   []    (n4, n3)        label: T4           [expression statement]
+        n6   leaf  s₀
+        n7   +     (n6, n5)        label: T5, s        [expression statement; copy statement adds s]
+        n8   leaf  1
+        n9   +     (n1, n8)        label: i            [expression statement]
+Step 2: Data flow analysis
+  Data flow analysis determines the flow of scalar values along the flow graph; global optimizations use it to work across basic blocks.
+  The tables are for the code after the flow-of-control pass, in the optimizer's own blocks (a label also starts a block).
+  Reaching definitions (constant propagation, loop optimization)
+  Every variable also has an entry definition (its value when the function starts); those are not listed.
+  Declarations (alloc and default values) are listed only for arrays: a (declaration).
+  | Block       | gen                                      | kill             | in                                                     | out                                                      |
+  | B1 (1)–(4)  | {(1) s, (2) T1, (3) T2, (4) i}           | {(10) s, (11) i} | ∅                                                      | {(1) s, (2) T1, (3) T2, (4) i}                           |
+  | B2 (5)      | ∅                                        | ∅                | {(1) s, (2) T1, (3) T2, (4) i, (7) T3, (8) T4, (9) T5, | {(1) s, (2) T1, (3) T2, (4) i, (7) T3, (8) T4, (9) T5,   |
+  |             |                                          |                  |  (10) s, (11) i}                                       |  (10) s, (11) i}                                         |
+  | B3 (6)–(12) | {(7) T3, (8) T4, (9) T5, (10) s, (11) i} | {(1) s, (4) i}   | {(1) s, (2) T1, (3) T2, (4) i, (7) T3, (8) T4, (9) T5, | {(2) T1, (3) T2, (7) T3, (8) T4, (9) T5, (10) s, (11) i} |
+  |             |                                          |                  |  (10) s, (11) i}                                       |                                                          |
+  | B4 (13)     | ∅                                        | ∅                | {(1) s, (2) T1, (3) T2, (4) i, (7) T3, (8) T4, (9) T5, | {(1) s, (2) T1, (3) T2, (4) i, (7) T3, (8) T4, (9) T5,   |
+  |             |                                          |                  |  (10) s, (11) i}                                       |  (10) s, (11) i}                                         |
+  Live variables (dead code elimination, loop optimization)
+  | Block       | use       | def             | in            | out           |
+  | B1 (1)–(4)  | {a}       | {T1, T2, i, s}  | {a}           | {T2, a, i, s} |
+  | B2 (5)      | {T2, i}   | ∅               | {T2, a, i, s} | {T2, a, i, s} |
+  | B3 (6)–(12) | {a, i, s} | {T3, T4, T5, s} | {T2, a, i, s} | {T2, a, i, s} |
+  | B4 (13)     | {s}       | ∅               | {s}           | ∅             |
+  Available expressions (common subexpression elimination)
+  | Block       | e_gen    | e_kill                 | in       | out      |
+  | B1 (1)–(4)  | {T1 - 1} | {i * 4, i + 1, s + T4} | ∅        | {T1 - 1} |
+  | B2 (5)      | ∅        | ∅                      | {T1 - 1} | {T1 - 1} |
+  | B3 (6)–(12) | ∅        | {i * 4, i + 1, s + T4} | {T1 - 1} | {T1 - 1} |
+  | B4 (13)     | ∅        | ∅                      | {T1 - 1} | {T1 - 1} |
+  Available copies (copy propagation)
+  | Block       | c_gen    | c_kill   | in | out      |
+  | B1 (1)–(4)  | ∅        | {s = T5} | ∅  | ∅        |
+  | B2 (5)      | ∅        | ∅        | ∅  | ∅        |
+  | B3 (6)–(12) | {s = T5} | ∅        | ∅  | {s = T5} |
+  | B4 (13)     | ∅        | ∅        | ∅  | ∅        |
+  Induction variables (strength reduction, induction variable elimination)
+  Loop B2, B3 (header B2):
+  | Variable | Kind    | Form       | Step |
+  | i        | basic   | i = i + 1  | +1   |
+  | T3       | derived | T3 = i * 4 | +4   |
+Step 3: Transformations
+  Flow of control: jump over jump   [structure-preserving · machine independent · local · compiler level]
+  | Code before Optimization    | Code after Optimization |
+  | if i <= T2 goto L2; goto L4 | if i > T2 goto L4       |
+
+  Dead code elimination (applied in rounds 1 and 2)   [function-preserving · machine independent · global (data flow) · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | alloc s : int            |                         |
+  | alloc i : int            |                         |
+  | T3 := T6                 |                         |
+
+  Strength reduction (induction variables)   [loop optimization · machine dependent · loop · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | T3 := i * 4              | T3 := T6                |
+    loop with header B2 (L1): new preheader L5 before it
+    T6 = i * 4 is computed in the preheader L5, and T6 = T6 + 4 follows each change of i
+    Instead of performing multiplication (T3 = i * 4), the optimized code uses addition (T6 = T6 + 4), which is faster.
+
+  Constant propagation   [function-preserving · machine independent · global (data flow) · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | T6 := i * 4              | T6 := 0 * 4             |
+
+  Copy propagation   [function-preserving · machine independent · global (data flow) · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | T4 := a[T3]              | T4 := a[T6]             |
+
+  Common subexpression elimination (local, DAG)   [function-preserving · machine independent · local · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | T6 := 0 * 4              | T6 := 0                 |
+Step 4: Result
+      s = 0
+      T1 = size a
+      T2 = T1 - 1
+      i = 0
+  L5:
+      T6 = 0
+  L1:
+      if i > T2 goto L4
+  L2:
+      boundscheck a, i
+      T4 = a[T6]
+      T5 = s + T4
+      s = T5
+  L3:
+      i = i + 1
+      T6 = T6 + 4
+      goto L1
+  L4:
+      return s
+  | Measure        | Before | After | Saved |
+  | TAC statements |   16   |   14  |   2   |
+
+function greet(who):
+Step 1: Control flow analysis
+  As generated
+    Three-address code (numbered):
+      (1) If who == '' goto (3)
+      (2) goto (4)
+      (3) return
+      (4) T1 := 'hello, ' + who
+      (5) param T1
+      (6) call print, 1
+      (7) call println, 0
+      (8) return
+    Leaders:
+      1.  If who == '' goto (3) → Leader 1
+      2.  goto (4)              → Leader 2
+      3.  return                → Leader 3
+      4.  T1 := 'hello, ' + who → Leader 4
+      5.  param T1
+      6.  call print, 1
+      7.  call println, 0
+      8.  return
+      Statement (1) is a leader by rule 1 (first statement).
+      Statement (2) is a leader by rule 3 (follows the jump in (1)).
+      Statement (3) is a leader by rules 2 and 3 (target of the jump in (1); follows the jump in (2)).
+      Statement (4) is a leader by rules 2 and 3 (target of the jump in (2); follows the return in (3)).
+      Basic block 1 includes statement (1).
+      Basic block 2 includes statement (2).
+      Basic block 3 includes statement (3).
+      Basic block 4 includes statements (4)–(8).
+    Flow graph:
+      B1: (1) If who == '' goto (3)
+      B2: (2) goto (4)
+      B3: (3) return
+      B4: (4) T1 := 'hello, ' + who
+          (5) param T1
+          (6) call print, 1
+          (7) call println, 0
+          (8) return
+      edges: B1 → B2, B1 → B3, B2 → B4
+      graph: B1 → {B2, B3}; B2 → B4
+    DAGs of the basic blocks:
+      B4 DAG:
+        n1   leaf  'hello, '
+        n2   leaf  who
+        n3   +     (n1, n2)        label: T1           [expression statement]
+  After flow-of-control optimization
+    Three-address code (numbered):
+      (1) If who != '' goto (3)
+      (2) return
+      (3) T1 := 'hello, ' + who
+      (4) param T1
+      (5) call print, 1
+      (6) call println, 0
+      (7) return
+    Leaders:
+      1.  If who != '' goto (3) → Leader 1
+      2.  return                → Leader 2
+      3.  T1 := 'hello, ' + who → Leader 3
+      4.  param T1
+      5.  call print, 1
+      6.  call println, 0
+      7.  return
+      Statement (1) is a leader by rule 1 (first statement).
+      Statement (2) is a leader by rule 3 (follows the jump in (1)).
+      Statement (3) is a leader by rules 2 and 3 (target of the jump in (1); follows the return in (2)).
+      Basic block 1 includes statement (1).
+      Basic block 2 includes statement (2).
+      Basic block 3 includes statements (3)–(7).
+    Flow graph:
+      B1: (1) If who != '' goto (3)
+      B2: (2) return
+      B3: (3) T1 := 'hello, ' + who
+          (4) param T1
+          (5) call print, 1
+          (6) call println, 0
+          (7) return
+      edges: B1 → B2, B1 → B3
+      graph: B1 → {B2, B3}
+    DAGs of the basic blocks:
+      B3 DAG:
+        n1   leaf  'hello, '
+        n2   leaf  who
+        n3   +     (n1, n2)        label: T1           [expression statement]
+Step 2: Data flow analysis
+  Data flow analysis determines the flow of scalar values along the flow graph; global optimizations use it to work across basic blocks.
+  The tables are for the code after the flow-of-control pass, in the optimizer's own blocks (a label also starts a block).
+  Reaching definitions (constant propagation, loop optimization)
+  Every variable also has an entry definition (its value when the function starts); those are not listed.
+  Declarations (alloc and default values) are listed only for arrays: a (declaration).
+  | Block      | gen      | kill | in | out      |
+  | B1 (1)     | ∅        | ∅    | ∅  | ∅        |
+  | B2 (2)     | ∅        | ∅    | ∅  | ∅        |
+  | B3 (3)–(7) | {(3) T1} | ∅    | ∅  | {(3) T1} |
+  Live variables (dead code elimination, loop optimization)
+  | Block      | use   | def  | in    | out   |
+  | B1 (1)     | {who} | ∅    | {who} | {who} |
+  | B2 (2)     | ∅     | ∅    | ∅     | ∅     |
+  | B3 (3)–(7) | {who} | {T1} | {who} | ∅     |
+  Available expressions (common subexpression elimination)
+  | Block      | e_gen             | e_kill | in | out               |
+  | B1 (1)     | ∅                 | ∅      | ∅  | ∅                 |
+  | B2 (2)     | ∅                 | ∅      | ∅  | ∅                 |
+  | B3 (3)–(7) | {'hello, ' + who} | ∅      | ∅  | {'hello, ' + who} |
+  Available copies (copy propagation)
+  | Block      | c_gen | c_kill | in | out |
+  | B1 (1)     | ∅     | ∅      | ∅  | ∅   |
+  | B2 (2)     | ∅     | ∅      | ∅  | ∅   |
+  | B3 (3)–(7) | ∅     | ∅      | ∅  | ∅   |
+  Induction variables (strength reduction, induction variable elimination)
+    (no loops)
+Step 3: Transformations
+  Flow of control: jump over jump   [structure-preserving · machine independent · local · compiler level]
+  | Code before Optimization      | Code after Optimization |
+  | if who == '' goto L1; goto L2 | if who != '' goto L2    |
+Step 4: Result
+      if who != '' goto L2
+  L1:
+      return
+  L2:
+      T1 = 'hello, ' + who
+      param T1
+      call print, 1
+      call println, 0
+      return
+  | Measure        | Before | After | Saved |
+  | TAC statements |   7    |   6   |   1   |
+
+function launch():
+Step 1: Control flow analysis
+  As generated
+    Three-address code (numbered):
+      (1)   age = call read_int, 0
+      (2)   If age < 0 goto (4)
+      (3)   goto (8)
+      (4)   param 'invalid age'
+      (5)   call print, 1
+      (6)   call println, 0
+      (7)   goto (22)
+      (8)   If age >= 18 goto (10)
+      (9)   goto (19)
+      (10)  If age <= 60 goto (12)
+      (11)  goto (19)
+      (12)  T1 := real(age)
+      (13)  param 'working age:'
+      (14)  call print, 1
+      (15)  param T1
+      (16)  call print, 1
+      (17)  call println, 0
+      (18)  goto (22)
+      (19)  param 'outside range'
+      (20)  call print, 1
+      (21)  call println, 0
+      (22)  T2 := age
+      (23)  goto (36)
+      (24)  param 'just adult'
+      (25)  call print, 1
+      (26)  call println, 0
+      (27)  goto (40)
+      (28)  param 'retiring'
+      (29)  call print, 1
+      (30)  call println, 0
+      (31)  goto (40)
+      (32)  param 'other'
+      (33)  call print, 1
+      (34)  call println, 0
+      (35)  goto (40)
+      (36)  If T2 == 18 goto (24)
+      (37)  If T2 == 19 goto (24)
+      (38)  If T2 == 60 goto (28)
+      (39)  goto (32)
+      (40)  grade := `B`
+      (41)  T3 := grade
+      (42)  goto (51)
+      (43)  param 'top'
+      (44)  call print, 1
+      (45)  call println, 0
+      (46)  goto (55)
+      (47)  param 'pass'
+      (48)  call print, 1
+      (49)  call println, 0
+      (50)  goto (55)
+      (51)  If T3 == `A` goto (43)
+      (52)  If T3 == `B` goto (47)
+      (53)  If T3 == `C` goto (47)
+      (54)  goto (55)
+      (55)  T4 := size nums
+      (56)  T5 := T4 - 1
+      (57)  i := 0
+      (58)  If i <= T5 goto (60)
+      (59)  goto (70)
+      (60)  boundscheck nums, i
+      (61)  T6 := i * 4
+      (62)  T7 := nums[T6]
+      (63)  param T7
+      (64)  T8 = call square, 1
+      (65)  param T8
+      (66)  call print, 1
+      (67)  call println, 0
+      (68)  i := i + 1
+      (69)  goto (58)
+      (70)  i.2 := 10
+      (71)  If i.2 >= 0 goto (73)
+      (72)  goto (81)
+      (73)  If i.2 == 4 goto (75)
+      (74)  goto (76)
+      (75)  goto (81)
+      (76)  param i.2
+      (77)  call print, 1
+      (78)  call println, 0
+      (79)  i.2 := i.2 + -2
+      (80)  goto (71)
+      (81)  T9 := 0
+      (82)  If T9 < 3 goto (84)
+      (83)  goto (88)
+      (84)  param 'crew'
+      (85)  call greet, 1
+      (86)  T9 := T9 + 1
+      (87)  goto (82)
+      (88)  x := 0
+      (89)  If x < limit goto (91)
+      (90)  goto (102)
+      (91)  T10 := x + 1
+      (92)  x := T10
+      (93)  If x == 3 goto (95)
+      (94)  goto (96)
+      (95)  goto (89)
+      (96)  param 'x is'
+      (97)  call print, 1
+      (98)  param x
+      (99)  call print, 1
+      (100) call println, 0
+      (101) goto (89)
+      (102) T11 := x - 1
+      (103) x := T11
+      (104) If x > 0 goto (102)
+      (105) goto (106)
+      (106) boundscheck nums, 0
+      (107) T12 := 0 * 4
+      (108) boundscheck nums, 2
+      (109) T13 := 2 * 4
+      (110) T14 := nums[T12]
+      (111) T15 := nums[T13]
+      (112) nums[T12] := T15
+      (113) nums[T13] := T14
+      (114) If x > 0 goto (117)
+      (115) goto (116)
+      (116) goto (119)
+      (117) T16 := off
+      (118) goto (120)
+      (119) T16 := on
+      (120) done := T16
+      (121) param nums
+      (122) T17 = call total, 1
+      (123) param 5
+      (124) T18 = call fact, 1
+      (125) param 'sum'
+      (126) call print, 1
+      (127) param T17
+      (128) call print, 1
+      (129) param 'fact'
+      (130) call print, 1
+      (131) param T18
+      (132) call print, 1
+      (133) param done
+      (134) call print, 1
+      (135) call println, 0
+      (136) param 2
+      (137) param 3
+      (138) T19 = call add$ii, 2
+      (139) T20 := real(1)
+      (140) param 2.5
+      (141) param T20
+      (142) T21 = call add$rr, 2
+      (143) param T19
+      (144) call print, 1
+      (145) param T21
+      (146) call print, 1
+      (147) call println, 0
+      (148) return 0
+    Leaders:
+        1.  age = call read_int, 0 → Leader 1
+        2.  If age < 0 goto (4)
+        3.  goto (8)               → Leader 2
+        4.  param 'invalid age'    → Leader 3
+        5.  call print, 1
+        6.  call println, 0
+        7.  goto (22)
+        8.  If age >= 18 goto (10) → Leader 4
+        9.  goto (19)              → Leader 5
+       10.  If age <= 60 goto (12) → Leader 6
+       11.  goto (19)              → Leader 7
+       12.  T1 := real(age)        → Leader 8
+       13.  param 'working age:'
+       14.  call print, 1
+       15.  param T1
+       16.  call print, 1
+       17.  call println, 0
+       18.  goto (22)
+       19.  param 'outside range'  → Leader 9
+       20.  call print, 1
+       21.  call println, 0
+       22.  T2 := age              → Leader 10
+       23.  goto (36)
+       24.  param 'just adult'     → Leader 11
+       25.  call print, 1
+       26.  call println, 0
+       27.  goto (40)
+       28.  param 'retiring'       → Leader 12
+       29.  call print, 1
+       30.  call println, 0
+       31.  goto (40)
+       32.  param 'other'          → Leader 13
+       33.  call print, 1
+       34.  call println, 0
+       35.  goto (40)
+       36.  If T2 == 18 goto (24)  → Leader 14
+       37.  If T2 == 19 goto (24)  → Leader 15
+       38.  If T2 == 60 goto (28)  → Leader 16
+       39.  goto (32)              → Leader 17
+       40.  grade := `B`           → Leader 18
+       41.  T3 := grade
+       42.  goto (51)
+       43.  param 'top'            → Leader 19
+       44.  call print, 1
+       45.  call println, 0
+       46.  goto (55)
+       47.  param 'pass'           → Leader 20
+       48.  call print, 1
+       49.  call println, 0
+       50.  goto (55)
+       51.  If T3 == `A` goto (43) → Leader 21
+       52.  If T3 == `B` goto (47) → Leader 22
+       53.  If T3 == `C` goto (47) → Leader 23
+       54.  goto (55)              → Leader 24
+       55.  T4 := size nums        → Leader 25
+       56.  T5 := T4 - 1
+       57.  i := 0
+       58.  If i <= T5 goto (60)   → Leader 26
+       59.  goto (70)              → Leader 27
+       60.  boundscheck nums, i    → Leader 28
+       61.  T6 := i * 4
+       62.  T7 := nums[T6]
+       63.  param T7
+       64.  T8 = call square, 1
+       65.  param T8
+       66.  call print, 1
+       67.  call println, 0
+       68.  i := i + 1
+       69.  goto (58)
+       70.  i.2 := 10              → Leader 29
+       71.  If i.2 >= 0 goto (73)  → Leader 30
+       72.  goto (81)              → Leader 31
+       73.  If i.2 == 4 goto (75)  → Leader 32
+       74.  goto (76)              → Leader 33
+       75.  goto (81)              → Leader 34
+       76.  param i.2              → Leader 35
+       77.  call print, 1
+       78.  call println, 0
+       79.  i.2 := i.2 + -2
+       80.  goto (71)
+       81.  T9 := 0                → Leader 36
+       82.  If T9 < 3 goto (84)    → Leader 37
+       83.  goto (88)              → Leader 38
+       84.  param 'crew'           → Leader 39
+       85.  call greet, 1
+       86.  T9 := T9 + 1
+       87.  goto (82)
+       88.  x := 0                 → Leader 40
+       89.  If x < limit goto (91) → Leader 41
+       90.  goto (102)             → Leader 42
+       91.  T10 := x + 1           → Leader 43
+       92.  x := T10
+       93.  If x == 3 goto (95)
+       94.  goto (96)              → Leader 44
+       95.  goto (89)              → Leader 45
+       96.  param 'x is'           → Leader 46
+       97.  call print, 1
+       98.  param x
+       99.  call print, 1
+      100.  call println, 0
+      101.  goto (89)
+      102.  T11 := x - 1           → Leader 47
+      103.  x := T11
+      104.  If x > 0 goto (102)
+      105.  goto (106)             → Leader 48
+      106.  boundscheck nums, 0    → Leader 49
+      107.  T12 := 0 * 4
+      108.  boundscheck nums, 2
+      109.  T13 := 2 * 4
+      110.  T14 := nums[T12]
+      111.  T15 := nums[T13]
+      112.  nums[T12] := T15
+      113.  nums[T13] := T14
+      114.  If x > 0 goto (117)
+      115.  goto (116)             → Leader 50
+      116.  goto (119)             → Leader 51
+      117.  T16 := off             → Leader 52
+      118.  goto (120)
+      119.  T16 := on              → Leader 53
+      120.  done := T16            → Leader 54
+      121.  param nums
+      122.  T17 = call total, 1
+      123.  param 5
+      124.  T18 = call fact, 1
+      125.  param 'sum'
+      126.  call print, 1
+      127.  param T17
+      128.  call print, 1
+      129.  param 'fact'
+      130.  call print, 1
+      131.  param T18
+      132.  call print, 1
+      133.  param done
+      134.  call print, 1
+      135.  call println, 0
+      136.  param 2
+      137.  param 3
+      138.  T19 = call add$ii, 2
+      139.  T20 := real(1)
+      140.  param 2.5
+      141.  param T20
+      142.  T21 = call add$rr, 2
+      143.  param T19
+      144.  call print, 1
+      145.  param T21
+      146.  call print, 1
+      147.  call println, 0
+      148.  return 0
+      Statement (1) is a leader by rule 1 (first statement).
+      Statement (3) is a leader by rule 3 (follows the jump in (2)).
+      Statement (4) is a leader by rules 2 and 3 (target of the jump in (2); follows the jump in (3)).
+      Statement (8) is a leader by rules 2 and 3 (target of the jump in (3); follows the jump in (7)).
+      Statement (9) is a leader by rule 3 (follows the jump in (8)).
+      Statement (10) is a leader by rules 2 and 3 (target of the jump in (8); follows the jump in (9)).
+      Statement (11) is a leader by rule 3 (follows the jump in (10)).
+      Statement (12) is a leader by rules 2 and 3 (target of the jump in (10); follows the jump in (11)).
+      Statement (19) is a leader by rules 2 and 3 (target of the jumps in (9) and (11); follows the jump in (18)).
+      Statement (22) is a leader by rule 2 (target of the jumps in (7) and (18)).
+      Statement (24) is a leader by rules 2 and 3 (target of the jumps in (36) and (37); follows the jump in (23)).
+      Statement (28) is a leader by rules 2 and 3 (target of the jump in (38); follows the jump in (27)).
+      Statement (32) is a leader by rules 2 and 3 (target of the jump in (39); follows the jump in (31)).
+      Statement (36) is a leader by rules 2 and 3 (target of the jump in (23); follows the jump in (35)).
+      Statement (37) is a leader by rule 3 (follows the jump in (36)).
+      Statement (38) is a leader by rule 3 (follows the jump in (37)).
+      Statement (39) is a leader by rule 3 (follows the jump in (38)).
+      Statement (40) is a leader by rules 2 and 3 (target of the jumps in (27), (31) and (35); follows the jump in (39)).
+      Statement (43) is a leader by rules 2 and 3 (target of the jump in (51); follows the jump in (42)).
+      Statement (47) is a leader by rules 2 and 3 (target of the jumps in (52) and (53); follows the jump in (46)).
+      Statement (51) is a leader by rules 2 and 3 (target of the jump in (42); follows the jump in (50)).
+      Statement (52) is a leader by rule 3 (follows the jump in (51)).
+      Statement (53) is a leader by rule 3 (follows the jump in (52)).
+      Statement (54) is a leader by rule 3 (follows the jump in (53)).
+      Statement (55) is a leader by rules 2 and 3 (target of the jumps in (46), (50) and (54); follows the jump in (54)).
+      Statement (58) is a leader by rule 2 (target of the jump in (69)).
+      Statement (59) is a leader by rule 3 (follows the jump in (58)).
+      Statement (60) is a leader by rules 2 and 3 (target of the jump in (58); follows the jump in (59)).
+      Statement (70) is a leader by rules 2 and 3 (target of the jump in (59); follows the jump in (69)).
+      Statement (71) is a leader by rule 2 (target of the jump in (80)).
+      Statement (72) is a leader by rule 3 (follows the jump in (71)).
+      Statement (73) is a leader by rules 2 and 3 (target of the jump in (71); follows the jump in (72)).
+      Statement (74) is a leader by rule 3 (follows the jump in (73)).
+      Statement (75) is a leader by rules 2 and 3 (target of the jump in (73); follows the jump in (74)).
+      Statement (76) is a leader by rules 2 and 3 (target of the jump in (74); follows the jump in (75)).
+      Statement (81) is a leader by rules 2 and 3 (target of the jumps in (72) and (75); follows the jump in (80)).
+      Statement (82) is a leader by rule 2 (target of the jump in (87)).
+      Statement (83) is a leader by rule 3 (follows the jump in (82)).
+      Statement (84) is a leader by rules 2 and 3 (target of the jump in (82); follows the jump in (83)).
+      Statement (88) is a leader by rules 2 and 3 (target of the jump in (83); follows the jump in (87)).
+      Statement (89) is a leader by rule 2 (target of the jumps in (95) and (101)).
+      Statement (90) is a leader by rule 3 (follows the jump in (89)).
+      Statement (91) is a leader by rules 2 and 3 (target of the jump in (89); follows the jump in (90)).
+      Statement (94) is a leader by rule 3 (follows the jump in (93)).
+      Statement (95) is a leader by rules 2 and 3 (target of the jump in (93); follows the jump in (94)).
+      Statement (96) is a leader by rules 2 and 3 (target of the jump in (94); follows the jump in (95)).
+      Statement (102) is a leader by rules 2 and 3 (target of the jumps in (90) and (104); follows the jump in (101)).
+      Statement (105) is a leader by rule 3 (follows the jump in (104)).
+      Statement (106) is a leader by rules 2 and 3 (target of the jump in (105); follows the jump in (105)).
+      Statement (115) is a leader by rule 3 (follows the jump in (114)).
+      Statement (116) is a leader by rules 2 and 3 (target of the jump in (115); follows the jump in (115)).
+      Statement (117) is a leader by rules 2 and 3 (target of the jump in (114); follows the jump in (116)).
+      Statement (119) is a leader by rules 2 and 3 (target of the jump in (116); follows the jump in (118)).
+      Statement (120) is a leader by rule 2 (target of the jump in (118)).
+      Basic block 1 includes statements (1) and (2).
+      Basic block 2 includes statement (3).
+      Basic block 3 includes statements (4)–(7).
+      Basic block 4 includes statement (8).
+      Basic block 5 includes statement (9).
+      Basic block 6 includes statement (10).
+      Basic block 7 includes statement (11).
+      Basic block 8 includes statements (12)–(18).
+      Basic block 9 includes statements (19)–(21).
+      Basic block 10 includes statements (22) and (23).
+      Basic block 11 includes statements (24)–(27).
+      Basic block 12 includes statements (28)–(31).
+      Basic block 13 includes statements (32)–(35).
+      Basic block 14 includes statement (36).
+      Basic block 15 includes statement (37).
+      Basic block 16 includes statement (38).
+      Basic block 17 includes statement (39).
+      Basic block 18 includes statements (40)–(42).
+      Basic block 19 includes statements (43)–(46).
+      Basic block 20 includes statements (47)–(50).
+      Basic block 21 includes statement (51).
+      Basic block 22 includes statement (52).
+      Basic block 23 includes statement (53).
+      Basic block 24 includes statement (54).
+      Basic block 25 includes statements (55)–(57).
+      Basic block 26 includes statement (58).
+      Basic block 27 includes statement (59).
+      Basic block 28 includes statements (60)–(69).
+      Basic block 29 includes statement (70).
+      Basic block 30 includes statement (71).
+      Basic block 31 includes statement (72).
+      Basic block 32 includes statement (73).
+      Basic block 33 includes statement (74).
+      Basic block 34 includes statement (75).
+      Basic block 35 includes statements (76)–(80).
+      Basic block 36 includes statement (81).
+      Basic block 37 includes statement (82).
+      Basic block 38 includes statement (83).
+      Basic block 39 includes statements (84)–(87).
+      Basic block 40 includes statement (88).
+      Basic block 41 includes statement (89).
+      Basic block 42 includes statement (90).
+      Basic block 43 includes statements (91)–(93).
+      Basic block 44 includes statement (94).
+      Basic block 45 includes statement (95).
+      Basic block 46 includes statements (96)–(101).
+      Basic block 47 includes statements (102)–(104).
+      Basic block 48 includes statement (105).
+      Basic block 49 includes statements (106)–(114).
+      Basic block 50 includes statement (115).
+      Basic block 51 includes statement (116).
+      Basic block 52 includes statements (117) and (118).
+      Basic block 53 includes statement (119).
+      Basic block 54 includes statements (120)–(148).
+    Flow graph:
+      B1: (1) age = call read_int, 0
+          (2) If age < 0 goto (4)
+      B2: (3) goto (8)
+      B3: (4) param 'invalid age'
+          (5) call print, 1
+          (6) call println, 0
+          (7) goto (22)
+      B4: (8) If age >= 18 goto (10)
+      B5: (9) goto (19)
+      B6: (10) If age <= 60 goto (12)
+      B7: (11) goto (19)
+      B8: (12) T1 := real(age)
+          (13) param 'working age:'
+          (14) call print, 1
+          (15) param T1
+          (16) call print, 1
+          (17) call println, 0
+          (18) goto (22)
+      B9: (19) param 'outside range'
+          (20) call print, 1
+          (21) call println, 0
+      B10: (22) T2 := age
+           (23) goto (36)
+      B11: (24) param 'just adult'
+           (25) call print, 1
+           (26) call println, 0
+           (27) goto (40)
+      B12: (28) param 'retiring'
+           (29) call print, 1
+           (30) call println, 0
+           (31) goto (40)
+      B13: (32) param 'other'
+           (33) call print, 1
+           (34) call println, 0
+           (35) goto (40)
+      B14: (36) If T2 == 18 goto (24)
+      B15: (37) If T2 == 19 goto (24)
+      B16: (38) If T2 == 60 goto (28)
+      B17: (39) goto (32)
+      B18: (40) grade := `B`
+           (41) T3 := grade
+           (42) goto (51)
+      B19: (43) param 'top'
+           (44) call print, 1
+           (45) call println, 0
+           (46) goto (55)
+      B20: (47) param 'pass'
+           (48) call print, 1
+           (49) call println, 0
+           (50) goto (55)
+      B21: (51) If T3 == `A` goto (43)
+      B22: (52) If T3 == `B` goto (47)
+      B23: (53) If T3 == `C` goto (47)
+      B24: (54) goto (55)
+      B25: (55) T4 := size nums
+           (56) T5 := T4 - 1
+           (57) i := 0
+      B26: (58) If i <= T5 goto (60)
+      B27: (59) goto (70)
+      B28: (60) boundscheck nums, i
+           (61) T6 := i * 4
+           (62) T7 := nums[T6]
+           (63) param T7
+           (64) T8 = call square, 1
+           (65) param T8
+           (66) call print, 1
+           (67) call println, 0
+           (68) i := i + 1
+           (69) goto (58)
+      B29: (70) i.2 := 10
+      B30: (71) If i.2 >= 0 goto (73)
+      B31: (72) goto (81)
+      B32: (73) If i.2 == 4 goto (75)
+      B33: (74) goto (76)
+      B34: (75) goto (81)
+      B35: (76) param i.2
+           (77) call print, 1
+           (78) call println, 0
+           (79) i.2 := i.2 + -2
+           (80) goto (71)
+      B36: (81) T9 := 0
+      B37: (82) If T9 < 3 goto (84)
+      B38: (83) goto (88)
+      B39: (84) param 'crew'
+           (85) call greet, 1
+           (86) T9 := T9 + 1
+           (87) goto (82)
+      B40: (88) x := 0
+      B41: (89) If x < limit goto (91)
+      B42: (90) goto (102)
+      B43: (91) T10 := x + 1
+           (92) x := T10
+           (93) If x == 3 goto (95)
+      B44: (94) goto (96)
+      B45: (95) goto (89)
+      B46: (96) param 'x is'
+           (97) call print, 1
+           (98) param x
+           (99) call print, 1
+           (100) call println, 0
+           (101) goto (89)
+      B47: (102) T11 := x - 1
+           (103) x := T11
+           (104) If x > 0 goto (102)
+      B48: (105) goto (106)
+      B49: (106) boundscheck nums, 0
+           (107) T12 := 0 * 4
+           (108) boundscheck nums, 2
+           (109) T13 := 2 * 4
+           (110) T14 := nums[T12]
+           (111) T15 := nums[T13]
+           (112) nums[T12] := T15
+           (113) nums[T13] := T14
+           (114) If x > 0 goto (117)
+      B50: (115) goto (116)
+      B51: (116) goto (119)
+      B52: (117) T16 := off
+           (118) goto (120)
+      B53: (119) T16 := on
+      B54: (120) done := T16
+           (121) param nums
+           (122) T17 = call total, 1
+           (123) param 5
+           (124) T18 = call fact, 1
+           (125) param 'sum'
+           (126) call print, 1
+           (127) param T17
+           (128) call print, 1
+           (129) param 'fact'
+           (130) call print, 1
+           (131) param T18
+           (132) call print, 1
+           (133) param done
+           (134) call print, 1
+           (135) call println, 0
+           (136) param 2
+           (137) param 3
+           (138) T19 = call add$ii, 2
+           (139) T20 := real(1)
+           (140) param 2.5
+           (141) param T20
+           (142) T21 = call add$rr, 2
+           (143) param T19
+           (144) call print, 1
+           (145) param T21
+           (146) call print, 1
+           (147) call println, 0
+           (148) return 0
+      edges: B1 → B2, B1 → B3, B2 → B4, B3 → B10, B4 → B5, B4 → B6, B5 → B9, B6 → B7, B6 → B8, B7 → B9, B8 → B10, B9 → B10, B10 → B14, B11 → B18, B12 → B18, B13 → B18, B14 → B15, B14 → B11, B15 → B16, B15 → B11, B16 → B17, B16 → B12, B17 → B13, B18 → B21, B19 → B25, B20 → B25, B21 → B22, B21 → B19, B22 → B23, B22 → B20, B23 → B24, B23 → B20, B24 → B25, B25 → B26, B26 → B27, B26 → B28, B27 → B29, B28 → B26 (back edge), B29 → B30, B30 → B31, B30 → B32, B31 → B36, B32 → B33, B32 → B34, B33 → B35, B34 → B36, B35 → B30 (back edge), B36 → B37, B37 → B38, B37 → B39, B38 → B40, B39 → B37 (back edge), B40 → B41, B41 → B42, B41 → B43, B42 → B47, B43 → B44, B43 → B45, B44 → B46, B45 → B41 (back edge), B46 → B41 (back edge), B47 → B48, B47 → B47 (back edge), B48 → B49, B49 → B50, B49 → B52, B50 → B51, B51 → B53, B52 → B54, B53 → B54
+      graph: B1 → {B2, B3}; B2 → B4; B3 → B10; B4 → {B5, B6}; B5 → B9; B6 → {B7, B8}; B7 → B9; B8 → B10; B9 → B10 → B14; B11 → B18; B12 → B18; B13 → B18; B14 → {B15, B11}; B15 → {B16, B11}; B16 → {B17, B12}; B17 → B13; B18 → B21; B19 → B25; B20 → B25; B21 → {B22, B19}; B22 → {B23, B20}; B23 → {B24, B20}; B24 → B25 → B26 → {B27, B28}; B27 → B29; B28 → B26; B29 → B30 → {B31, B32}; B31 → B36; B32 → {B33, B34}; B33 → B35; B34 → B36; B35 → B30; B36 → B37 → {B38, B39}; B38 → B40; B39 → B37; B40 → B41 → {B42, B43}; B42 → B47; B43 → {B44, B45}; B44 → B46; B45 → B41; B46 → B41; B47 → {B48, B47}; B48 → B49 → {B50, B52}; B50 → B51 → B53; B52 → B54; B53 → B54
+    DAGs of the basic blocks:
+      B1 DAG:
+        n1   read  ()              label: age          [call]
+        n2   leaf  0
+        n3   <     (n1, n2)        label: (4)          [conditional jump]
+      B3 DAG:
+      B8 DAG:
+        n1   leaf  age
+        n2   real() (n1)            label: T1           [unary expression]
+      B9 DAG:
+      B10 DAG:
+        n1   leaf  age     label: T2    [copy statement]
+      B11 DAG:
+      B12 DAG:
+      B13 DAG:
+      B18 DAG:
+        n1   leaf  `B`     label: grade, T3 [copy statement]
+      B19 DAG:
+      B20 DAG:
+      B25 DAG:
+        n1   leaf  nums
+        n2   size  (n1)            label: T4           [unary expression]
+        n3   leaf  1
+        n4   -     (n2, n3)        label: T5           [expression statement]
+        n5   leaf  0       label: i     [copy statement]
+      B28 DAG:
+        n1   leaf  i₀
+        n2   leaf  4
+        n3   *     (n1, n2)        label: T6           [expression statement]
+        n4   leaf  nums
+        n5   []    (n4, n3)        label: T7           [expression statement]
+        n6   call square ()              label: T8           [call]
+        n7   leaf  1
+        n8   +     (n1, n7)        label: i            [expression statement]
+      B35 DAG:
+        n1   leaf  i.2₀
+        n2   leaf  -2
+        n3   +     (n1, n2)        label: i.2          [expression statement]
+      B39 DAG:
+        n1   leaf  T9₀
+        n2   leaf  1
+        n3   +     (n1, n2)        label: T9           [expression statement]
+      B43 DAG:
+        n1   leaf  x₀
+        n2   leaf  1
+        n3   +     (n1, n2)        label: T10, x       [expression statement; copy statement adds x]
+        n4   leaf  3
+        n5   ==    (n3, n4)        label: (95)         [conditional jump]
+      B46 DAG:
+      B47 DAG:
+        n1   leaf  x₀
+        n2   leaf  1
+        n3   -     (n1, n2)        label: T11, x       [expression statement; copy statement adds x]
+        n4   leaf  0
+        n5   >     (n3, n4)        label: (102)        [conditional jump]
+      B49 DAG:
+        n1   leaf  0
+        n2   leaf  4
+        n3   *     (n1, n2)        label: T12          [expression statement]
+        n4   leaf  2
+        n5   *     (n4, n2)        label: T13          [expression statement]
+        n6   leaf  nums
+        n7   []    (n6, n3)        label: T14          [expression statement]
+        n8   []    (n6, n5)        label: T15          [expression statement]
+        n9   []=   (n6, n3, n8)    label: –            [expression statement]
+        n10  []=   (n6, n5, n7)    label: –            [expression statement]
+        n11  leaf  x
+        n12  >     (n11, n1)       label: (117)        [conditional jump]
+      B52 DAG:
+        n1   leaf  off     label: T16   [copy statement]
+      B54 DAG:
+        n1   leaf  T16     label: done  [copy statement]
+        n2   call total ()              label: T17          [call]
+        n3   call fact ()              label: T18          [call]
+        n4   call add$ii ()              label: T19          [call]
+        n5   leaf  1
+        n6   real() (n5)            label: T20          [unary expression]
+        n7   call add$rr ()              label: T21          [call]
+  After flow-of-control optimization
+    Three-address code (numbered):
+      (1)   age = call read_int, 0
+      (2)   If age >= 0 goto (7)
+      (3)   param 'invalid age'
+      (4)   call print, 1
+      (5)   call println, 0
+      (6)   goto (19)
+      (7)   If age < 18 goto (16)
+      (8)   If age > 60 goto (16)
+      (9)   T1 := real(age)
+      (10)  param 'working age:'
+      (11)  call print, 1
+      (12)  param T1
+      (13)  call print, 1
+      (14)  call println, 0
+      (15)  goto (19)
+      (16)  param 'outside range'
+      (17)  call print, 1
+      (18)  call println, 0
+      (19)  T2 := age
+      (20)  goto (33)
+      (21)  param 'just adult'
+      (22)  call print, 1
+      (23)  call println, 0
+      (24)  goto (37)
+      (25)  param 'retiring'
+      (26)  call print, 1
+      (27)  call println, 0
+      (28)  goto (37)
+      (29)  param 'other'
+      (30)  call print, 1
+      (31)  call println, 0
+      (32)  goto (37)
+      (33)  If T2 == 18 goto (21)
+      (34)  If T2 == 19 goto (21)
+      (35)  If T2 == 60 goto (25)
+      (36)  goto (29)
+      (37)  grade := `B`
+      (38)  T3 := grade
+      (39)  goto (48)
+      (40)  param 'top'
+      (41)  call print, 1
+      (42)  call println, 0
+      (43)  goto (52)
+      (44)  param 'pass'
+      (45)  call print, 1
+      (46)  call println, 0
+      (47)  goto (52)
+      (48)  If T3 == `A` goto (40)
+      (49)  If T3 == `B` goto (44)
+      (50)  If T3 == `C` goto (44)
+      (51)  goto (52)
+      (52)  T4 := size nums
+      (53)  T5 := T4 - 1
+      (54)  i := 0
+      (55)  If i > T5 goto (66)
+      (56)  boundscheck nums, i
+      (57)  T6 := i * 4
+      (58)  T7 := nums[T6]
+      (59)  param T7
+      (60)  T8 = call square, 1
+      (61)  param T8
+      (62)  call print, 1
+      (63)  call println, 0
+      (64)  i := i + 1
+      (65)  goto (55)
+      (66)  i.2 := 10
+      (67)  If i.2 < 0 goto (75)
+      (68)  If i.2 != 4 goto (70)
+      (69)  goto (75)
+      (70)  param i.2
+      (71)  call print, 1
+      (72)  call println, 0
+      (73)  i.2 := i.2 + -2
+      (74)  goto (67)
+      (75)  T9 := 0
+      (76)  If T9 >= 3 goto (81)
+      (77)  param 'crew'
+      (78)  call greet, 1
+      (79)  T9 := T9 + 1
+      (80)  goto (76)
+      (81)  x := 0
+      (82)  If x >= limit goto (93)
+      (83)  T10 := x + 1
+      (84)  x := T10
+      (85)  If x != 3 goto (87)
+      (86)  goto (82)
+      (87)  param 'x is'
+      (88)  call print, 1
+      (89)  param x
+      (90)  call print, 1
+      (91)  call println, 0
+      (92)  goto (82)
+      (93)  T11 := x - 1
+      (94)  x := T11
+      (95)  If x > 0 goto (93)
+      (96)  goto (97)
+      (97)  boundscheck nums, 0
+      (98)  T12 := 0 * 4
+      (99)  boundscheck nums, 2
+      (100) T13 := 2 * 4
+      (101) T14 := nums[T12]
+      (102) T15 := nums[T13]
+      (103) nums[T12] := T15
+      (104) nums[T13] := T14
+      (105) If x > 0 goto (108)
+      (106) goto (107)
+      (107) goto (110)
+      (108) T16 := off
+      (109) goto (111)
+      (110) T16 := on
+      (111) done := T16
+      (112) param nums
+      (113) T17 = call total, 1
+      (114) param 5
+      (115) T18 = call fact, 1
+      (116) param 'sum'
+      (117) call print, 1
+      (118) param T17
+      (119) call print, 1
+      (120) param 'fact'
+      (121) call print, 1
+      (122) param T18
+      (123) call print, 1
+      (124) param done
+      (125) call print, 1
+      (126) call println, 0
+      (127) param 2
+      (128) param 3
+      (129) T19 = call add$ii, 2
+      (130) T20 := real(1)
+      (131) param 2.5
+      (132) param T20
+      (133) T21 = call add$rr, 2
+      (134) param T19
+      (135) call print, 1
+      (136) param T21
+      (137) call print, 1
+      (138) call println, 0
+      (139) return 0
+    Leaders:
+        1.  age = call read_int, 0  → Leader 1
+        2.  If age >= 0 goto (7)
+        3.  param 'invalid age'     → Leader 2
+        4.  call print, 1
+        5.  call println, 0
+        6.  goto (19)
+        7.  If age < 18 goto (16)   → Leader 3
+        8.  If age > 60 goto (16)   → Leader 4
+        9.  T1 := real(age)         → Leader 5
+       10.  param 'working age:'
+       11.  call print, 1
+       12.  param T1
+       13.  call print, 1
+       14.  call println, 0
+       15.  goto (19)
+       16.  param 'outside range'   → Leader 6
+       17.  call print, 1
+       18.  call println, 0
+       19.  T2 := age               → Leader 7
+       20.  goto (33)
+       21.  param 'just adult'      → Leader 8
+       22.  call print, 1
+       23.  call println, 0
+       24.  goto (37)
+       25.  param 'retiring'        → Leader 9
+       26.  call print, 1
+       27.  call println, 0
+       28.  goto (37)
+       29.  param 'other'           → Leader 10
+       30.  call print, 1
+       31.  call println, 0
+       32.  goto (37)
+       33.  If T2 == 18 goto (21)   → Leader 11
+       34.  If T2 == 19 goto (21)   → Leader 12
+       35.  If T2 == 60 goto (25)   → Leader 13
+       36.  goto (29)               → Leader 14
+       37.  grade := `B`            → Leader 15
+       38.  T3 := grade
+       39.  goto (48)
+       40.  param 'top'             → Leader 16
+       41.  call print, 1
+       42.  call println, 0
+       43.  goto (52)
+       44.  param 'pass'            → Leader 17
+       45.  call print, 1
+       46.  call println, 0
+       47.  goto (52)
+       48.  If T3 == `A` goto (40)  → Leader 18
+       49.  If T3 == `B` goto (44)  → Leader 19
+       50.  If T3 == `C` goto (44)  → Leader 20
+       51.  goto (52)               → Leader 21
+       52.  T4 := size nums         → Leader 22
+       53.  T5 := T4 - 1
+       54.  i := 0
+       55.  If i > T5 goto (66)     → Leader 23
+       56.  boundscheck nums, i     → Leader 24
+       57.  T6 := i * 4
+       58.  T7 := nums[T6]
+       59.  param T7
+       60.  T8 = call square, 1
+       61.  param T8
+       62.  call print, 1
+       63.  call println, 0
+       64.  i := i + 1
+       65.  goto (55)
+       66.  i.2 := 10               → Leader 25
+       67.  If i.2 < 0 goto (75)    → Leader 26
+       68.  If i.2 != 4 goto (70)   → Leader 27
+       69.  goto (75)               → Leader 28
+       70.  param i.2               → Leader 29
+       71.  call print, 1
+       72.  call println, 0
+       73.  i.2 := i.2 + -2
+       74.  goto (67)
+       75.  T9 := 0                 → Leader 30
+       76.  If T9 >= 3 goto (81)    → Leader 31
+       77.  param 'crew'            → Leader 32
+       78.  call greet, 1
+       79.  T9 := T9 + 1
+       80.  goto (76)
+       81.  x := 0                  → Leader 33
+       82.  If x >= limit goto (93) → Leader 34
+       83.  T10 := x + 1            → Leader 35
+       84.  x := T10
+       85.  If x != 3 goto (87)
+       86.  goto (82)               → Leader 36
+       87.  param 'x is'            → Leader 37
+       88.  call print, 1
+       89.  param x
+       90.  call print, 1
+       91.  call println, 0
+       92.  goto (82)
+       93.  T11 := x - 1            → Leader 38
+       94.  x := T11
+       95.  If x > 0 goto (93)
+       96.  goto (97)               → Leader 39
+       97.  boundscheck nums, 0     → Leader 40
+       98.  T12 := 0 * 4
+       99.  boundscheck nums, 2
+      100.  T13 := 2 * 4
+      101.  T14 := nums[T12]
+      102.  T15 := nums[T13]
+      103.  nums[T12] := T15
+      104.  nums[T13] := T14
+      105.  If x > 0 goto (108)
+      106.  goto (107)              → Leader 41
+      107.  goto (110)              → Leader 42
+      108.  T16 := off              → Leader 43
+      109.  goto (111)
+      110.  T16 := on               → Leader 44
+      111.  done := T16             → Leader 45
+      112.  param nums
+      113.  T17 = call total, 1
+      114.  param 5
+      115.  T18 = call fact, 1
+      116.  param 'sum'
+      117.  call print, 1
+      118.  param T17
+      119.  call print, 1
+      120.  param 'fact'
+      121.  call print, 1
+      122.  param T18
+      123.  call print, 1
+      124.  param done
+      125.  call print, 1
+      126.  call println, 0
+      127.  param 2
+      128.  param 3
+      129.  T19 = call add$ii, 2
+      130.  T20 := real(1)
+      131.  param 2.5
+      132.  param T20
+      133.  T21 = call add$rr, 2
+      134.  param T19
+      135.  call print, 1
+      136.  param T21
+      137.  call print, 1
+      138.  call println, 0
+      139.  return 0
+      Statement (1) is a leader by rule 1 (first statement).
+      Statement (3) is a leader by rule 3 (follows the jump in (2)).
+      Statement (7) is a leader by rules 2 and 3 (target of the jump in (2); follows the jump in (6)).
+      Statement (8) is a leader by rule 3 (follows the jump in (7)).
+      Statement (9) is a leader by rule 3 (follows the jump in (8)).
+      Statement (16) is a leader by rules 2 and 3 (target of the jumps in (7) and (8); follows the jump in (15)).
+      Statement (19) is a leader by rule 2 (target of the jumps in (6) and (15)).
+      Statement (21) is a leader by rules 2 and 3 (target of the jumps in (33) and (34); follows the jump in (20)).
+      Statement (25) is a leader by rules 2 and 3 (target of the jump in (35); follows the jump in (24)).
+      Statement (29) is a leader by rules 2 and 3 (target of the jump in (36); follows the jump in (28)).
+      Statement (33) is a leader by rules 2 and 3 (target of the jump in (20); follows the jump in (32)).
+      Statement (34) is a leader by rule 3 (follows the jump in (33)).
+      Statement (35) is a leader by rule 3 (follows the jump in (34)).
+      Statement (36) is a leader by rule 3 (follows the jump in (35)).
+      Statement (37) is a leader by rules 2 and 3 (target of the jumps in (24), (28) and (32); follows the jump in (36)).
+      Statement (40) is a leader by rules 2 and 3 (target of the jump in (48); follows the jump in (39)).
+      Statement (44) is a leader by rules 2 and 3 (target of the jumps in (49) and (50); follows the jump in (43)).
+      Statement (48) is a leader by rules 2 and 3 (target of the jump in (39); follows the jump in (47)).
+      Statement (49) is a leader by rule 3 (follows the jump in (48)).
+      Statement (50) is a leader by rule 3 (follows the jump in (49)).
+      Statement (51) is a leader by rule 3 (follows the jump in (50)).
+      Statement (52) is a leader by rules 2 and 3 (target of the jumps in (43), (47) and (51); follows the jump in (51)).
+      Statement (55) is a leader by rule 2 (target of the jump in (65)).
+      Statement (56) is a leader by rule 3 (follows the jump in (55)).
+      Statement (66) is a leader by rules 2 and 3 (target of the jump in (55); follows the jump in (65)).
+      Statement (67) is a leader by rule 2 (target of the jump in (74)).
+      Statement (68) is a leader by rule 3 (follows the jump in (67)).
+      Statement (69) is a leader by rule 3 (follows the jump in (68)).
+      Statement (70) is a leader by rules 2 and 3 (target of the jump in (68); follows the jump in (69)).
+      Statement (75) is a leader by rules 2 and 3 (target of the jumps in (67) and (69); follows the jump in (74)).
+      Statement (76) is a leader by rule 2 (target of the jump in (80)).
+      Statement (77) is a leader by rule 3 (follows the jump in (76)).
+      Statement (81) is a leader by rules 2 and 3 (target of the jump in (76); follows the jump in (80)).
+      Statement (82) is a leader by rule 2 (target of the jumps in (86) and (92)).
+      Statement (83) is a leader by rule 3 (follows the jump in (82)).
+      Statement (86) is a leader by rule 3 (follows the jump in (85)).
+      Statement (87) is a leader by rules 2 and 3 (target of the jump in (85); follows the jump in (86)).
+      Statement (93) is a leader by rules 2 and 3 (target of the jumps in (82) and (95); follows the jump in (92)).
+      Statement (96) is a leader by rule 3 (follows the jump in (95)).
+      Statement (97) is a leader by rules 2 and 3 (target of the jump in (96); follows the jump in (96)).
+      Statement (106) is a leader by rule 3 (follows the jump in (105)).
+      Statement (107) is a leader by rules 2 and 3 (target of the jump in (106); follows the jump in (106)).
+      Statement (108) is a leader by rules 2 and 3 (target of the jump in (105); follows the jump in (107)).
+      Statement (110) is a leader by rules 2 and 3 (target of the jump in (107); follows the jump in (109)).
+      Statement (111) is a leader by rule 2 (target of the jump in (109)).
+      Basic block 1 includes statements (1) and (2).
+      Basic block 2 includes statements (3)–(6).
+      Basic block 3 includes statement (7).
+      Basic block 4 includes statement (8).
+      Basic block 5 includes statements (9)–(15).
+      Basic block 6 includes statements (16)–(18).
+      Basic block 7 includes statements (19) and (20).
+      Basic block 8 includes statements (21)–(24).
+      Basic block 9 includes statements (25)–(28).
+      Basic block 10 includes statements (29)–(32).
+      Basic block 11 includes statement (33).
+      Basic block 12 includes statement (34).
+      Basic block 13 includes statement (35).
+      Basic block 14 includes statement (36).
+      Basic block 15 includes statements (37)–(39).
+      Basic block 16 includes statements (40)–(43).
+      Basic block 17 includes statements (44)–(47).
+      Basic block 18 includes statement (48).
+      Basic block 19 includes statement (49).
+      Basic block 20 includes statement (50).
+      Basic block 21 includes statement (51).
+      Basic block 22 includes statements (52)–(54).
+      Basic block 23 includes statement (55).
+      Basic block 24 includes statements (56)–(65).
+      Basic block 25 includes statement (66).
+      Basic block 26 includes statement (67).
+      Basic block 27 includes statement (68).
+      Basic block 28 includes statement (69).
+      Basic block 29 includes statements (70)–(74).
+      Basic block 30 includes statement (75).
+      Basic block 31 includes statement (76).
+      Basic block 32 includes statements (77)–(80).
+      Basic block 33 includes statement (81).
+      Basic block 34 includes statement (82).
+      Basic block 35 includes statements (83)–(85).
+      Basic block 36 includes statement (86).
+      Basic block 37 includes statements (87)–(92).
+      Basic block 38 includes statements (93)–(95).
+      Basic block 39 includes statement (96).
+      Basic block 40 includes statements (97)–(105).
+      Basic block 41 includes statement (106).
+      Basic block 42 includes statement (107).
+      Basic block 43 includes statements (108) and (109).
+      Basic block 44 includes statement (110).
+      Basic block 45 includes statements (111)–(139).
+    Flow graph:
+      B1: (1) age = call read_int, 0
+          (2) If age >= 0 goto (7)
+      B2: (3) param 'invalid age'
+          (4) call print, 1
+          (5) call println, 0
+          (6) goto (19)
+      B3: (7) If age < 18 goto (16)
+      B4: (8) If age > 60 goto (16)
+      B5: (9) T1 := real(age)
+          (10) param 'working age:'
+          (11) call print, 1
+          (12) param T1
+          (13) call print, 1
+          (14) call println, 0
+          (15) goto (19)
+      B6: (16) param 'outside range'
+          (17) call print, 1
+          (18) call println, 0
+      B7: (19) T2 := age
+          (20) goto (33)
+      B8: (21) param 'just adult'
+          (22) call print, 1
+          (23) call println, 0
+          (24) goto (37)
+      B9: (25) param 'retiring'
+          (26) call print, 1
+          (27) call println, 0
+          (28) goto (37)
+      B10: (29) param 'other'
+           (30) call print, 1
+           (31) call println, 0
+           (32) goto (37)
+      B11: (33) If T2 == 18 goto (21)
+      B12: (34) If T2 == 19 goto (21)
+      B13: (35) If T2 == 60 goto (25)
+      B14: (36) goto (29)
+      B15: (37) grade := `B`
+           (38) T3 := grade
+           (39) goto (48)
+      B16: (40) param 'top'
+           (41) call print, 1
+           (42) call println, 0
+           (43) goto (52)
+      B17: (44) param 'pass'
+           (45) call print, 1
+           (46) call println, 0
+           (47) goto (52)
+      B18: (48) If T3 == `A` goto (40)
+      B19: (49) If T3 == `B` goto (44)
+      B20: (50) If T3 == `C` goto (44)
+      B21: (51) goto (52)
+      B22: (52) T4 := size nums
+           (53) T5 := T4 - 1
+           (54) i := 0
+      B23: (55) If i > T5 goto (66)
+      B24: (56) boundscheck nums, i
+           (57) T6 := i * 4
+           (58) T7 := nums[T6]
+           (59) param T7
+           (60) T8 = call square, 1
+           (61) param T8
+           (62) call print, 1
+           (63) call println, 0
+           (64) i := i + 1
+           (65) goto (55)
+      B25: (66) i.2 := 10
+      B26: (67) If i.2 < 0 goto (75)
+      B27: (68) If i.2 != 4 goto (70)
+      B28: (69) goto (75)
+      B29: (70) param i.2
+           (71) call print, 1
+           (72) call println, 0
+           (73) i.2 := i.2 + -2
+           (74) goto (67)
+      B30: (75) T9 := 0
+      B31: (76) If T9 >= 3 goto (81)
+      B32: (77) param 'crew'
+           (78) call greet, 1
+           (79) T9 := T9 + 1
+           (80) goto (76)
+      B33: (81) x := 0
+      B34: (82) If x >= limit goto (93)
+      B35: (83) T10 := x + 1
+           (84) x := T10
+           (85) If x != 3 goto (87)
+      B36: (86) goto (82)
+      B37: (87) param 'x is'
+           (88) call print, 1
+           (89) param x
+           (90) call print, 1
+           (91) call println, 0
+           (92) goto (82)
+      B38: (93) T11 := x - 1
+           (94) x := T11
+           (95) If x > 0 goto (93)
+      B39: (96) goto (97)
+      B40: (97) boundscheck nums, 0
+           (98) T12 := 0 * 4
+           (99) boundscheck nums, 2
+           (100) T13 := 2 * 4
+           (101) T14 := nums[T12]
+           (102) T15 := nums[T13]
+           (103) nums[T12] := T15
+           (104) nums[T13] := T14
+           (105) If x > 0 goto (108)
+      B41: (106) goto (107)
+      B42: (107) goto (110)
+      B43: (108) T16 := off
+           (109) goto (111)
+      B44: (110) T16 := on
+      B45: (111) done := T16
+           (112) param nums
+           (113) T17 = call total, 1
+           (114) param 5
+           (115) T18 = call fact, 1
+           (116) param 'sum'
+           (117) call print, 1
+           (118) param T17
+           (119) call print, 1
+           (120) param 'fact'
+           (121) call print, 1
+           (122) param T18
+           (123) call print, 1
+           (124) param done
+           (125) call print, 1
+           (126) call println, 0
+           (127) param 2
+           (128) param 3
+           (129) T19 = call add$ii, 2
+           (130) T20 := real(1)
+           (131) param 2.5
+           (132) param T20
+           (133) T21 = call add$rr, 2
+           (134) param T19
+           (135) call print, 1
+           (136) param T21
+           (137) call print, 1
+           (138) call println, 0
+           (139) return 0
+      edges: B1 → B2, B1 → B3, B2 → B7, B3 → B4, B3 → B6, B4 → B5, B4 → B6, B5 → B7, B6 → B7, B7 → B11, B8 → B15, B9 → B15, B10 → B15, B11 → B12, B11 → B8, B12 → B13, B12 → B8, B13 → B14, B13 → B9, B14 → B10, B15 → B18, B16 → B22, B17 → B22, B18 → B19, B18 → B16, B19 → B20, B19 → B17, B20 → B21, B20 → B17, B21 → B22, B22 → B23, B23 → B24, B23 → B25, B24 → B23 (back edge), B25 → B26, B26 → B27, B26 → B30, B27 → B28, B27 → B29, B28 → B30, B29 → B26 (back edge), B30 → B31, B31 → B32, B31 → B33, B32 → B31 (back edge), B33 → B34, B34 → B35, B34 → B38, B35 → B36, B35 → B37, B36 → B34 (back edge), B37 → B34 (back edge), B38 → B39, B38 → B38 (back edge), B39 → B40, B40 → B41, B40 → B43, B41 → B42, B42 → B44, B43 → B45, B44 → B45
+      graph: B1 → {B2, B3}; B2 → B7; B3 → {B4, B6}; B4 → {B5, B6}; B5 → B7; B6 → B7 → B11; B8 → B15; B9 → B15; B10 → B15; B11 → {B12, B8}; B12 → {B13, B8}; B13 → {B14, B9}; B14 → B10; B15 → B18; B16 → B22; B17 → B22; B18 → {B19, B16}; B19 → {B20, B17}; B20 → {B21, B17}; B21 → B22 → B23 → {B24, B25}; B24 → B23; B25 → B26 → {B27, B30}; B27 → {B28, B29}; B28 → B30; B29 → B26; B30 → B31 → {B32, B33}; B32 → B31; B33 → B34 → {B35, B38}; B35 → {B36, B37}; B36 → B34; B37 → B34; B38 → {B39, B38}; B39 → B40 → {B41, B43}; B41 → B42 → B44; B43 → B45; B44 → B45
+    DAGs of the basic blocks:
+      B1 DAG:
+        n1   read  ()              label: age          [call]
+        n2   leaf  0
+        n3   >=    (n1, n2)        label: (7)          [conditional jump]
+      B2 DAG:
+      B5 DAG:
+        n1   leaf  age
+        n2   real() (n1)            label: T1           [unary expression]
+      B6 DAG:
+      B7 DAG:
+        n1   leaf  age     label: T2    [copy statement]
+      B8 DAG:
+      B9 DAG:
+      B10 DAG:
+      B15 DAG:
+        n1   leaf  `B`     label: grade, T3 [copy statement]
+      B16 DAG:
+      B17 DAG:
+      B22 DAG:
+        n1   leaf  nums
+        n2   size  (n1)            label: T4           [unary expression]
+        n3   leaf  1
+        n4   -     (n2, n3)        label: T5           [expression statement]
+        n5   leaf  0       label: i     [copy statement]
+      B24 DAG:
+        n1   leaf  i₀
+        n2   leaf  4
+        n3   *     (n1, n2)        label: T6           [expression statement]
+        n4   leaf  nums
+        n5   []    (n4, n3)        label: T7           [expression statement]
+        n6   call square ()              label: T8           [call]
+        n7   leaf  1
+        n8   +     (n1, n7)        label: i            [expression statement]
+      B29 DAG:
+        n1   leaf  i.2₀
+        n2   leaf  -2
+        n3   +     (n1, n2)        label: i.2          [expression statement]
+      B32 DAG:
+        n1   leaf  T9₀
+        n2   leaf  1
+        n3   +     (n1, n2)        label: T9           [expression statement]
+      B35 DAG:
+        n1   leaf  x₀
+        n2   leaf  1
+        n3   +     (n1, n2)        label: T10, x       [expression statement; copy statement adds x]
+        n4   leaf  3
+        n5   !=    (n3, n4)        label: (87)         [conditional jump]
+      B37 DAG:
+      B38 DAG:
+        n1   leaf  x₀
+        n2   leaf  1
+        n3   -     (n1, n2)        label: T11, x       [expression statement; copy statement adds x]
+        n4   leaf  0
+        n5   >     (n3, n4)        label: (93)         [conditional jump]
+      B40 DAG:
+        n1   leaf  0
+        n2   leaf  4
+        n3   *     (n1, n2)        label: T12          [expression statement]
+        n4   leaf  2
+        n5   *     (n4, n2)        label: T13          [expression statement]
+        n6   leaf  nums
+        n7   []    (n6, n3)        label: T14          [expression statement]
+        n8   []    (n6, n5)        label: T15          [expression statement]
+        n9   []=   (n6, n3, n8)    label: –            [expression statement]
+        n10  []=   (n6, n5, n7)    label: –            [expression statement]
+        n11  leaf  x
+        n12  >     (n11, n1)       label: (108)        [conditional jump]
+      B43 DAG:
+        n1   leaf  off     label: T16   [copy statement]
+      B45 DAG:
+        n1   leaf  T16     label: done  [copy statement]
+        n2   call total ()              label: T17          [call]
+        n3   call fact ()              label: T18          [call]
+        n4   call add$ii ()              label: T19          [call]
+        n5   leaf  1
+        n6   real() (n5)            label: T20          [unary expression]
+        n7   call add$rr ()              label: T21          [call]
+Step 2: Data flow analysis
+  Data flow analysis determines the flow of scalar values along the flow graph; global optimizations use it to work across basic blocks.
+  The tables are for the code after the flow-of-control pass, in the optimizer's own blocks (a label also starts a block).
+  Reaching definitions (constant propagation, loop optimization)
+  Every variable also has an entry definition (its value when the function starts); those are not listed.
+  Declarations (alloc and default values) are listed only for arrays: a (declaration).
+  | Block           | gen                                                        | kill                                                        | in                                                           | out                                                          |
+  | B1 (1)–(2)      | {(1) age}                                                  | ∅                                                           | ∅                                                            | {(1) age}                                                    |
+  | B2 (3)–(6)      | ∅                                                          | ∅                                                           | {(1) age}                                                    | {(1) age}                                                    |
+  | B3 (7)          | ∅                                                          | ∅                                                           | {(1) age}                                                    | {(1) age}                                                    |
+  | B4 (8)          | ∅                                                          | ∅                                                           | {(1) age}                                                    | {(1) age}                                                    |
+  | B5 (9)–(15)     | {(9) T1}                                                   | ∅                                                           | {(1) age}                                                    | {(1) age, (9) T1}                                            |
+  | B6 (16)–(18)    | ∅                                                          | ∅                                                           | {(1) age}                                                    | {(1) age}                                                    |
+  | B7 (19)–(20)    | {(19) T2}                                                  | ∅                                                           | {(1) age, (9) T1}                                            | {(1) age, (9) T1, (19) T2}                                   |
+  | B8 (21)–(24)    | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2}                                   | {(1) age, (9) T1, (19) T2}                                   |
+  | B9 (25)–(28)    | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2}                                   | {(1) age, (9) T1, (19) T2}                                   |
+  | B10 (29)–(32)   | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2}                                   | {(1) age, (9) T1, (19) T2}                                   |
+  | B11 (33)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2}                                   | {(1) age, (9) T1, (19) T2}                                   |
+  | B12 (34)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2}                                   | {(1) age, (9) T1, (19) T2}                                   |
+  | B13 (35)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2}                                   | {(1) age, (9) T1, (19) T2}                                   |
+  | B14 (36)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2}                                   | {(1) age, (9) T1, (19) T2}                                   |
+  | B15 (37)–(39)   | {(37) grade, (38) T3}                                      | ∅                                                           | {(1) age, (9) T1, (19) T2}                                   | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              |
+  | B16 (40)–(43)   | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              |
+  | B17 (44)–(47)   | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              |
+  | B18 (48)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              |
+  | B19 (49)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              |
+  | B20 (50)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              |
+  | B21 (51)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              |
+  | B22 (52)–(54)   | {(52) T4, (53) T5, (54) i}                                 | {(64) i}                                                    | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3}              | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |                                                              |  (53) T5, (54) i}                                            |
+  | B23 (55)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i}                                          |  (60) nums, (64) i}                                          |
+  | B24 (56)–(65)   | {(57) T6, (58) T7, (60) T8, (60) limit, (60) nums, (64) i} | {(54) i, (78) limit, (78) nums, (113) limit, (113) nums,    | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |  (115) limit, (115) nums, (129) limit, (129) nums,          |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (57) T6, (58) T7, (60) T8, (60) limit, (60) nums,  |
+  |                 |                                                            |  (133) limit, (133) nums}                                   |  (60) nums, (64) i}                                          |  (64) i}                                                     |
+  | B25 (66)        | {(66) i.2}                                                 | {(73) i.2}                                                  | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i}                                          |  (60) nums, (64) i, (66) i.2}                                |
+  | B26 (67)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2}                      |  (60) nums, (64) i, (66) i.2, (73) i.2}                      |
+  | B27 (68)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2}                      |  (60) nums, (64) i, (66) i.2, (73) i.2}                      |
+  | B28 (69)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2}                      |  (60) nums, (64) i, (66) i.2, (73) i.2}                      |
+  | B29 (70)–(74)   | {(73) i.2}                                                 | {(66) i.2}                                                  | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2}                      |  (60) nums, (64) i, (73) i.2}                                |
+  | B30 (75)        | {(75) T9}                                                  | {(79) T9}                                                   | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2}                      |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9}             |
+  | B31 (76)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9}                                         |  (78) nums, (79) T9}                                         |
+  | B32 (77)–(80)   | {(78) limit, (78) nums, (79) T9}                           | {(60) limit, (60) nums, (75) T9, (113) limit, (113) nums,   | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |  (115) limit, (115) nums, (129) limit, (129) nums,          |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (64) i,         |
+  |                 |                                                            |  (133) limit, (133) nums}                                   |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (66) i.2, (73) i.2, (78) limit, (78) nums, (79) T9}         |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9}                                         |                                                              |
+  | B33 (81)        | {(81) x}                                                   | {(84) x, (94) x}                                            | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9}                                         |  (78) nums, (79) T9, (81) x}                                 |
+  | B34 (82)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9, (81) x, (83) T10, (84) x}               |  (78) nums, (79) T9, (81) x, (83) T10, (84) x}               |
+  | B35 (83)–(85)   | {(83) T10, (84) x}                                         | {(81) x, (94) x}                                            | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9, (81) x, (83) T10, (84) x}               |  (78) nums, (79) T9, (83) T10, (84) x}                       |
+  | B36 (86)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9, (83) T10, (84) x}                       |  (78) nums, (79) T9, (83) T10, (84) x}                       |
+  | B37 (87)–(92)   | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9, (83) T10, (84) x}                       |  (78) nums, (79) T9, (83) T10, (84) x}                       |
+  | B38 (93)–(95)   | {(93) T11, (94) x}                                         | {(81) x, (84) x}                                            | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9, (81) x, (83) T10, (84) x, (93) T11,     |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x}             |
+  |                 |                                                            |                                                             |  (94) x}                                                     |                                                              |
+  | B39 (96)        | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x}             |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x}             |
+  | B40 (97)–(105)  | {(98) T12, (100) T13, (101) T14, (102) T15}                | {(111) done}                                                | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x}             |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x, (98) T12,   |
+  |                 |                                                            |                                                             |                                                              |  (100) T13, (101) T14, (102) T15}                            |
+  | B41 (106)       | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x, (98) T12,   |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x, (98) T12,   |
+  |                 |                                                            |                                                             |  (100) T13, (101) T14, (102) T15}                            |  (100) T13, (101) T14, (102) T15}                            |
+  | B42 (107)       | ∅                                                          | ∅                                                           | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x, (98) T12,   |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x, (98) T12,   |
+  |                 |                                                            |                                                             |  (100) T13, (101) T14, (102) T15}                            |  (100) T13, (101) T14, (102) T15}                            |
+  | B43 (108)–(109) | {(108) T16}                                                | {(110) T16}                                                 | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x, (98) T12,   |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x, (98) T12,   |
+  |                 |                                                            |                                                             |  (100) T13, (101) T14, (102) T15}                            |  (100) T13, (101) T14, (102) T15, (108) T16}                 |
+  | B44 (110)       | {(110) T16}                                                | {(108) T16}                                                 | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |                                                            |                                                             |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |
+  |                 |                                                            |                                                             |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x, (98) T12,   |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x, (98) T12,   |
+  |                 |                                                            |                                                             |  (100) T13, (101) T14, (102) T15}                            |  (100) T13, (101) T14, (102) T15, (110) T16}                 |
+  | B45 (111)–(139) | {(111) done, (113) T17, (115) T18, (129) T19, (130) T20,   | {(60) limit, (60) nums, (78) limit, (78) nums, (113) limit, | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     | {(1) age, (9) T1, (19) T2, (37) grade, (38) T3, (52) T4,     |
+  |                 |  (133) T21, (133) limit, (133) nums}                       |  (113) nums, (115) limit, (115) nums, (129) limit,          |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (60) limit,     |  (53) T5, (54) i, (57) T6, (58) T7, (60) T8, (64) i,         |
+  |                 |                                                            |  (129) nums}                                                |  (60) nums, (64) i, (66) i.2, (73) i.2, (75) T9, (78) limit, |  (66) i.2, (73) i.2, (75) T9, (79) T9, (83) T10, (93) T11,   |
+  |                 |                                                            |                                                             |  (78) nums, (79) T9, (83) T10, (93) T11, (94) x, (98) T12,   |  (94) x, (98) T12, (100) T13, (101) T14, (102) T15,          |
+  |                 |                                                            |                                                             |  (100) T13, (101) T14, (102) T15, (108) T16, (110) T16}      |  (108) T16, (110) T16, (111) done, (113) T17, (115) T18,     |
+  |                 |                                                            |                                                             |                                                              |  (129) T19, (130) T20, (133) T21, (133) limit, (133) nums}   |
+  Live variables (dead code elimination, loop optimization)
+  | Block           | use                | def                                          | in                   | out                  |
+  | B1 (1)–(2)      | ∅                  | {age}                                        | {limit, nums}        | {age, limit, nums}   |
+  | B2 (3)–(6)      | ∅                  | ∅                                            | {age, limit, nums}   | {age, limit, nums}   |
+  | B3 (7)          | {age}              | ∅                                            | {age, limit, nums}   | {age, limit, nums}   |
+  | B4 (8)          | {age}              | ∅                                            | {age, limit, nums}   | {age, limit, nums}   |
+  | B5 (9)–(15)     | {age}              | {T1}                                         | {age, limit, nums}   | {age, limit, nums}   |
+  | B6 (16)–(18)    | ∅                  | ∅                                            | {age, limit, nums}   | {age, limit, nums}   |
+  | B7 (19)–(20)    | {age}              | {T2}                                         | {age, limit, nums}   | {T2, limit, nums}    |
+  | B8 (21)–(24)    | ∅                  | ∅                                            | {limit, nums}        | {limit, nums}        |
+  | B9 (25)–(28)    | ∅                  | ∅                                            | {limit, nums}        | {limit, nums}        |
+  | B10 (29)–(32)   | ∅                  | ∅                                            | {limit, nums}        | {limit, nums}        |
+  | B11 (33)        | {T2}               | ∅                                            | {T2, limit, nums}    | {T2, limit, nums}    |
+  | B12 (34)        | {T2}               | ∅                                            | {T2, limit, nums}    | {T2, limit, nums}    |
+  | B13 (35)        | {T2}               | ∅                                            | {T2, limit, nums}    | {limit, nums}        |
+  | B14 (36)        | ∅                  | ∅                                            | {limit, nums}        | {limit, nums}        |
+  | B15 (37)–(39)   | ∅                  | {T3, grade}                                  | {limit, nums}        | {T3, limit, nums}    |
+  | B16 (40)–(43)   | ∅                  | ∅                                            | {limit, nums}        | {limit, nums}        |
+  | B17 (44)–(47)   | ∅                  | ∅                                            | {limit, nums}        | {limit, nums}        |
+  | B18 (48)        | {T3}               | ∅                                            | {T3, limit, nums}    | {T3, limit, nums}    |
+  | B19 (49)        | {T3}               | ∅                                            | {T3, limit, nums}    | {T3, limit, nums}    |
+  | B20 (50)        | {T3}               | ∅                                            | {T3, limit, nums}    | {limit, nums}        |
+  | B21 (51)        | ∅                  | ∅                                            | {limit, nums}        | {limit, nums}        |
+  | B22 (52)–(54)   | {nums}             | {T4, T5, i}                                  | {limit, nums}        | {T5, i, limit, nums} |
+  | B23 (55)        | {T5, i}            | ∅                                            | {T5, i, limit, nums} | {T5, i, limit, nums} |
+  | B24 (56)–(65)   | {i, limit, nums}   | {T6, T7, T8, limit, nums}                    | {T5, i, limit, nums} | {T5, i, limit, nums} |
+  | B25 (66)        | ∅                  | {i.2}                                        | {limit, nums}        | {i.2, limit, nums}   |
+  | B26 (67)        | {i.2}              | ∅                                            | {i.2, limit, nums}   | {i.2, limit, nums}   |
+  | B27 (68)        | {i.2}              | ∅                                            | {i.2, limit, nums}   | {i.2, limit, nums}   |
+  | B28 (69)        | ∅                  | ∅                                            | {limit, nums}        | {limit, nums}        |
+  | B29 (70)–(74)   | {i.2}              | ∅                                            | {i.2, limit, nums}   | {i.2, limit, nums}   |
+  | B30 (75)        | ∅                  | {T9}                                         | {limit, nums}        | {T9, limit, nums}    |
+  | B31 (76)        | {T9}               | ∅                                            | {T9, limit, nums}    | {T9, limit, nums}    |
+  | B32 (77)–(80)   | {T9, limit, nums}  | {T9, limit, nums}                            | {T9, limit, nums}    | {T9, limit, nums}    |
+  | B33 (81)        | ∅                  | {x}                                          | {limit, nums}        | {limit, nums, x}     |
+  | B34 (82)        | {limit, x}         | ∅                                            | {limit, nums, x}     | {limit, nums, x}     |
+  | B35 (83)–(85)   | {x}                | {T10, x}                                     | {limit, nums, x}     | {limit, nums, x}     |
+  | B36 (86)        | ∅                  | ∅                                            | {limit, nums, x}     | {limit, nums, x}     |
+  | B37 (87)–(92)   | {x}                | ∅                                            | {limit, nums, x}     | {limit, nums, x}     |
+  | B38 (93)–(95)   | {x}                | {T11, x}                                     | {limit, nums, x}     | {limit, nums, x}     |
+  | B39 (96)        | ∅                  | ∅                                            | {limit, nums, x}     | {limit, nums, x}     |
+  | B40 (97)–(105)  | {nums, x}          | {T12, T13, T14, T15, done}                   | {limit, nums, x}     | {limit, nums}        |
+  | B41 (106)       | ∅                  | ∅                                            | {limit, nums}        | {limit, nums}        |
+  | B42 (107)       | ∅                  | ∅                                            | {limit, nums}        | {limit, nums}        |
+  | B43 (108)–(109) | ∅                  | {T16}                                        | {limit, nums}        | {T16, limit, nums}   |
+  | B44 (110)       | ∅                  | {T16}                                        | {limit, nums}        | {T16, limit, nums}   |
+  | B45 (111)–(139) | {T16, limit, nums} | {T17, T18, T19, T20, T21, done, limit, nums} | {T16, limit, nums}   | {limit, nums}        |
+  Available expressions (common subexpression elimination)
+  | Block           | e_gen          | e_kill         | in                     | out                             |
+  | B1 (1)–(2)      | ∅              | {real(age)}    | ∅                      | ∅                               |
+  | B2 (3)–(6)      | ∅              | ∅              | ∅                      | ∅                               |
+  | B3 (7)          | ∅              | ∅              | ∅                      | ∅                               |
+  | B4 (8)          | ∅              | ∅              | ∅                      | ∅                               |
+  | B5 (9)–(15)     | {real(age)}    | ∅              | ∅                      | {real(age)}                     |
+  | B6 (16)–(18)    | ∅              | ∅              | ∅                      | ∅                               |
+  | B7 (19)–(20)    | ∅              | ∅              | ∅                      | ∅                               |
+  | B8 (21)–(24)    | ∅              | ∅              | ∅                      | ∅                               |
+  | B9 (25)–(28)    | ∅              | ∅              | ∅                      | ∅                               |
+  | B10 (29)–(32)   | ∅              | ∅              | ∅                      | ∅                               |
+  | B11 (33)        | ∅              | ∅              | ∅                      | ∅                               |
+  | B12 (34)        | ∅              | ∅              | ∅                      | ∅                               |
+  | B13 (35)        | ∅              | ∅              | ∅                      | ∅                               |
+  | B14 (36)        | ∅              | ∅              | ∅                      | ∅                               |
+  | B15 (37)–(39)   | ∅              | ∅              | ∅                      | ∅                               |
+  | B16 (40)–(43)   | ∅              | ∅              | ∅                      | ∅                               |
+  | B17 (44)–(47)   | ∅              | ∅              | ∅                      | ∅                               |
+  | B18 (48)        | ∅              | ∅              | ∅                      | ∅                               |
+  | B19 (49)        | ∅              | ∅              | ∅                      | ∅                               |
+  | B20 (50)        | ∅              | ∅              | ∅                      | ∅                               |
+  | B21 (51)        | ∅              | ∅              | ∅                      | ∅                               |
+  | B22 (52)–(54)   | {T4 - 1}       | {i * 4, i + 1} | ∅                      | {T4 - 1}                        |
+  | B23 (55)        | ∅              | ∅              | {T4 - 1}               | {T4 - 1}                        |
+  | B24 (56)–(65)   | ∅              | {i * 4, i + 1} | {T4 - 1}               | {T4 - 1}                        |
+  | B25 (66)        | ∅              | {i.2 + -2}     | {T4 - 1}               | {T4 - 1}                        |
+  | B26 (67)        | ∅              | ∅              | {T4 - 1}               | {T4 - 1}                        |
+  | B27 (68)        | ∅              | ∅              | {T4 - 1}               | {T4 - 1}                        |
+  | B28 (69)        | ∅              | ∅              | {T4 - 1}               | {T4 - 1}                        |
+  | B29 (70)–(74)   | ∅              | {i.2 + -2}     | {T4 - 1}               | {T4 - 1}                        |
+  | B30 (75)        | ∅              | {T9 + 1}       | {T4 - 1}               | {T4 - 1}                        |
+  | B31 (76)        | ∅              | ∅              | {T4 - 1}               | {T4 - 1}                        |
+  | B32 (77)–(80)   | ∅              | {T9 + 1}       | {T4 - 1}               | {T4 - 1}                        |
+  | B33 (81)        | ∅              | {x + 1, x - 1} | {T4 - 1}               | {T4 - 1}                        |
+  | B34 (82)        | ∅              | ∅              | {T4 - 1}               | {T4 - 1}                        |
+  | B35 (83)–(85)   | ∅              | {x + 1, x - 1} | {T4 - 1}               | {T4 - 1}                        |
+  | B36 (86)        | ∅              | ∅              | {T4 - 1}               | {T4 - 1}                        |
+  | B37 (87)–(92)   | ∅              | ∅              | {T4 - 1}               | {T4 - 1}                        |
+  | B38 (93)–(95)   | ∅              | {x + 1, x - 1} | {T4 - 1}               | {T4 - 1}                        |
+  | B39 (96)        | ∅              | ∅              | {T4 - 1}               | {T4 - 1}                        |
+  | B40 (97)–(105)  | {0 * 4, 2 * 4} | ∅              | {T4 - 1}               | {0 * 4, 2 * 4, T4 - 1}          |
+  | B41 (106)       | ∅              | ∅              | {0 * 4, 2 * 4, T4 - 1} | {0 * 4, 2 * 4, T4 - 1}          |
+  | B42 (107)       | ∅              | ∅              | {0 * 4, 2 * 4, T4 - 1} | {0 * 4, 2 * 4, T4 - 1}          |
+  | B43 (108)–(109) | ∅              | ∅              | {0 * 4, 2 * 4, T4 - 1} | {0 * 4, 2 * 4, T4 - 1}          |
+  | B44 (110)       | ∅              | ∅              | {0 * 4, 2 * 4, T4 - 1} | {0 * 4, 2 * 4, T4 - 1}          |
+  | B45 (111)–(139) | {real(1)}      | ∅              | {0 * 4, 2 * 4, T4 - 1} | {0 * 4, 2 * 4, T4 - 1, real(1)} |
+  Available copies (copy propagation)
+  | Block           | c_gen        | c_kill             | in                              | out                                         |
+  | B1 (1)–(2)      | ∅            | {T2 = age}         | ∅                               | ∅                                           |
+  | B2 (3)–(6)      | ∅            | ∅                  | ∅                               | ∅                                           |
+  | B3 (7)          | ∅            | ∅                  | ∅                               | ∅                                           |
+  | B4 (8)          | ∅            | ∅                  | ∅                               | ∅                                           |
+  | B5 (9)–(15)     | ∅            | ∅                  | ∅                               | ∅                                           |
+  | B6 (16)–(18)    | ∅            | ∅                  | ∅                               | ∅                                           |
+  | B7 (19)–(20)    | {T2 = age}   | ∅                  | ∅                               | {T2 = age}                                  |
+  | B8 (21)–(24)    | ∅            | ∅                  | {T2 = age}                      | {T2 = age}                                  |
+  | B9 (25)–(28)    | ∅            | ∅                  | {T2 = age}                      | {T2 = age}                                  |
+  | B10 (29)–(32)   | ∅            | ∅                  | {T2 = age}                      | {T2 = age}                                  |
+  | B11 (33)        | ∅            | ∅                  | {T2 = age}                      | {T2 = age}                                  |
+  | B12 (34)        | ∅            | ∅                  | {T2 = age}                      | {T2 = age}                                  |
+  | B13 (35)        | ∅            | ∅                  | {T2 = age}                      | {T2 = age}                                  |
+  | B14 (36)        | ∅            | ∅                  | {T2 = age}                      | {T2 = age}                                  |
+  | B15 (37)–(39)   | {T3 = grade} | ∅                  | {T2 = age}                      | {T2 = age, T3 = grade}                      |
+  | B16 (40)–(43)   | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B17 (44)–(47)   | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B18 (48)        | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B19 (49)        | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B20 (50)        | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B21 (51)        | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B22 (52)–(54)   | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B23 (55)        | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B24 (56)–(65)   | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B25 (66)        | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B26 (67)        | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B27 (68)        | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B28 (69)        | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B29 (70)–(74)   | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B30 (75)        | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B31 (76)        | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B32 (77)–(80)   | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B33 (81)        | ∅            | {x = T10, x = T11} | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B34 (82)        | ∅            | ∅                  | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade}                      |
+  | B35 (83)–(85)   | {x = T10}    | {x = T11}          | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade, x = T10}             |
+  | B36 (86)        | ∅            | ∅                  | {T2 = age, T3 = grade, x = T10} | {T2 = age, T3 = grade, x = T10}             |
+  | B37 (87)–(92)   | ∅            | ∅                  | {T2 = age, T3 = grade, x = T10} | {T2 = age, T3 = grade, x = T10}             |
+  | B38 (93)–(95)   | {x = T11}    | {x = T10}          | {T2 = age, T3 = grade}          | {T2 = age, T3 = grade, x = T11}             |
+  | B39 (96)        | ∅            | ∅                  | {T2 = age, T3 = grade, x = T11} | {T2 = age, T3 = grade, x = T11}             |
+  | B40 (97)–(105)  | ∅            | {done = T16}       | {T2 = age, T3 = grade, x = T11} | {T2 = age, T3 = grade, x = T11}             |
+  | B41 (106)       | ∅            | ∅                  | {T2 = age, T3 = grade, x = T11} | {T2 = age, T3 = grade, x = T11}             |
+  | B42 (107)       | ∅            | ∅                  | {T2 = age, T3 = grade, x = T11} | {T2 = age, T3 = grade, x = T11}             |
+  | B43 (108)–(109) | ∅            | {done = T16}       | {T2 = age, T3 = grade, x = T11} | {T2 = age, T3 = grade, x = T11}             |
+  | B44 (110)       | ∅            | {done = T16}       | {T2 = age, T3 = grade, x = T11} | {T2 = age, T3 = grade, x = T11}             |
+  | B45 (111)–(139) | {done = T16} | ∅                  | {T2 = age, T3 = grade, x = T11} | {T2 = age, T3 = grade, done = T16, x = T11} |
+  Induction variables (strength reduction, induction variable elimination)
+  Loop B38 (header B38):
+    (no induction variables)
+  Loop B23, B24 (header B23):
+  | Variable | Kind    | Form       | Step |
+  | i        | basic   | i = i + 1  | +1   |
+  | T6       | derived | T6 = i * 4 | +4   |
+  Loop B31, B32 (header B31):
+  | Variable | Kind  | Form        | Step |
+  | T9       | basic | T9 = T9 + 1 | +1   |
+  Loop B26, B27, B29 (header B26):
+  | Variable | Kind  | Form           | Step |
+  | i.2      | basic | i.2 = i.2 + -2 | -2   |
+  Loop B34, B35, B36, B37 (header B34):
+    (no induction variables)
+Step 3: Transformations
+  Flow of control: jump over jump   [structure-preserving · machine independent · local · compiler level]
+  | Code before Optimization        | Code after Optimization |
+  | if age < 0 goto L1; goto L2     | if age >= 0 goto L2     |
+  | if age >= 18 goto L6; goto L5   | if age < 18 goto L5     |
+  | if age <= 60 goto L4; goto L5   | if age > 60 goto L5     |
+  | if i <= T5 goto L17; goto L19   | if i > T5 goto L19      |
+  | if i.2 >= 0 goto L21; goto L23  | if i.2 < 0 goto L23     |
+  | if i.2 == 4 goto L24; goto L25  | if i.2 != 4 goto L25    |
+  | if T9 < 3 goto L27; goto L29    | if T9 >= 3 goto L29     |
+  | if x < limit goto L31; goto L32 | if x >= limit goto L32  |
+  | if x == 3 goto L33; goto L34    | if x != 3 goto L34      |
+
+  Constant folding (applied in rounds 1 and 3)   [function-preserving · machine independent · local · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | T12 := 0 * 4             | T12 := 0                |
+  | T13 := 2 * 4             | T13 := 8                |
+  | T20 := real(1)           | T20 := 1.0              |
+  | if `B` == `A` goto L12   |                         |
+  | if `B` == `B` goto L13   | goto L13                |
+  | if `B` == `C` goto L13   |                         |
+
+  Constant propagation (applied in rounds 1 and 2)   [function-preserving · machine independent · global (data flow) · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | T3 := grade              | T3 := `B`               |
+  | T14 := nums[T12]         | T14 := nums[0]          |
+  | T15 := nums[T13]         | T15 := nums[8]          |
+  | nums[T12] := T15         | nums[0] := T15          |
+  | nums[T13] := T14         | nums[8] := T14          |
+  | param T20                | param 1.0               |
+  | if T3 == `A` goto L12    | if `B` == `A` goto L12  |
+  | if T3 == `B` goto L13    | if `B` == `B` goto L13  |
+  | if T3 == `C` goto L13    | if `B` == `C` goto L13  |
+  | T22 := i * 4             | T22 := 0 * 4            |
+
+  Copy propagation (applied in rounds 1 and 2)   [function-preserving · machine independent · global (data flow) · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | if T2 == 18 goto L7      | if age == 18 goto L7    |
+  | if T2 == 19 goto L7      | if age == 19 goto L7    |
+  | if T2 == 60 goto L8      | if age == 60 goto L8    |
+  | if x != 3 goto L34       | if T10 != 3 goto L34    |
+  | print x                  | print T10               |
+  | if x > 0 goto L35        | if T11 > 0 goto L35     |
+  | if x > 0 goto L39        | if T11 > 0 goto L39     |
+  | print done               | print T16               |
+  | T7 := nums[T6]           | T7 := nums[T22]         |
+
+  Common subexpression elimination (local, DAG) (applied in rounds 1 and 2)   [function-preserving · machine independent · local · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | age := 0                 |                         |
+  | T22 := 0 * 4             | T22 := 0                |
+
+  Unreachable code elimination (applied in rounds 1 and 3)   [function-preserving · machine independent · global (control flow) · compiler level]
+  | Code before Optimization                | Code after Optimization |
+  | goto L15 (jump to the next instruction) |                         |
+  | goto L37 (jump to the next instruction) |                         |
+  | goto L41 (jump to the next instruction) |                         |
+  | L12: (unreachable)                      |                         |
+  | print 'top' (unreachable)               |                         |
+  | println (unreachable)                   |                         |
+  | goto L15 (unreachable)                  |                         |
+
+  Dead code elimination (applied in rounds 1 and 2)   [function-preserving · machine independent · global (data flow) · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | alloc age : int          |                         |
+  | T2 := age                |                         |
+  | alloc grade : chr        |                         |
+  | grade := `B`             |                         |
+  | alloc i : int            |                         |
+  | alloc i.2 : int          |                         |
+  | alloc x : int            |                         |
+  | T12 := 0                 |                         |
+  | T13 := 8                 |                         |
+  | alloc done : bit         |                         |
+  | done := T16              |                         |
+  | T20 := 1.0               |                         |
+  | T3 := `B`                |                         |
+  | T6 := T22                |                         |
+
+  Strength reduction (induction variables)   [loop optimization · machine dependent · loop · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | T6 := i * 4              | T6 := T22               |
+    loop with header B23 (L16): preheader L15 (the block right before it)
+    T22 = i * 4 is computed in the preheader L15, and T22 = T22 + 4 follows each change of i
+    Instead of performing multiplication (T6 = i * 4), the optimized code uses addition (T22 = T22 + 4), which is faster.
+Step 4: Result
+      age = call read_int, 0
+      if age >= 0 goto L2
+  L1:
+      param 'invalid age'
+      call print, 1
+      call println, 0
+      goto L3
+  L2:
+      if age < 18 goto L5
+  L6:
+      if age > 60 goto L5
+  L4:
+      T1 = real(age)
+      param 'working age:'
+      call print, 1
+      param T1
+      call print, 1
+      call println, 0
+      goto L3
+  L5:
+      param 'outside range'
+      call print, 1
+      call println, 0
+  L3:
+      goto L10
+  L7:
+      param 'just adult'
+      call print, 1
+      call println, 0
+      goto L11
+  L8:
+      param 'retiring'
+      call print, 1
+      call println, 0
+      goto L11
+  L9:
+      param 'other'
+      call print, 1
+      call println, 0
+      goto L11
+  L10:    -- test
+      if age == 18 goto L7
+      if age == 19 goto L7
+      if age == 60 goto L8
+      goto L9
+  L11:    -- last
+      goto L14
+  L13:
+      param 'pass'
+      call print, 1
+      call println, 0
+      goto L15
+  L14:    -- test
+      goto L13
+  L15:    -- last
+      T4 = size nums
+      T5 = T4 - 1
+      i = 0
+      T22 = 0
+  L16:
+      if i > T5 goto L19
+  L17:
+      boundscheck nums, i
+      T7 = nums[T22]
+      param T7
+      T8 = call square, 1
+      param T8
+      call print, 1
+      call println, 0
+  L18:
+      i = i + 1
+      T22 = T22 + 4
+      goto L16
+  L19:
+      i.2 = 10
+  L20:
+      if i.2 < 0 goto L23
+  L21:
+      if i.2 != 4 goto L25
+  L24:
+      goto L23
+  L25:
+      param i.2
+      call print, 1
+      call println, 0
+  L22:
+      i.2 = i.2 + -2
+      goto L20
+  L23:
+      T9 = 0
+  L26:
+      if T9 >= 3 goto L29
+  L27:
+      param 'crew'
+      call greet, 1
+  L28:
+      T9 = T9 + 1
+      goto L26
+  L29:
+      x = 0
+  L30:
+      if x >= limit goto L32
+  L31:
+      T10 = x + 1
+      x = T10
+      if T10 != 3 goto L34
+  L33:
+      goto L30
+  L34:
+      param 'x is'
+      call print, 1
+      param T10
+      call print, 1
+      call println, 0
+      goto L30
+  L32:
+  L35:
+      T11 = x - 1
+      x = T11
+  L36:
+      if T11 > 0 goto L35
+  L37:
+      boundscheck nums, 0
+      boundscheck nums, 2
+      T14 = nums[0]
+      T15 = nums[8]
+      nums[0] = T15
+      nums[8] = T14
+      if T11 > 0 goto L39
+  L41:
+      goto L38
+  L39:
+      T16 = off
+      goto L40
+  L38:
+      T16 = on
+  L40:
+      param nums
+      T17 = call total, 1
+      param 5
+      T18 = call fact, 1
+      param 'sum'
+      call print, 1
+      param T17
+      call print, 1
+      param 'fact'
+      call print, 1
+      param T18
+      call print, 1
+      param T16
+      call print, 1
+      call println, 0
+      param 2
+      param 3
+      T19 = call add$ii, 2
+      param 2.5
+      param 1.0
+      T21 = call add$rr, 2
+      param T19
+      call print, 1
+      param T21
+      call print, 1
+      call println, 0
+      return 0
+  | Measure        | Before | After | Saved |
+  | TAC statements |  135   |  105  |   30  |
+
+Program statistics
+| Measure        | Before | After | Saved |
+| TAC statements |  174   |  138  |   36  |
+TAC statements executed (this input): (run the program to measure)
+(exit code 0)

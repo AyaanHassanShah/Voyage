@@ -1,0 +1,1 @@
+s370_array_size.voy:3:9: error[S370]: the size of an array must be a positive int literal

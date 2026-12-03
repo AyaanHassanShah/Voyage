@@ -1,0 +1,1 @@
+s373_index_type.voy:4:10: error[S373]: an array index must be an int, not real

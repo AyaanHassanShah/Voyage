@@ -1,0 +1,6 @@
+-- stage: 4
+launch
+  orbit i from 1 to 3
+    i = 5.
+  end
+halt

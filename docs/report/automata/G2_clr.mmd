@@ -1,0 +1,121 @@
+flowchart LR
+  I0["I0<br/>[S' -#62; . S, $]<br/>[S -#62; . if C then L end, $]<br/>[S -#62; . if C then L else L end, $]<br/>[S -#62; . id = E ., $]"]
+  I1["I1<br/>[S' -#62; S ., $]"]
+  I2["I2<br/>[S -#62; if . C then L end, $]<br/>[S -#62; if . C then L else L end, $]<br/>[C -#62; . id, then]"]
+  I3["I3<br/>[S -#62; id . = E ., $]"]
+  I4["I4<br/>[S -#62; if C . then L end, $]<br/>[S -#62; if C . then L else L end, $]"]
+  I5["I5<br/>[C -#62; id ., then]"]
+  I6["I6<br/>[S -#62; id = . E ., $]<br/>[E -#62; . id, .]<br/>[E -#62; . num, .]"]
+  I7["I7<br/>[S -#62; if C then . L end, $]<br/>[S -#62; if C then . L else L end, $]<br/>[L -#62; . S L, end/else]<br/>[L -#62; ., end/else]<br/>[S -#62; . if C then L end, if/end/id/else]<br/>[S -#62; . if C then L else L end, if/end/id/else]<br/>[S -#62; . id = E ., if/end/id/else]"]
+  I8["I8<br/>[S -#62; id = E . ., $]"]
+  I9["I9<br/>[E -#62; id ., .]"]
+  I10["I10<br/>[E -#62; num ., .]"]
+  I11["I11<br/>[S -#62; if C then L . end, $]<br/>[S -#62; if C then L . else L end, $]"]
+  I12["I12<br/>[L -#62; S . L, end/else]<br/>[L -#62; . S L, end/else]<br/>[L -#62; ., end/else]<br/>[S -#62; . if C then L end, if/end/id/else]<br/>[S -#62; . if C then L else L end, if/end/id/else]<br/>[S -#62; . id = E ., if/end/id/else]"]
+  I13["I13<br/>[S -#62; if . C then L end, if/end/id/else]<br/>[S -#62; if . C then L else L end, if/end/id/else]<br/>[C -#62; . id, then]"]
+  I14["I14<br/>[S -#62; id . = E ., if/end/id/else]"]
+  I15["I15<br/>[S -#62; id = E . ., $]"]
+  I16["I16<br/>[S -#62; if C then L end ., $]"]
+  I17["I17<br/>[S -#62; if C then L else . L end, $]<br/>[L -#62; . S L, end]<br/>[L -#62; ., end]<br/>[S -#62; . if C then L end, if/end/id]<br/>[S -#62; . if C then L else L end, if/end/id]<br/>[S -#62; . id = E ., if/end/id]"]
+  I18["I18<br/>[L -#62; S L ., end/else]"]
+  I19["I19<br/>[S -#62; if C . then L end, if/end/id/else]<br/>[S -#62; if C . then L else L end, if/end/id/else]"]
+  I20["I20<br/>[S -#62; id = . E ., if/end/id/else]<br/>[E -#62; . id, .]<br/>[E -#62; . num, .]"]
+  I21["I21<br/>[S -#62; if C then L else L . end, $]"]
+  I22["I22<br/>[L -#62; S . L, end]<br/>[L -#62; . S L, end]<br/>[L -#62; ., end]<br/>[S -#62; . if C then L end, if/end/id]<br/>[S -#62; . if C then L else L end, if/end/id]<br/>[S -#62; . id = E ., if/end/id]"]
+  I23["I23<br/>[S -#62; if . C then L end, if/end/id]<br/>[S -#62; if . C then L else L end, if/end/id]<br/>[C -#62; . id, then]"]
+  I24["I24<br/>[S -#62; id . = E ., if/end/id]"]
+  I25["I25<br/>[S -#62; if C then . L end, if/end/id/else]<br/>[S -#62; if C then . L else L end, if/end/id/else]<br/>[L -#62; . S L, end/else]<br/>[L -#62; ., end/else]<br/>[S -#62; . if C then L end, if/end/id/else]<br/>[S -#62; . if C then L else L end, if/end/id/else]<br/>[S -#62; . id = E ., if/end/id/else]"]
+  I26["I26<br/>[S -#62; id = E . ., if/end/id/else]"]
+  I27["I27<br/>[S -#62; if C then L else L end ., $]"]
+  I28["I28<br/>[L -#62; S L ., end]"]
+  I29["I29<br/>[S -#62; if C . then L end, if/end/id]<br/>[S -#62; if C . then L else L end, if/end/id]"]
+  I30["I30<br/>[S -#62; id = . E ., if/end/id]<br/>[E -#62; . id, .]<br/>[E -#62; . num, .]"]
+  I31["I31<br/>[S -#62; if C then L . end, if/end/id/else]<br/>[S -#62; if C then L . else L end, if/end/id/else]"]
+  I32["I32<br/>[S -#62; id = E . ., if/end/id/else]"]
+  I33["I33<br/>[S -#62; if C then . L end, if/end/id]<br/>[S -#62; if C then . L else L end, if/end/id]<br/>[L -#62; . S L, end/else]<br/>[L -#62; ., end/else]<br/>[S -#62; . if C then L end, if/end/id/else]<br/>[S -#62; . if C then L else L end, if/end/id/else]<br/>[S -#62; . id = E ., if/end/id/else]"]
+  I34["I34<br/>[S -#62; id = E . ., if/end/id]"]
+  I35["I35<br/>[S -#62; if C then L end ., if/end/id/else]"]
+  I36["I36<br/>[S -#62; if C then L else . L end, if/end/id/else]<br/>[L -#62; . S L, end]<br/>[L -#62; ., end]<br/>[S -#62; . if C then L end, if/end/id]<br/>[S -#62; . if C then L else L end, if/end/id]<br/>[S -#62; . id = E ., if/end/id]"]
+  I37["I37<br/>[S -#62; if C then L . end, if/end/id]<br/>[S -#62; if C then L . else L end, if/end/id]"]
+  I38["I38<br/>[S -#62; id = E . ., if/end/id]"]
+  I39["I39<br/>[S -#62; if C then L else L . end, if/end/id/else]"]
+  I40["I40<br/>[S -#62; if C then L end ., if/end/id]"]
+  I41["I41<br/>[S -#62; if C then L else . L end, if/end/id]<br/>[L -#62; . S L, end]<br/>[L -#62; ., end]<br/>[S -#62; . if C then L end, if/end/id]<br/>[S -#62; . if C then L else L end, if/end/id]<br/>[S -#62; . id = E ., if/end/id]"]
+  I42["I42<br/>[S -#62; if C then L else L end ., if/end/id/else]"]
+  I43["I43<br/>[S -#62; if C then L else L . end, if/end/id]"]
+  I44["I44<br/>[S -#62; if C then L else L end ., if/end/id]"]
+  ACCEPT(("accept"))
+  I0 -->|"S"| I1
+  I0 -->|"if"| I2
+  I0 -->|"id"| I3
+  I2 -->|"C"| I4
+  I2 -->|"id"| I5
+  I3 -->|"="| I6
+  I4 -->|"then"| I7
+  I6 -->|"E"| I8
+  I6 -->|"id"| I9
+  I6 -->|"num"| I10
+  I7 -->|"L"| I11
+  I7 -->|"S"| I12
+  I7 -->|"if"| I13
+  I7 -->|"id"| I14
+  I8 -->|"."| I15
+  I11 -->|"end"| I16
+  I11 -->|"else"| I17
+  I12 -->|"L"| I18
+  I12 -->|"S"| I12
+  I12 -->|"if"| I13
+  I12 -->|"id"| I14
+  I13 -->|"C"| I19
+  I13 -->|"id"| I5
+  I14 -->|"="| I20
+  I17 -->|"L"| I21
+  I17 -->|"S"| I22
+  I17 -->|"if"| I23
+  I17 -->|"id"| I24
+  I19 -->|"then"| I25
+  I20 -->|"E"| I26
+  I20 -->|"id"| I9
+  I20 -->|"num"| I10
+  I21 -->|"end"| I27
+  I22 -->|"L"| I28
+  I22 -->|"S"| I22
+  I22 -->|"if"| I23
+  I22 -->|"id"| I24
+  I23 -->|"C"| I29
+  I23 -->|"id"| I5
+  I24 -->|"="| I30
+  I25 -->|"L"| I31
+  I25 -->|"S"| I12
+  I25 -->|"if"| I13
+  I25 -->|"id"| I14
+  I26 -->|"."| I32
+  I29 -->|"then"| I33
+  I30 -->|"E"| I34
+  I30 -->|"id"| I9
+  I30 -->|"num"| I10
+  I31 -->|"end"| I35
+  I31 -->|"else"| I36
+  I33 -->|"L"| I37
+  I33 -->|"S"| I12
+  I33 -->|"if"| I13
+  I33 -->|"id"| I14
+  I34 -->|"."| I38
+  I36 -->|"L"| I39
+  I36 -->|"S"| I22
+  I36 -->|"if"| I23
+  I36 -->|"id"| I24
+  I37 -->|"end"| I40
+  I37 -->|"else"| I41
+  I39 -->|"end"| I42
+  I41 -->|"L"| I43
+  I41 -->|"S"| I22
+  I41 -->|"if"| I23
+  I41 -->|"id"| I24
+  I43 -->|"end"| I44
+  I1 -->|"$"| ACCEPT
+  classDef complete fill:#e3f2fd,stroke:#1565c0
+  classDef conflict fill:#ffcdd2,stroke:#c62828,stroke-width:2px
+  classDef accept fill:#c8e6c9,stroke:#2e7d32
+  class I1,I5,I7,I9,I10,I12,I15,I16,I17,I18,I22,I25,I27,I28,I32,I33,I35,I36,I38,I40,I41,I42,I44 complete
+  class ACCEPT accept

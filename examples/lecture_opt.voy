@@ -1,0 +1,105 @@
+-- Lectures 13-14: one mission per worked example of code optimization (PDF Phase 6).
+-- Run:  python voy.py examples/lecture_opt.voy --opt
+-- Input: two integers x and n (examples/lecture_opt.in holds 3 and 4).
+
+mission folding(real d)
+  -- constant folding: 22.0 / 7.0 is computed at compile time
+  real c = (22.0 / 7.0) * d.
+  beam c.
+end
+
+mission propagation()
+  -- constant propagation: pi and radius are known, so area is computed at compile time
+  real pi = 3.14.
+  int radius = 2.
+  real area = pi * radius * radius.
+  beam area.
+end
+
+mission algebraic(int i)
+  -- algebraic simplification: i + 0, i * 0, i - i, 1 + i + 1 and -(-i)
+  int a[4].
+  a[0] = i + 0.
+  a[1] = i * 0.
+  a[2] = i - i.
+  a[3] = 1 + i + 1.
+  int x = -(-i).
+  beam a[0], a[1], a[2], a[3], x.
+end
+
+mission strength(int a)
+  -- operator strength reduction: a * 2 becomes a + a
+  int b = a * 2.
+  beam b.
+end
+
+mission deadcode(int x)
+  -- dead code elimination: i == 1 is known to be false, so the assignment is unreachable
+  int a = 0.
+  int i = 0.
+  if i == 1 then
+    a = x + 5.
+  end
+  beam i.
+end
+
+mission subexpressions(int a, int b)
+  -- common subexpressions: a * 2 is reused across the if (global), b * b inside one
+  -- block (the DAG)
+  int c = a * 2.
+  if c > 100 then
+    beam 'big'.
+  end
+  int d = a * 2.
+  int e = b + c.
+  int f = b * b + b * b.
+  beam c, d, e, f.
+end
+
+mission invariant(int y, int z)
+  -- loop-invariant code motion: y / z is computed once, before the loop
+  int x = 0.
+  orbit i from 1 to 1000
+    x = x + y / z.
+  end
+  beam x.
+end
+
+mission dowhile(int n)
+  -- loop-invariant code motion: a = 5 moves before the do-while loop
+  int i = 1.
+  int s = 0.
+  int a = 0.
+  orbit
+    s = s + i.
+    a = 5.
+    i = i + 1.
+  again while i <= n.
+  beam s, a.
+end
+
+mission induction(int n)
+  -- induction variables: the offset i * 4 becomes an addition, then the test uses it
+  -- and i disappears
+  int a[10].
+  orbit i from 0 to 9
+    a[i] = n.
+  end
+  beam a[0], a[9].
+end
+
+launch
+  int x.
+  int n.
+  listen x.
+  listen n.
+  folding(2.0).
+  propagation().
+  algebraic(x).
+  strength(x).
+  deadcode(x).
+  subexpressions(x, n).
+  invariant(n * 3, n).
+  dowhile(n).
+  induction(n).
+halt

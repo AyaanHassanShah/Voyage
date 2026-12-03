@@ -1,0 +1,4 @@
+-- stage: 1
+launch
+  if not (1 ! 2) then beam 1. end
+halt

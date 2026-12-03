@@ -1,0 +1,24 @@
+-- Edge case (Part C safety): loops over a global array and over an array parameter.
+-- Their sizes are not known to the loop optimizer, so the bound checks stay; the last
+-- loop goes one past the end and must stop with R401 in every version.
+int g[4].
+
+mission fill(int a[])
+  orbit i from 0 to 3
+    a[i] = i * 2.
+  end
+end
+
+launch
+  int k.
+  listen k.
+  orbit i from 0 to 3
+    g[i] = k.
+  end
+  int b[4].
+  fill(b).
+  beam g[0], g[3], b[0], b[3].
+  orbit i from 0 to k
+    g[i] = 1.
+  end
+halt

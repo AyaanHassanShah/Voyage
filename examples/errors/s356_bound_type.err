@@ -1,0 +1,1 @@
+s356_bound_type.voy:3:16: error[S356]: the bounds of 'orbit i from ... to ...' must be int, not real

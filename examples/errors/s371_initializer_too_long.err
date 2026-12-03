@@ -1,0 +1,1 @@
+s371_initializer_too_long.voy:3:14: error[S371]: the initializer of 'a' has 3 values, but the array holds only 2

@@ -1,0 +1,19 @@
+-- stage: 4
+int x = 1.
+
+mission int twice(int x)
+  land x * 2.
+end
+
+launch
+  beam x.
+  int y = 10.
+  if y > 5 then
+    int x = 7.
+    beam x, y.
+    orbit x from 1 to 2
+      beam 'inner', x.
+    end
+  end
+  beam x, twice(21).
+halt

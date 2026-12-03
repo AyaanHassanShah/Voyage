@@ -1,0 +1,29 @@
+digraph automaton {
+  rankdir=LR;
+  node [shape=box, fontname="monospace"];
+  I0 [label="I0\l[S' -> . S, $]\l[S -> . C C, $]\l[C -> . c C, c/d]\l[C -> . d, c/d]\l"];
+  I1 [label="I1\l[S' -> S ., $]\l", style=filled, fillcolor="#e3f2fd"];
+  I2 [label="I2\l[S -> C . C, $]\l[C -> . c C, $]\l[C -> . d, $]\l"];
+  I3 [label="I3\l[C -> c . C, c/d]\l[C -> . c C, c/d]\l[C -> . d, c/d]\l"];
+  I4 [label="I4\l[C -> d ., c/d]\l", style=filled, fillcolor="#e3f2fd"];
+  I5 [label="I5\l[S -> C C ., $]\l", style=filled, fillcolor="#e3f2fd"];
+  I6 [label="I6\l[C -> c . C, $]\l[C -> . c C, $]\l[C -> . d, $]\l"];
+  I7 [label="I7\l[C -> d ., $]\l", style=filled, fillcolor="#e3f2fd"];
+  I8 [label="I8\l[C -> c C ., c/d]\l", style=filled, fillcolor="#e3f2fd"];
+  I9 [label="I9\l[C -> c C ., $]\l", style=filled, fillcolor="#e3f2fd"];
+  I0 -> I1 [label="S"];
+  I0 -> I2 [label="C"];
+  I0 -> I3 [label="c"];
+  I0 -> I4 [label="d"];
+  I2 -> I5 [label="C"];
+  I2 -> I6 [label="c"];
+  I2 -> I7 [label="d"];
+  I3 -> I8 [label="C"];
+  I3 -> I3 [label="c"];
+  I3 -> I4 [label="d"];
+  I6 -> I9 [label="C"];
+  I6 -> I6 [label="c"];
+  I6 -> I7 [label="d"];
+  accept [shape=doublecircle, label="accept"];
+  I1 -> accept [label="$"];
+}

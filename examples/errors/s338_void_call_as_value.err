@@ -1,0 +1,1 @@
+s338_void_call_as_value.voy:5:11: error[S338]: mission 'greet' has no result, so its call cannot be used as a value

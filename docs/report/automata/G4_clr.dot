@@ -1,0 +1,33 @@
+digraph automaton {
+  rankdir=LR;
+  node [shape=box, fontname="monospace"];
+  I0 [label="I0\l[S' -> . S, $]\l[S -> . a A d, $]\l[S -> . b B d, $]\l[S -> . a B e, $]\l[S -> . b A e, $]\l"];
+  I1 [label="I1\l[S' -> S ., $]\l", style=filled, fillcolor="#e3f2fd"];
+  I2 [label="I2\l[S -> a . A d, $]\l[S -> a . B e, $]\l[A -> . c, d]\l[B -> . c, e]\l"];
+  I3 [label="I3\l[S -> b . B d, $]\l[S -> b . A e, $]\l[B -> . c, d]\l[A -> . c, e]\l"];
+  I4 [label="I4\l[S -> a A . d, $]\l"];
+  I5 [label="I5\l[S -> a B . e, $]\l"];
+  I6 [label="I6\l[A -> c ., d]\l[B -> c ., e]\l", style=filled, fillcolor="#e3f2fd"];
+  I7 [label="I7\l[S -> b B . d, $]\l"];
+  I8 [label="I8\l[S -> b A . e, $]\l"];
+  I9 [label="I9\l[B -> c ., d]\l[A -> c ., e]\l", style=filled, fillcolor="#e3f2fd"];
+  I10 [label="I10\l[S -> a A d ., $]\l", style=filled, fillcolor="#e3f2fd"];
+  I11 [label="I11\l[S -> a B e ., $]\l", style=filled, fillcolor="#e3f2fd"];
+  I12 [label="I12\l[S -> b B d ., $]\l", style=filled, fillcolor="#e3f2fd"];
+  I13 [label="I13\l[S -> b A e ., $]\l", style=filled, fillcolor="#e3f2fd"];
+  I0 -> I1 [label="S"];
+  I0 -> I2 [label="a"];
+  I0 -> I3 [label="b"];
+  I2 -> I4 [label="A"];
+  I2 -> I5 [label="B"];
+  I2 -> I6 [label="c"];
+  I3 -> I7 [label="B"];
+  I3 -> I8 [label="A"];
+  I3 -> I9 [label="c"];
+  I4 -> I10 [label="d"];
+  I5 -> I11 [label="e"];
+  I7 -> I12 [label="d"];
+  I8 -> I13 [label="e"];
+  accept [shape=doublecircle, label="accept"];
+  I1 -> accept [label="$"];
+}
