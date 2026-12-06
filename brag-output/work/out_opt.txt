@@ -1,0 +1,243 @@
+=== OPT ===
+function launch():
+Step 1: Control flow analysis
+  As generated
+    Three-address code (numbered):
+      (1)  n = call read_int, 0
+      (2)  sum := 0
+      (3)  T1 := n
+      (4)  i := 1
+      (5)  If i <= T1 goto (7)
+      (6)  goto (12)
+      (7)  T2 := i * i
+      (8)  T3 := sum + T2
+      (9)  sum := T3
+      (10) i := i + 1
+      (11) goto (5)
+      (12) param 'sum of squares'
+      (13) call print, 1
+      (14) param sum
+      (15) call print, 1
+      (16) call println, 0
+      (17) return
+    Leaders:
+       1.  n = call read_int, 0   → Leader 1
+       2.  sum := 0
+       3.  T1 := n
+       4.  i := 1
+       5.  If i <= T1 goto (7)    → Leader 2
+       6.  goto (12)              → Leader 3
+       7.  T2 := i * i            → Leader 4
+       8.  T3 := sum + T2
+       9.  sum := T3
+      10.  i := i + 1
+      11.  goto (5)
+      12.  param 'sum of squares' → Leader 5
+      13.  call print, 1
+      14.  param sum
+      15.  call print, 1
+      16.  call println, 0
+      17.  return
+      Statement (1) is a leader by rule 1 (first statement).
+      Statement (5) is a leader by rule 2 (target of the jump in (11)).
+      Statement (6) is a leader by rule 3 (follows the jump in (5)).
+      Statement (7) is a leader by rules 2 and 3 (target of the jump in (5); follows the jump in (6)).
+      Statement (12) is a leader by rules 2 and 3 (target of the jump in (6); follows the jump in (11)).
+      Basic block 1 includes statements (1)–(4).
+      Basic block 2 includes statement (5).
+      Basic block 3 includes statement (6).
+      Basic block 4 includes statements (7)–(11).
+      Basic block 5 includes statements (12)–(17).
+    Flow graph:
+      B1: (1) n = call read_int, 0
+          (2) sum := 0
+          (3) T1 := n
+          (4) i := 1
+      B2: (5) If i <= T1 goto (7)
+      B3: (6) goto (12)
+      B4: (7) T2 := i * i
+          (8) T3 := sum + T2
+          (9) sum := T3
+          (10) i := i + 1
+          (11) goto (5)
+      B5: (12) param 'sum of squares'
+          (13) call print, 1
+          (14) param sum
+          (15) call print, 1
+          (16) call println, 0
+          (17) return
+      edges: B1 → B2, B2 → B3, B2 → B4, B3 → B5, B4 → B2 (back edge)
+      graph: B1 → B2 → {B3, B4}; B3 → B5; B4 → B2
+    DAGs of the basic blocks:
+      B1 DAG:
+        n1   read  ()              label: n, T1        [call; copy statement adds T1]
+        n2   leaf  0       label: sum   [copy statement]
+        n3   leaf  1       label: i     [copy statement]
+      B4 DAG:
+        n1   leaf  i₀
+        n2   *     (n1, n1)        label: T2           [expression statement]
+        n3   leaf  sum₀
+        n4   +     (n3, n2)        label: T3, sum      [expression statement; copy statement adds sum]
+        n5   leaf  1
+        n6   +     (n1, n5)        label: i            [expression statement]
+      B5 DAG:
+  After flow-of-control optimization
+    Three-address code (numbered):
+      (1)  n = call read_int, 0
+      (2)  sum := 0
+      (3)  T1 := n
+      (4)  i := 1
+      (5)  If i > T1 goto (11)
+      (6)  T2 := i * i
+      (7)  T3 := sum + T2
+      (8)  sum := T3
+      (9)  i := i + 1
+      (10) goto (5)
+      (11) param 'sum of squares'
+      (12) call print, 1
+      (13) param sum
+      (14) call print, 1
+      (15) call println, 0
+      (16) return
+    Leaders:
+       1.  n = call read_int, 0   → Leader 1
+       2.  sum := 0
+       3.  T1 := n
+       4.  i := 1
+       5.  If i > T1 goto (11)    → Leader 2
+       6.  T2 := i * i            → Leader 3
+       7.  T3 := sum + T2
+       8.  sum := T3
+       9.  i := i + 1
+      10.  goto (5)
+      11.  param 'sum of squares' → Leader 4
+      12.  call print, 1
+      13.  param sum
+      14.  call print, 1
+      15.  call println, 0
+      16.  return
+      Statement (1) is a leader by rule 1 (first statement).
+      Statement (5) is a leader by rule 2 (target of the jump in (10)).
+      Statement (6) is a leader by rule 3 (follows the jump in (5)).
+      Statement (11) is a leader by rules 2 and 3 (target of the jump in (5); follows the jump in (10)).
+      Basic block 1 includes statements (1)–(4).
+      Basic block 2 includes statement (5).
+      Basic block 3 includes statements (6)–(10).
+      Basic block 4 includes statements (11)–(16).
+    Flow graph:
+      B1: (1) n = call read_int, 0
+          (2) sum := 0
+          (3) T1 := n
+          (4) i := 1
+      B2: (5) If i > T1 goto (11)
+      B3: (6) T2 := i * i
+          (7) T3 := sum + T2
+          (8) sum := T3
+          (9) i := i + 1
+          (10) goto (5)
+      B4: (11) param 'sum of squares'
+          (12) call print, 1
+          (13) param sum
+          (14) call print, 1
+          (15) call println, 0
+          (16) return
+      edges: B1 → B2, B2 → B3, B2 → B4, B3 → B2 (back edge)
+      graph: B1 → B2 → {B3, B4}; B3 → B2
+    DAGs of the basic blocks:
+      B1 DAG:
+        n1   read  ()              label: n, T1        [call; copy statement adds T1]
+        n2   leaf  0       label: sum   [copy statement]
+        n3   leaf  1       label: i     [copy statement]
+      B3 DAG:
+        n1   leaf  i₀
+        n2   *     (n1, n1)        label: T2           [expression statement]
+        n3   leaf  sum₀
+        n4   +     (n3, n2)        label: T3, sum      [expression statement; copy statement adds sum]
+        n5   leaf  1
+        n6   +     (n1, n5)        label: i            [expression statement]
+      B4 DAG:
+Step 2: Data flow analysis
+  Data flow analysis determines the flow of scalar values along the flow graph; global optimizations use it to work across basic blocks.
+  The tables are for the code after the flow-of-control pass, in the optimizer's own blocks (a label also starts a block).
+  Reaching definitions (constant propagation, loop optimization)
+  Every variable also has an entry definition (its value when the function starts); those are not listed.
+  Declarations (alloc and default values) are listed only for arrays: a (declaration).
+  | Block        | gen                              | kill             | in                                                       | out                                                      |
+  | B1 (1)–(4)   | {(1) n, (2) sum, (3) T1, (4) i}  | {(8) sum, (9) i} | ∅                                                        | {(1) n, (2) sum, (3) T1, (4) i}                          |
+  | B2 (5)       | ∅                                | ∅                | {(1) n, (2) sum, (3) T1, (4) i, (6) T2, (7) T3, (8) sum, | {(1) n, (2) sum, (3) T1, (4) i, (6) T2, (7) T3, (8) sum, |
+  |              |                                  |                  |  (9) i}                                                  |  (9) i}                                                  |
+  | B3 (6)–(10)  | {(6) T2, (7) T3, (8) sum, (9) i} | {(2) sum, (4) i} | {(1) n, (2) sum, (3) T1, (4) i, (6) T2, (7) T3, (8) sum, | {(1) n, (3) T1, (6) T2, (7) T3, (8) sum, (9) i}          |
+  |              |                                  |                  |  (9) i}                                                  |                                                          |
+  | B4 (11)–(16) | ∅                                | ∅                | {(1) n, (2) sum, (3) T1, (4) i, (6) T2, (7) T3, (8) sum, | {(1) n, (2) sum, (3) T1, (4) i, (6) T2, (7) T3, (8) sum, |
+  |              |                                  |                  |  (9) i}                                                  |  (9) i}                                                  |
+  Live variables (dead code elimination, loop optimization)
+  | Block        | use      | def             | in           | out          |
+  | B1 (1)–(4)   | ∅        | {T1, i, n, sum} | ∅            | {T1, i, sum} |
+  | B2 (5)       | {T1, i}  | ∅               | {T1, i, sum} | {T1, i, sum} |
+  | B3 (6)–(10)  | {i, sum} | {T2, T3, sum}   | {T1, i, sum} | {T1, i, sum} |
+  | B4 (11)–(16) | {sum}    | ∅               | {sum}        | ∅            |
+  Available expressions (common subexpression elimination)
+  | Block        | e_gen | e_kill                   | in | out |
+  | B1 (1)–(4)   | ∅     | {i * i, i + 1, sum + T2} | ∅  | ∅   |
+  | B2 (5)       | ∅     | ∅                        | ∅  | ∅   |
+  | B3 (6)–(10)  | ∅     | {i * i, i + 1, sum + T2} | ∅  | ∅   |
+  | B4 (11)–(16) | ∅     | ∅                        | ∅  | ∅   |
+  Available copies (copy propagation)
+  | Block        | c_gen      | c_kill     | in       | out                |
+  | B1 (1)–(4)   | {T1 = n}   | {sum = T3} | ∅        | {T1 = n}           |
+  | B2 (5)       | ∅          | ∅          | {T1 = n} | {T1 = n}           |
+  | B3 (6)–(10)  | {sum = T3} | ∅          | {T1 = n} | {T1 = n, sum = T3} |
+  | B4 (11)–(16) | ∅          | ∅          | {T1 = n} | {T1 = n}           |
+  Induction variables (strength reduction, induction variable elimination)
+  Loop B2, B3 (header B2):
+  | Variable | Kind  | Form      | Step |
+  | i        | basic | i = i + 1 | +1   |
+Step 3: Transformations
+  Flow of control: jump over jump   [structure-preserving · machine independent · local · compiler level]
+  | Code before Optimization    | Code after Optimization |
+  | if i <= T1 goto L2; goto L4 | if i > T1 goto L4       |
+
+  Copy propagation   [function-preserving · machine independent · global (data flow) · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | if i > T1 goto L4        | if i > n goto L4        |
+
+  Common subexpression elimination (local, DAG)   [function-preserving · machine independent · local · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | n := 0                   |                         |
+
+  Dead code elimination   [function-preserving · machine independent · global (data flow) · compiler level]
+  | Code before Optimization | Code after Optimization |
+  | alloc n : int            |                         |
+  | alloc sum : int          |                         |
+  | T1 := n                  |                         |
+  | alloc i : int            |                         |
+Step 4: Result
+      n = call read_int, 0
+      sum = 0
+      i = 1
+  L1:
+      if i > n goto L4
+  L2:
+      T2 = i * i
+      T3 = sum + T2
+      sum = T3
+  L3:
+      i = i + 1
+      goto L1
+  L4:
+      param 'sum of squares'
+      call print, 1
+      param sum
+      call print, 1
+      call println, 0
+      return
+  | Measure        | Before | After | Saved |
+  | TAC statements |   19   |   13  |   6   |
+
+Program statistics
+| Measure                              | Before | After | Saved |
+| TAC statements                       |   19   |   13  |   6   |
+| TAC statements executed (this input) |   44   |   38  |   6   |
+
+=== RUN ===
+sum of squares 55

@@ -1,0 +1,10 @@
+-- sum of squares from 1 to n
+launch
+  int n.
+  listen n.
+  int sum = 0.
+  orbit i from 1 to n
+    sum += i * i.
+  end
+  beam 'sum of squares', sum.
+halt

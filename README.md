@@ -21,10 +21,11 @@ the output of every phase.
 ## 2. Setup (Windows PowerShell)
 
 ```powershell
-cd voyage_submission
+git clone https://github.com/AyaanHassanShah/Voyage.git
+cd Voyage
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install ply
+pip install -r requirements.txt
 ```
 
 On Linux or macOS, activate with `source .venv/bin/activate` instead.
@@ -66,6 +67,21 @@ input, and press **Compile** or **Run**. Each tab shows the final result of one 
 | Target code | the final target code with instruction costs |
 | Output | the program's output and exit code |
 
+The **Registers** option sets how many registers the target machine has (default 4). With
+fewer registers the code generator has to spill temporaries to memory, so the target code and
+its cost change, but the program's output stays the same.
+
+### Hosting the interface on a server
+
+```powershell
+python voy.py --ui --host 0.0.0.0
+```
+
+This listens on all addresses, takes the port from the `PORT` environment variable (or
+`--port N`), and opens no browser. On Render, use the build command
+`pip install -r requirements.txt` and the start command `python voy.py --ui --host 0.0.0.0`.
+
+
 ## 5. Showing a single phase on the command line
 
 Add one or more flags after the file name. Each one prints that phase's output:
@@ -87,6 +103,7 @@ Add one or more flags after the file name. Each one prints that phase's output:
 | `--regs N` | number of registers for code generation (default 4) |
 | `--no-opt` | compile without the optimizer |
 | `--json` | all phases as JSON |
+| `--ui [--host H] [--port N]` | start the browser interface |
 
 Example:
 
@@ -143,8 +160,9 @@ A program can also end with its own exit code. All codes are listed in
 ## 9. Folder structure
 
 ```
-voyage_submission/
+Voyage/
 ├── voy.py              entry point (command line and --ui)
+├── requirements.txt    the one external library (PLY 3.11)
 ├── voyage/             the compiler
 │   ├── lexer/          scanner with two-buffer input and DFAs
 │   ├── parser/         PLY (LALR) parser, AST, grammar tool (LL(1), LR(0), SLR, CLR, LALR)
@@ -164,5 +182,3 @@ voyage_submission/
   interface's local server.
 - Course material: CS 4031 lectures, and *Compilers: Principles, Techniques, and Tools*
   (Aho, Lam, Sethi, Ullman).
-- [List any other tools you used, including AI assistants and how you used them, as the
-  project instructions require.]

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>encoder</title></head>
+<body>
+<script src="node_modules/mp4-muxer/build/mp4-muxer.js"></script>
+<script>
+"use strict";
+// Encodes frames (JPEG, base64) and music.wav into an MP4 with WebCodecs + mp4-muxer.
+const W = 1920, H = 1080, FPS = 30;
+let muxer, video, audio, videoChunks = 0, chosen = {};
+
+async function pick(candidates, check) {
+  for (const c of candidates) {
+    const result = await check(c.config);
+    if (result.supported) return c;
+  }
+  throw new Error("no supported codec among " + candidates.map((c) => c.config.codec).join(", "));
+}
+
+function readWav(buffer) {
+  const view = new DataView(buffer);
+  let offset = 12, rate = 48000, channels = 2, data = null;
+  while (offset < view.byteLength) {
+    const id = String.fromCharCode(...new Uint8Array(buffer, offset, 4));
+    const size = view.getUint32(offset + 4, true);
+    if (id === "fmt ") { channels = view.getUint16(offset + 10, true); rate = view.getUint32(offset + 12, true); }
+    if (id === "data") data = new Int16Array(buffer, offset + 8, size / 2);
+    offset += 8 + size + (size % 2);
+  }
+  const frames = data.length / channels;
+  const planar = new Float32Array(frames * channels);
+  for (let i = 0; i < frames; i++)
+    for (let c = 0; c < channels; c++) planar[c * frames + i] = data[i * channels + c] / 32768;
+  return { rate, channels, frames, planar };
+}
+
+window.encoder = {
+  async init() {
+    const videoChoice = await pick([
+      { mux: "avc", config: { codec: "avc1.640028", width: W, height: H, bitrate: 12_000_000, framerate: FPS } },
+      { mux: "avc", config: { codec: "avc1.4d0028", width: W, height: H, bitrate: 12_000_000, framerate: FPS } },
+      { mux: "vp9", config: { codec: "vp09.00.40.08", width: W, height: H, bitrate: 12_000_000, framerate: FPS } },
+    ], (c) => VideoEncoder.isConfigSupported(c));
+    const audioChoice = await pick([
+      { mux: "aac", config: { codec: "mp4a.40.2", sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 } },
+      { mux: "opus", config: { codec: "opus", sampleRate: 48000, numberOfChannels: 2, bitrate: 160000 } },
+    ], (c) => AudioEncoder.isConfigSupported(c));
+    chosen = { video: videoChoice.config.codec, audio: audioChoice.config.codec };
+    muxer = new Mp4Muxer.Muxer({
+      target: new Mp4Muxer.ArrayBufferTarget(),
+      video: { codec: videoChoice.mux, width: W, height: H, frameRate: FPS },
+      audio: { codec: audioChoice.mux, numberOfChannels: 2, sampleRate: 48000 },
+      fastStart: "in-memory",
+    });
+    video = new VideoEncoder({ output: (chunk, meta) => { videoChunks++; muxer.addVideoChunk(chunk, meta); },
+                               error: (e) => { throw e; } });
+    video.configure(videoChoice.config);
+    audio = new AudioEncoder({ output: (chunk, meta) => muxer.addAudioChunk(chunk, meta), error: (e) => { throw e; } });
+    audio.configure(audioChoice.config);
+    const wav = readWav(await (await fetch("music.wav")).arrayBuffer());
+    const block = 1024;
+    for (let start = 0; start < wav.frames; start += block) {
+      const n = Math.min(block, wav.frames - start);
+      const data = new Float32Array(n * wav.channels);
+      for (let c = 0; c < wav.channels; c++) data.set(wav.planar.subarray(c * wav.frames + start, c * wav.frames + start + n), c * n);
+      const piece = new AudioData({ format: "f32-planar", sampleRate: wav.rate, numberOfFrames: n,
+                                    numberOfChannels: wav.channels, timestamp: Math.round(start * 1e6 / wav.rate), data });
+      audio.encode(piece);
+      piece.close();
+    }
+    await audio.flush();
+    return chosen;
+  },
+
+  async addFrame(base64, index) {
+    const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+    const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/jpeg" }));
+    const frame = new VideoFrame(bitmap, { timestamp: Math.round(index * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+    video.encode(frame, { keyFrame: index % 60 === 0 });
+    frame.close();
+    bitmap.close();
+    while (video.encodeQueueSize > 4) {
+      await new Promise((r) => video.addEventListener("dequeue", r, { once: true }));
+    }
+  },
+
+  async finish() {
+    await video.flush();
+    muxer.finalize();
+    const bytes = new Uint8Array(muxer.target.buffer);
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return { base64: btoa(binary), chunks: videoChunks, codecs: chosen };
+  },
+};
+</script>
+</body>
+</html>

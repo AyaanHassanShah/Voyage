@@ -15,9 +15,10 @@ exit with the usage code 64.
 import argparse
 import io
 import json
+import os
 import sys
 from pathlib import Path
-from typing import NoReturn
+from typing import Mapping, NoReturn
 
 from voyage import BUILT_STAGE
 from voyage.diagnostics import EXIT_NO_INPUT, EXIT_USAGE
@@ -31,7 +32,7 @@ from voyage.parser.bnf_export import write_bnf_report
 from voyage.report import write_report
 from voyage.ui.export import ExportOptions, export_compilation
 from voyage.opt.techniques import OPT_ONLY, unknown_names
-from voyage.ui.server import DEFAULT_PORT, serve
+from voyage.ui.server import DEFAULT_HOST, DEFAULT_PORT, default_port, serve
 
 ROOT = Path(__file__).resolve().parent
 REPORT_DIR = ROOT / "docs" / "report"
@@ -130,9 +131,13 @@ def build_arg_parser() -> argparse.ArgumentParser:
                        help="draw LR automata of a demo grammar to docs/report/automata/")
     tools.add_argument("--report", action="store_true", help="regenerate every report artifact")
     tools.add_argument("--ui", action="store_true",
-                       help="open the browser interface (local server on 127.0.0.1)")
+                       help=f"start the browser interface (server on {DEFAULT_HOST} unless --host)")
+    tools.add_argument("--host", default=None, metavar="H",
+                       help=f"address for --ui to listen on (default {DEFAULT_HOST}; "
+                            "0.0.0.0 for a deployed server)")
     tools.add_argument("--port", type=int, default=None, metavar="N",
-                       help=f"port for --ui (default {DEFAULT_PORT})")
+                       help="port for --ui (default: the PORT environment variable, "
+                            f"else {DEFAULT_PORT})")
     return parser
 
 
@@ -195,6 +200,10 @@ def check_combination(args: argparse.Namespace) -> str | None:
 
     if args.port is not None and not args.ui:
         return "--port only works together with --ui"
+    if args.host is not None and not args.ui:
+        return "--host only works together with --ui"
+    if args.host is not None and not args.host.strip():
+        return "--host needs an address, e.g. 127.0.0.1 or 0.0.0.0"
     if args.port is not None and not 1 <= args.port <= 65535:
         return f"--port needs a number from 1 to 65535, got {args.port}"
     if args.ui and len(tools) > 1:
@@ -245,6 +254,21 @@ def print_written(paths: list[Path]) -> None:
         print(f"wrote {path.relative_to(ROOT).as_posix()}")
 
 
+def ui_port(args: argparse.Namespace, environ: Mapping[str, str]) -> tuple[int, str | None]:
+    """The port for --ui: --port if given (already checked), else the PORT environment
+    variable (set by hosting platforms), else DEFAULT_PORT. Returns (port, error)."""
+    if args.port is not None:
+        return args.port, None
+    try:
+        port = default_port(environ)
+    except ValueError:
+        return 0, ("the PORT environment variable must be a whole number, "
+                   f"got {environ['PORT']!r}")
+    if not 1 <= port <= 65535:
+        return 0, f"the PORT environment variable needs a number from 1 to 65535, got {port}"
+    return port, None
+
+
 def run_tool(name: str, args: argparse.Namespace) -> int:
     """Run one tool mode: --dfa, --bnf, --tables, --automaton, --report or --ui."""
     if name == "dfa":
@@ -276,7 +300,11 @@ def run_tool(name: str, args: argparse.Namespace) -> int:
         print_written(write_report(REPORT_DIR))
         return 0
     if name == "ui":
-        return serve(DEFAULT_PORT if args.port is None else args.port)
+        port, error = ui_port(args, os.environ)
+        if error is not None:
+            print(f"voy: error: {error}", file=sys.stderr)
+            return EXIT_USAGE
+        return serve(port, host=args.host or DEFAULT_HOST)
     raise ValueError(f"unknown tool mode --{name}")
 
 

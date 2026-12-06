@@ -1,0 +1,30 @@
+=== AST ===
+program
+└── function launch
+    └── body
+        ├── declist
+        │   ├── ident n : int
+        │   └── ident sum : int
+        │       └── 0
+        └── stmtlist
+            ├── read (listen)
+            │   └── n
+            ├── for (orbit)
+            │   ├── i
+            │   ├── from
+            │   │   └── 1
+            │   ├── to
+            │   │   └── n
+            │   ├── by
+            │   │   └── 1
+            │   └── stmtlist
+            │       └── assign
+            │           ├── sum
+            │           └── +
+            │               ├── sum
+            │               └── *
+            │                   ├── i
+            │                   └── i
+            └── print (beam)
+                ├── 'sum of squares'
+                └── sum

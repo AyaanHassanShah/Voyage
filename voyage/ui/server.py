@@ -1,10 +1,13 @@
-"""The local web server of the browser interface:  python voy.py --ui [--port 8000]
+"""The web server of the browser interface:  python voy.py --ui [--host H] [--port N]
 
 PDF phase: all (a front end for Phases 2 to 7 and the Phase 3 toolkit).
 Concept: none from the textbook; a small HTTP server from Python's standard library.
 
-The server listens on 127.0.0.1 only, so nothing outside this computer can reach it,
-and handles one request at a time (the compiler keeps one shared PLY parser). It
+By default the server listens on 127.0.0.1, so nothing outside this computer can reach
+it; `--host 0.0.0.0` makes it reachable from other machines (a deployed server), and the
+port defaults to the PORT environment variable when that is set. Request bodies are
+limited in size and programs run with a step limit either way. It
+handles one request at a time (the compiler keeps one shared PLY parser). It
 serves the page from `voyage/ui/static/` and three JSON endpoints:
   POST /compile  {source, input, regs, optimize, run} -> the object of export.py
   GET  /examples -> examples/*.voy and tests/programs/ok/*.voy with their .in files
@@ -21,6 +24,7 @@ import traceback
 import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from typing import Mapping
 
 from voyage.diagnostics import EXIT_USAGE
 from voyage.ui.export import ExportOptions, export_compilation
@@ -28,7 +32,7 @@ from voyage.ui.grammar_data import analyze_grammar
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
-HOST = "127.0.0.1"
+DEFAULT_HOST = "127.0.0.1"   # --host: only this computer can reach the server
 DEFAULT_PORT = 8000
 UI_STEP_LIMIT = 2_000_000       # VM instructions; a few seconds of Python at most
 MAX_BODY_BYTES = 1_000_000
@@ -198,28 +202,37 @@ class VoyageHandler(BaseHTTPRequestHandler):
 class LocalServer(HTTPServer):
     def server_bind(self) -> None:
         """HTTPServer looks up the host's full DNS name here, which can take seconds on
-        Windows; for 127.0.0.1 the address itself is the name."""
+        Windows; the address itself serves as the name."""
         socketserver.TCPServer.server_bind(self)
-        self.server_name = HOST
+        self.server_name = self.server_address[0]
         self.server_port = self.server_address[1]
 
 
-def make_server(port: int) -> HTTPServer:
-    """A server on 127.0.0.1 (port 0 picks a free port, as the tests do)."""
-    return LocalServer((HOST, port), VoyageHandler)
+def default_port(environ: Mapping[str, str]) -> int:
+    """The port when --port is not given: the PORT environment variable (hosting
+    platforms set it), else DEFAULT_PORT. A PORT that is not a whole number raises
+    ValueError; voy.py reports it as a usage error."""
+    value = environ.get("PORT", "").strip()
+    return int(value) if value else DEFAULT_PORT
 
 
-def serve(port: int = DEFAULT_PORT, open_browser: bool = True) -> int:
-    """Run until Ctrl+C. Returns the exit code for voy.py."""
+def make_server(port: int, host: str = DEFAULT_HOST) -> HTTPServer:
+    """A server on `host` (port 0 picks a free port, as the tests do)."""
+    return LocalServer((host, port), VoyageHandler)
+
+
+def serve(port: int = DEFAULT_PORT, open_browser: bool = True, host: str = DEFAULT_HOST) -> int:
+    """Run until Ctrl+C. Returns the exit code for voy.py. A browser is opened only for
+    the local address: on any other host (a deployed server) there is no one to see it."""
     try:
-        server = make_server(port)
+        server = make_server(port, host)
     except OSError as error:
-        print(f"voy: error: cannot listen on {HOST}:{port} ({error.strerror}); "
+        print(f"voy: error: cannot listen on {host}:{port} ({error.strerror}); "
               f"try another port with --port", file=sys.stderr)
         return EXIT_USAGE
-    url = f"http://{HOST}:{server.server_address[1]}/"
+    url = f"http://{host}:{server.server_address[1]}/"
     print(f"Voyage interface running at {url}  (press Ctrl+C to stop)", flush=True)
-    if open_browser:
+    if open_browser and host == DEFAULT_HOST:
         webbrowser.open(url)
     try:
         server.serve_forever()

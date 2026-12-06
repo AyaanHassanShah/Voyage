@@ -1,0 +1,10 @@
+-- common subexpressions: b * -c appears twice
+launch
+  int a.
+  int b.
+  int c.
+  listen b.
+  listen c.
+  a = b * -c + b * -c.
+  beam a.
+halt

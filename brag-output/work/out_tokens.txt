@@ -1,0 +1,34 @@
+=== TOKENS ===
+KIND     LEXEME            LINE  COL
+LAUNCH   launch               2    1
+INT      int                  3    3
+ID       n                    3    7
+DOT      .                    3    8
+LISTEN   listen               4    3
+ID       n                    4   10
+DOT      .                    4   11
+INT      int                  5    3
+ID       sum                  5    7
+ASSIGN   =                    5   11
+INT_LIT  0                    5   13
+DOT      .                    5   14
+ORBIT    orbit                6    3
+ID       i                    6    9
+FROM     from                 6   11
+INT_LIT  1                    6   16
+TO       to                   6   18
+ID       n                    6   21
+ID       sum                  7    5
+PLUSEQ   +=                   7    9
+ID       i                    7   12
+STAR     *                    7   14
+ID       i                    7   16
+DOT      .                    7   17
+END      end                  8    3
+BEAM     beam                 9    3
+STR_LIT  'sum of squares'     9    8
+COMMA    ,                    9   24
+ID       sum                  9   26
+DOT      .                    9   29
+HALT     halt                10    1
+EOF      (end of input)      11    1
